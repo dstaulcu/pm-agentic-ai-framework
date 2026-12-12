@@ -1,4 +1,4 @@
-import { RADII, VIEW, center, layoutRing, wrap } from './ring-layout.js';
+import { RADII, VIEW, center, layoutRing, wrap, configure } from './ring-layout.js';
 
 const [data, issueData, journey] = await Promise.all([
   fetch('data/components.json').then((r) => r.json()),
@@ -45,21 +45,21 @@ function visible(c) {
 }
 
 // ---- diagram
+const rings = data.rings.filter(isShown);
+configure(rings.length);
 const svg = el('svg', { viewBox: `0 0 ${VIEW.w} ${VIEW.h}`, role: 'img', preserveAspectRatio: 'xMidYMid meet' });
 const ringBounds = {};
-const rings = data.rings;
 [...rings].reverse().forEach((r, ri) => {
   const i = rings.length - 1 - ri, c = center(i);
-  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring' + (isShown(r) ? '' : ' ghost'), stroke: r.color, 'data-ring': r.id }));
+  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring', stroke: r.color, 'data-ring': r.id }));
 });
 rings.forEach((r, i) => { // ring titles along the tangent point at the top of each crescent
   const c = center(i);
-  const t = el('text', { x: c.x + RADII[i] * 0.02, y: c.y - RADII[i] + 22, class: 'ringlabel' + (isShown(r) ? '' : ' ghost'), fill: r.color, 'text-anchor': 'middle' }, r.label);
+  const t = el('text', { x: c.x + RADII[i] * 0.02, y: c.y - RADII[i] + 22, class: 'ringlabel', fill: r.color, 'text-anchor': 'middle' }, r.label);
   svg.append(t);
 });
 const nodeEls = {};
 rings.forEach((r, i) => {
-  if (!isShown(r)) return;
   const comps = data.components.filter((c) => c.ring === r.id);
   const pos = layoutRing(i, comps.length);
   ringBounds[r.id] = pos.reduce((b, p) => ({ x0: Math.min(b.x0, p.x - p.w / 2), y0: Math.min(b.y0, p.y - p.h / 2), x1: Math.max(b.x1, p.x + p.w / 2), y1: Math.max(b.y1, p.y + p.h / 2) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
@@ -69,7 +69,7 @@ rings.forEach((r, i) => {
     g.append(el('rect', { width: p.w, height: p.h, rx: 2, fill: POSTIT[r.id], stroke: 'rgba(0,0,0,.2)' }));
     g.append(el('path', { d: `M${p.w - 11},${p.h} L${p.w},${p.h - 11} L${p.w},${p.h} Z`, class: 'fold' }));
     g.append(el('circle', { class: 'stamp', cx: 9, cy: p.h - 8, r: 5.5 }));
-    const lines = wrap(c.label, p.w).slice(0, p.h < 40 ? 2 : 3), lh = 13.5, y0 = p.h / 2 - ((lines.length - 1) * lh) / 2 + 4;
+    const lines = wrap(c.label, p.w).slice(0, p.h < 40 ? 2 : 3), lh = 15.5, y0 = p.h / 2 - ((lines.length - 1) * lh) / 2 + 4;
     lines.forEach((ln, li) => g.append(el('text', { x: p.w / 2, y: y0 + li * lh, 'text-anchor': 'middle' }, ln)));
     const badge = el('g', { class: 'badge' });
     badge.append(el('circle', { cx: p.w - 4, cy: 4, r: 9 }), el('text', { x: p.w - 4, y: 8, 'text-anchor': 'middle' }, '0'));

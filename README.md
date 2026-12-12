@@ -58,4 +58,4 @@ A few component boxes straddle ring lines near the inner rings; ring titles can 
 - **"What we're playing for" journey art** (`docs/journey.jpg`): concept art shared with the team; source to be added.
 
 ## Hiding rings
-Set `"show": false` on a ring in `data/components.json` to drop it from the Wall view, chips and counts (the Map keeps it as a faint context circle). The AI & ML and Deep Learning rings are hidden by default because the team is well past that stage; remove the key to show them again.
+Set `"show": false` on a ring in `data/components.json` to drop it from the Wall view, chips and counts (the Map re-fits its geometry to the visible rings, so hiding rings makes the notes larger). The AI & ML and Deep Learning rings are hidden by default because the team is well past that stage; remove the key to show them again.

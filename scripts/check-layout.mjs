@@ -1,8 +1,10 @@
 import { readFileSync } from 'node:fs';
-import { layoutRing, VIEW, RADII, center } from '../src/ring-layout.js';
+import { layoutRing, VIEW, RADII, center, configure } from '../src/ring-layout.js';
 const d = JSON.parse(readFileSync(new URL('../data/components.json', import.meta.url)));
 let bad = 0;
-d.rings.forEach((r, i) => {
+const shown = d.rings.filter((r) => r.show !== false);
+configure(shown.length);
+shown.forEach((r, i) => {
   const n = d.components.filter((c) => c.ring === r.id).length;
   const pos = layoutRing(i, n);
   pos.forEach((p, k) => {

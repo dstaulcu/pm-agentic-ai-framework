@@ -18,7 +18,7 @@ main { display:grid; grid-template-columns: minmax(0,1fr) 340px; gap:0; height:8
 .ring { fill:none; stroke-width:4; }
 .ringlabel { font:700 24px "Segoe Print","Comic Sans MS",cursive; }
 .node rect { stroke-width:2; transition:opacity .15s; }
-.node text { font:11.5px "Segoe UI",sans-serif; fill:#111; pointer-events:none; }
+.node text { font:13px "Segoe UI",sans-serif; fill:#111; pointer-events:none; }
 .node { cursor:pointer; outline:none; }
 .node:hover rect, .node:focus rect { stroke-width:4; }
 .node.sel rect { stroke-width:5; filter:drop-shadow(0 0 4px rgba(0,0,0,.5)); }
