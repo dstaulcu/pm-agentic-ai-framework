@@ -212,7 +212,8 @@ document.querySelectorAll('.seg:not(.viewseg) button').forEach((b) => b.addEvent
   state.mode = b.dataset.mode; document.querySelectorAll('.seg:not(.viewseg) button').forEach((x) => x.classList.toggle('on', x === b)); paint();
 }));
 const gs = document.getElementById('group');
-Object.entries(data.groups).forEach(([k, v]) => gs.append(h('option', { value: k }, v)));
+const liveGroups = new Set(live.map((c) => c.group));
+Object.entries(data.groups).filter(([k]) => liveGroups.has(k)).sort((x, y) => gOrder.indexOf(x[0]) - gOrder.indexOf(y[0])).forEach(([k, v]) => gs.append(h('option', { value: k }, v)));
 gs.addEventListener('change', () => { state.group = gs.value; paint(); });
 const chips = document.getElementById('rings');
 const syncChips = () => chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', (x.dataset.ring || '') === state.ring));
