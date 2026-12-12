@@ -47,3 +47,5 @@ dialog#why::backdrop { background:rgba(0,0,0,.45) }
 dialog#why h2 { margin:0 0 4px } dialog#why p { margin:0 0 10px; color:var(--muted) }
 dialog#why img { width:100%; height:auto; display:block }
 dialog#why .x { position:absolute; right:10px; top:6px; border:0; background:none; font-size:26px; cursor:pointer }
+
+#credit { margin:0; padding:6px 18px 10px; font-size:11px; color:var(--muted); background:var(--paper) }
