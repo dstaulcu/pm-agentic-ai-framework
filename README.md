@@ -6,6 +6,11 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 
 ![Component selected: maturity colors, open-issue badges, linked issues](docs/preview-component.png)
 
+### What we're playing for
+![From Pre-AI to shared context: every plate spinning, nothing dropped](docs/journey.jpg)
+
+*The destination isn't more tooling; it's all the plates (work, family, health, learning, home) staying up because context is shared. In the page, the "What we're playing for" link at the end of the journey strip opens this.*
+
 ## Open it (pick one)
 **Live: https://dstaulcu.github.io/pm-agentic-ai-framework/** (rebuilt on every push, issue change and nightly by `.github/workflows/pages.yml`).
 
@@ -42,7 +47,7 @@ index.html, src/        app source (SVG ring diagram, panel, filters)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
 scripts/                build, sync-issues, create-labels, seed-issues, check-layout
 .github/                build-site workflow, issue form
-docs/                   whiteboard.jpg, preview-component.png
+docs/                   whiteboard.jpg, journey.jpg, preview-component.png
 ```
 
 ## Known gaps

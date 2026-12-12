@@ -39,3 +39,11 @@ footer { padding:8px 18px; background:var(--paper); display:flex; gap:16px; flex
 .stage .n { float:right; background:#222; color:#fff; border-radius:50%; width:20px; height:20px; text-align:center }
 .stage p { margin:4px 0; color:var(--muted) } .stage ul { margin:2px 0; padding-left:16px }
 .stage .links button { font-size:11px; margin:2px 2px 0 0; border:1px solid #999; border-radius:10px; background:#fafafa; cursor:pointer }
+
+.whybtn { flex:0 0 auto; align-self:center; border:0; background:none; color:var(--muted); font:italic 12px "Segoe UI",sans-serif; cursor:pointer; text-decoration:underline dotted; padding:4px 8px }
+.whybtn:hover { color:var(--ink) }
+dialog#why { width:min(1100px,94vw); border:0; border-radius:12px; padding:18px 22px; box-shadow:0 10px 40px rgba(0,0,0,.35) }
+dialog#why::backdrop { background:rgba(0,0,0,.45) }
+dialog#why h2 { margin:0 0 4px } dialog#why p { margin:0 0 10px; color:var(--muted) }
+dialog#why img { width:100%; height:auto; display:block }
+dialog#why .x { position:absolute; right:10px; top:6px; border:0; background:none; font-size:26px; cursor:pointer }

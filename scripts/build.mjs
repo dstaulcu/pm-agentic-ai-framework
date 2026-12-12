@@ -10,7 +10,9 @@ let app = rd('src/app.js').replace(/^import .*ring-layout.*$/m, '');
 app = app.replace(/const \[data, issueData, journey\] = await Promise\.all\(\[[\s\S]*?\n\]\);/, 'const data = DATA, issueData = ISSUES, journey = JOURNEY;');
 if (app.includes('fetch(')) throw new Error('fetch() left in app.js; build replacement failed');
 const script = `const DATA = ${json('data/components.json')};\nconst ISSUES = ${json('data/issues.json')};\nconst JOURNEY = ${json('data/journey.json')};\n${layout}\n${app}`;
+const img = readFileSync(new URL('docs/journey.jpg', root)).toString('base64');
 const html = rd('index.html')
+  .replace('src="docs/journey.jpg"', () => `src="data:image/jpeg;base64,${img}"`)
   .replace(/<link rel="stylesheet"[^>]*>/, `<style>\n${rd('src/styles.css')}\n</style>`)
   .replace(/<script type="module" src="[^"]*"><\/script>/, () => `<script type="module">\n${script.replace(/<\/script/g, '<\\/script')}\n</script>`);
 mkdirSync(new URL('dist/', root), { recursive: true });

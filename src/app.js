@@ -140,4 +140,8 @@ journey.stages.forEach((st, i) => J.append(h('div', { class: 'stage' },
   h('div', { class: 'ex' }, h('i', {}, 'Examples spotted'),
     st.examples.length ? h('ul', {}, st.examples.map((e) => h('li', {}, e))) : h('span', { class: 'gap' }, ' none yet')),
   st.components?.length ? h('div', { class: 'links' }, st.components.map((id) => { const b = h('button', {}, ringLabel(id)); b.addEventListener('click', () => select(id)); return b; })) : '')));
+const why = h('button', { class: 'whybtn', title: 'The human side of the journey' }, 'What we\u2019re playing for \u2192');
+why.addEventListener('click', () => document.getElementById('why').showModal());
+J.append(why);
+document.getElementById('why').addEventListener('click', (e) => { if (e.target.id === 'why') e.target.close(); });
 function ringLabel(id) { return data.components.find((c) => c.id === id)?.label ?? id; }
