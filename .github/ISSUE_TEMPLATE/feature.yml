@@ -1,0 +1,72 @@
+name: Component work item
+description: A feature, gap or task that matures a component of the framework
+labels: []
+body:
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      description: Which framework component does this mature? After filing, add the label component:<this id> (see README) so it shows in the diagram.
+      options:
+        - nlp  # Natural Language Processing
+        - reasoning  # Reasoning & Problem Solving
+        - supervised  # Supervised Learning
+        - reinforcement  # Reinforcement Learning
+        - unsupervised  # Unsupervised Learning
+        - attention  # Attention Mechanisms
+        - transfer-learning  # Transfer Learning
+        - llm  # Large Language Models (LLMs)
+        - transformers  # Transformers
+        - deep-belief  # Deep Belief Networks
+        - rnn-lstm  # Recurrent Networks & LSTMs
+        - cnn  # Convolutional Neural Networks (CNNs)
+        - personalisation  # Personalisation
+        - summarisation  # Summarisation
+        - multimodal  # Multimodal Generation (text, image, audio)
+        - hallucination  # Hallucination Mitigation
+        - tool-use  # Tool Use & Function Calling
+        - prompt-eng  # Prompt Engineering
+        - rag  # Retrieval-Augmented Generation (RAG)
+        - speech  # Speech Interfaces (TTS & ASR)
+        - audio-music  # Audio/Music Generation
+        - video-gen  # Video Generation
+        - image-gen  # Image Generation
+        - code-gen  # Code Generation
+        - frameworks-runtimes  # Frameworks & Runtimes
+        - output-validation  # Output Validation
+        - goal-decomposition  # Goal Decomposition
+        - tool-orchestration  # Tool Orchestration (actions/plugins)
+        - context-mgmt  # Context Management (state & history)
+        - human-in-loop  # Human-in-the-Loop Oversight
+        - memory-systems  # Memory Systems (short-term & long-term)
+        - self-reflection  # Self-reflection & Error Recovery
+        - autonomous-execution  # Autonomous Execution
+        - dynamic-tooling  # Dynamic Tooling
+        - failure-recovery  # Failure Recovery & Replanning
+        - agent-protocol  # Agent Protocol
+        - intent-preservation  # Intent Preservation
+        - self-improving  # Self-Improving Agents
+        - agent-coordination  # Agent Coordination & Communication
+        - multi-agent  # Multi-agent Collaboration
+        - state-persistence  # State Persistence
+        - planning  # Planning (ReAct, CoT, ToT)
+        - task-scheduling  # Task Scheduling & Prioritisation
+        - rollback  # Rollback Mechanisms
+        - feedback-loops  # Feedback Loops & Evaluators
+        - cost-resource  # Cost & Resource Management
+        - long-term-autonomy  # Long-term Autonomy & Goal Chaining
+        - governance-safety  # Governance, Safety & Guardrails
+        - memory-governance  # Memory Governance & Retention Policies
+        - observability  # Observability & Tracing
+        - delegation-handoff  # Delegation & Handoff Protocol
+        - risk-mgmt  # Risk Management & Constraints
+        - agent-marketplaces  # Agent Marketplaces & Contracts
+    validations:
+      required: true
+  - type: textarea
+    id: expression
+    attributes:
+      label: Operational expression
+      description: What would 'working' look like in our environment? Link existing examples.
+    validations:
+      required: true

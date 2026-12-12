@@ -17,3 +17,9 @@ No build step.
 
 ## Status
 First increment. Not yet visually verified in a browser (extension was unavailable). Pending: GitHub remote, Actions sync/Pages, issue template.
+
+## Hosting (portable / on-prem)
+- `node scripts/build.mjs` → `dist/index.html`: one self-contained file (no server, no CDN, no network). Double-click it, put it on a file share, or serve it from any static host (GitHub Enterprise Pages included).
+- `.github/workflows/build-site.yml` syncs issues and builds it as an artifact on push, on issue changes and nightly. It only uses `GITHUB_TOKEN` and `gh`; change `runs-on` for self-hosted runners.
+- `node scripts/create-labels.mjs` creates the 53 `component:<id>` labels; `.github/ISSUE_TEMPLATE/feature.yml` is the work-item form.
+- The dev server (`python -m http.server`) is only needed when editing `src/` unbuilt.
