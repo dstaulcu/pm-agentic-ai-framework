@@ -5,6 +5,8 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 ![Component selected: maturity colors, open-issue badges, linked issues](docs/preview-component.png)
 
 ## Open it (pick one)
+**Live: https://dstaulcu.github.io/pm-agentic-ai-framework/** (rebuilt on every push, issue change and nightly by `.github/workflows/pages.yml`).
+
 | How | Steps |
 |---|---|
 | **Download from Actions** | Actions → latest **build-site** run → download the `site` artifact → open `index.html` (no server needed). |
@@ -28,6 +30,7 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 ## Use as a template
 - `node scripts/create-labels.mjs` — creates the 53 `component:<id>` labels.
 - `node scripts/seed-issues.mjs` — creates 61 **demo** issues (labelled `template-example`, 12 closed) so the state tracking has something to show. Delete them with the label filter when you go live, and reset `maturity`/`expressions` in `components.json` (they currently hold demo values; the "(sample)" expressions are placeholders).
+- `pages.yml` is github.com-specific; on GitHub Enterprise Server delete it and publish `dist/` your way.
 - Works on GitHub Enterprise Server: the workflow uses only `GITHUB_TOKEN` and `gh`; set `runs-on` to your runner and authenticate `gh` to your host.
 - `node scripts/check-layout.mjs` sanity-checks node placement.
 
