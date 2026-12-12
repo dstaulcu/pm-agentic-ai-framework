@@ -113,3 +113,8 @@ body.panel-open #wall { font-size:clamp(10.5px, 0.95vw, 18px); }
 .note { overflow-wrap:anywhere; padding-left:1.25em; }
 .note .stamp { left:.35em; }
 .note.sel, .note:hover, .note:focus-visible { clip-path:none; }
+
+/* one ring selected: use the whole wall, larger text */
+#wall.solo { font-size:clamp(14px, 1.7vw, 26px); }
+body.panel-open #wall.solo { font-size:clamp(12px, 1.25vw, 22px); }
+#wall.solo .note { transform:rotate(calc(var(--t) * .4)); min-height:3em; }

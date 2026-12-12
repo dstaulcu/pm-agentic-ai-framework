@@ -104,7 +104,7 @@ function zoomBy(f, cx, cy) {
 }
 document.getElementById('zin').addEventListener('click', () => zoomBy(0.7));
 document.getElementById('zout').addEventListener('click', () => zoomBy(1 / 0.7));
-document.getElementById('zfit').addEventListener('click', () => { state.ring = ''; chips.querySelectorAll('.chip').forEach((x) => x.classList.remove('on')); paint(); fitAll(); });
+document.getElementById('zfit').addEventListener('click', () => { state.ring = ''; state.step = 0; syncChips(); paint(); fitAll(); });
 dia.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.15 : 0.87, e.clientX, e.clientY); }, { passive: false });
 let drag = null, moved = false;
 dia.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; });
@@ -135,6 +135,13 @@ function paint() {
     w.classList.toggle('sel', state.sel === c.id);
     const b = w.querySelector('.cnt'); b.hidden = !n; b.textContent = n;
   }
+  wallEl.style.gridTemplateColumns = state.ring ? '1fr' : wallCols;
+  wallEl.classList.toggle('solo', !!state.ring);
+  wallEl.querySelectorAll('.wcol').forEach((col) => {
+    col.hidden = !!state.ring && col.dataset.ring !== state.ring;
+    const k = col.querySelectorAll('.note').length;
+    col.style.setProperty('--n', state.ring ? Math.min(4, Math.max(2, Math.ceil(k / 6))) : (k > 8 ? 2 : 1));
+  });
   const L = document.getElementById('legend'); L.replaceChildren();
   const items = state.mode === 'maturity'
     ? MATURITY.map((m, i) => [MCOL[i], m]) : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
@@ -149,7 +156,7 @@ const wallEl = document.getElementById('wall'), wallEls = {};
 const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
 data.rings.filter(isShown).forEach((r) => {
   const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
-  const col = h('section', { class: 'wcol', style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
+  const col = h('section', { class: 'wcol', 'data-ring': r.id, style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
     h('header', {}, h('b', {}, r.label), h('span', {}, r.tagline)));
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
@@ -160,7 +167,8 @@ data.rings.filter(isShown).forEach((r) => {
   });
   col.append(list); wallEl.append(col);
 });
-wallEl.style.gridTemplateColumns = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
+const wallCols = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
+wallEl.style.gridTemplateColumns = wallCols;
 function setView(v) {
   state.view = v;
   document.getElementById('diagram').hidden = v !== 'diagram';
@@ -207,20 +215,23 @@ const gs = document.getElementById('group');
 Object.entries(data.groups).forEach(([k, v]) => gs.append(h('option', { value: k }, v)));
 gs.addEventListener('change', () => { state.group = gs.value; paint(); });
 const chips = document.getElementById('rings');
+const syncChips = () => chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', (x.dataset.ring || '') === state.ring));
+const allChip = h('button', { class: 'chip on', style: '--c:#444', 'data-ring': '', title: 'Show every ring' }, 'All');
+allChip.addEventListener('click', () => { state.ring = ''; state.step = 0; syncChips(); paint(); if (state.view === 'diagram') fitAll(); });
+chips.append(allChip);
 data.rings.filter(isShown).forEach((r) => {
-  const b = h('button', { class: 'chip', style: `--c:${r.color}`, title: r.tagline }, r.label);
+  const b = h('button', { class: 'chip', style: `--c:${r.color}`, title: r.tagline, 'data-ring': r.id }, r.label);
   b.addEventListener('click', () => {
-    const bb = ringBounds[r.id], tall = bb.y1 - bb.y0 > 480;
-    const steps = tall ? 3 : 2; // tall rings: top half -> bottom half -> reset; short rings: zoom -> reset
     const same = state.ring === r.id;
+    if (state.view === 'wall') { state.ring = same ? '' : r.id; state.step = 0; syncChips(); paint(); return; } // simple toggle
+    const bb = ringBounds[r.id], tall = bb.y1 - bb.y0 > 480;
+    const steps = tall ? 3 : 2; // Map: tall rings: top half -> bottom half -> reset; short rings: zoom -> reset
     state.step = same ? (state.step + 1) % steps : 0;
     state.ring = same && state.step === 0 ? '' : r.id;
-    chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b && !!state.ring));
-    paint();
-    if (state.view === 'wall') return;
+    syncChips(); paint();
     if (!state.ring) return fitAll();
     if (!tall) return fitBox(bb, 40);
-    const m = bb.y0 + (bb.y1 - bb.y0) * (state.step === 0 ? 0.5 : 0.5);
+    const m = bb.y0 + (bb.y1 - bb.y0) * 0.5;
     fitBox(state.step === 0 ? { ...bb, y1: m + 20 } : { ...bb, y0: m - 20 }, 30);
   });
   chips.append(b);

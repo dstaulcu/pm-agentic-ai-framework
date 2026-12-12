@@ -24,7 +24,7 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 - **Post-it notes**, colored by ring. A small **status stamp** on each note shows *Maturity* (grey = unassessed, orange = prototype, blue = pilot, green = production) or, in *Open work* mode, how many issues are open (grey → orange → red). Red badges count open issues.
 - **Wall view** (default on screens ≤1100px wide) shows the same post-its as a board, one column per ring, with large readable text; **Map** is the concentric-circle diagram. Same colors, status stamps, filters and detail drawer in both.
 - **Presenting (tuned for 1024×768 projectors):** the page fits one screen. Click a ring chip to zoom in: the top half, then the bottom half, then back out. Use +/−/Fit, the mouse wheel and drag to pan. Details open in a slide-over drawer (Esc closes it), and the Journey strip is behind the Journey button.
-- **Filter** by ring (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
+- **Filter** by ring (the **All** chip, or clicking the active chip again, clears it; in Wall view a ring fills the whole board with larger text) (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
 - **Journey strip** (top): the human view — Pre-AI → AI → Marketplaces & plugins → Workflows / Orchestration → Shared context — with chips that jump to related components.
 - **Deep links**: `…/index.html#rag` opens straight to a component, so issues and docs can link into the diagram.
 - Footer summarises components, gaps with no operational expression, and total open issues.
