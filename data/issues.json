@@ -1,1 +1,676 @@
-{ "generatedAt": null, "issues": [] }
+{
+  "generatedAt": "2026-12-12T15:00:32.430Z",
+  "issues": [
+    {
+      "number": 61,
+      "title": "Internal agent catalog with contracts",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/61",
+      "assignees": [],
+      "components": [
+        "agent-marketplaces"
+      ],
+      "updatedAt": "2026-12-12T15:00:27Z"
+    },
+    {
+      "number": 60,
+      "title": "Risk register and constraints per agent",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/60",
+      "assignees": [],
+      "components": [
+        "risk-mgmt"
+      ],
+      "updatedAt": "2026-12-12T15:00:26Z"
+    },
+    {
+      "number": 59,
+      "title": "Handoff protocol between agents and humans",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/59",
+      "assignees": [],
+      "components": [
+        "delegation-handoff"
+      ],
+      "updatedAt": "2026-12-12T15:00:25Z"
+    },
+    {
+      "number": 58,
+      "title": "Dashboard: success rate, latency, cost per workflow",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/58",
+      "assignees": [],
+      "components": [
+        "observability"
+      ],
+      "updatedAt": "2026-12-12T15:00:24Z"
+    },
+    {
+      "number": 57,
+      "title": "End-to-end trace IDs across agent steps",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/57",
+      "assignees": [],
+      "components": [
+        "observability"
+      ],
+      "updatedAt": "2026-12-12T15:00:23Z"
+    },
+    {
+      "number": 56,
+      "title": "Retention schedule and right-to-delete for memory",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/56",
+      "assignees": [],
+      "components": [
+        "memory-governance"
+      ],
+      "updatedAt": "2026-12-12T15:00:22Z"
+    },
+    {
+      "number": 55,
+      "title": "Prompt-injection test suite and gate",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/55",
+      "assignees": [],
+      "components": [
+        "governance-safety"
+      ],
+      "updatedAt": "2026-12-12T15:00:21Z"
+    },
+    {
+      "number": 54,
+      "title": "Agent acceptable-use and guardrail policy",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/54",
+      "assignees": [],
+      "components": [
+        "governance-safety"
+      ],
+      "updatedAt": "2026-12-12T15:00:20Z"
+    },
+    {
+      "number": 53,
+      "title": "Define autonomy levels (L0-L4) per workflow",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/53",
+      "assignees": [],
+      "components": [
+        "long-term-autonomy"
+      ],
+      "updatedAt": "2026-12-12T15:00:18Z"
+    },
+    {
+      "number": 52,
+      "title": "Per-team token and spend budgets with alerts",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/52",
+      "assignees": [],
+      "components": [
+        "cost-resource"
+      ],
+      "updatedAt": "2026-12-12T15:00:17Z"
+    },
+    {
+      "number": 51,
+      "title": "Automated evaluator for answer quality",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/51",
+      "assignees": [],
+      "components": [
+        "feedback-loops"
+      ],
+      "updatedAt": "2026-12-12T15:00:16Z"
+    },
+    {
+      "number": 50,
+      "title": "Thumbs-up/down capture wired to evaluation set",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/50",
+      "assignees": [],
+      "components": [
+        "feedback-loops"
+      ],
+      "updatedAt": "2026-12-12T15:00:15Z"
+    },
+    {
+      "number": 49,
+      "title": "Undo/rollback contract for agent actions",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/49",
+      "assignees": [],
+      "components": [
+        "rollback"
+      ],
+      "updatedAt": "2026-12-12T15:00:14Z"
+    },
+    {
+      "number": 48,
+      "title": "Prioritized queue for agent work",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/48",
+      "assignees": [],
+      "components": [
+        "task-scheduling"
+      ],
+      "updatedAt": "2026-12-12T15:00:13Z"
+    },
+    {
+      "number": 47,
+      "title": "Compare ReAct, CoT and ToT on our tasks",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/47",
+      "assignees": [],
+      "components": [
+        "planning"
+      ],
+      "updatedAt": "2026-12-12T15:00:12Z"
+    },
+    {
+      "number": 46,
+      "title": "Persist workflow state across restarts",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/46",
+      "assignees": [],
+      "components": [
+        "state-persistence"
+      ],
+      "updatedAt": "2026-12-12T15:00:10Z"
+    },
+    {
+      "number": 45,
+      "title": "Pilot planner + specialist agents on one workflow",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/45",
+      "assignees": [],
+      "components": [
+        "multi-agent"
+      ],
+      "updatedAt": "2026-12-12T15:00:09Z"
+    },
+    {
+      "number": 44,
+      "title": "Shared message format between agents",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/44",
+      "assignees": [],
+      "components": [
+        "agent-coordination"
+      ],
+      "updatedAt": "2026-12-12T15:00:08Z"
+    },
+    {
+      "number": 43,
+      "title": "Weekly prompt/tool improvement review",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/43",
+      "assignees": [],
+      "components": [
+        "self-improving"
+      ],
+      "updatedAt": "2026-12-12T15:00:07Z"
+    },
+    {
+      "number": 42,
+      "title": "Carry the original user intent through handoffs",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/42",
+      "assignees": [],
+      "components": [
+        "intent-preservation"
+      ],
+      "updatedAt": "2026-12-12T15:00:05Z"
+    },
+    {
+      "number": 41,
+      "title": "Adopt a standard agent-to-agent/tool protocol",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/41",
+      "assignees": [],
+      "components": [
+        "agent-protocol"
+      ],
+      "updatedAt": "2026-12-12T15:00:04Z"
+    },
+    {
+      "number": 40,
+      "title": "Checkpointing and resume after failure",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/40",
+      "assignees": [],
+      "components": [
+        "failure-recovery"
+      ],
+      "updatedAt": "2026-12-12T15:00:03Z"
+    },
+    {
+      "number": 39,
+      "title": "Discover and attach tools at runtime",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/39",
+      "assignees": [],
+      "components": [
+        "dynamic-tooling"
+      ],
+      "updatedAt": "2026-12-12T15:00:02Z"
+    },
+    {
+      "number": 38,
+      "title": "Sandboxed execution environment for agents",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/38",
+      "assignees": [],
+      "components": [
+        "autonomous-execution"
+      ],
+      "updatedAt": "2026-12-12T15:00:02Z"
+    },
+    {
+      "number": 37,
+      "title": "Self-check step before final answer",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/37",
+      "assignees": [],
+      "components": [
+        "self-reflection"
+      ],
+      "updatedAt": "2026-12-12T15:00:01Z"
+    },
+    {
+      "number": 36,
+      "title": "Long-term memory design (what is stored and why)",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/36",
+      "assignees": [],
+      "components": [
+        "memory-systems"
+      ],
+      "updatedAt": "2026-12-12T15:00:00Z"
+    },
+    {
+      "number": 35,
+      "title": "Escalation path and SLA for stuck agents",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/35",
+      "assignees": [],
+      "components": [
+        "human-in-loop"
+      ],
+      "updatedAt": "2026-12-12T14:59:59Z"
+    },
+    {
+      "number": 34,
+      "title": "Approval gate for write actions",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/34",
+      "assignees": [],
+      "components": [
+        "human-in-loop"
+      ],
+      "updatedAt": "2026-12-12T14:59:58Z"
+    },
+    {
+      "number": 33,
+      "title": "Conversation state store with retention limits",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/33",
+      "assignees": [],
+      "components": [
+        "context-mgmt"
+      ],
+      "updatedAt": "2026-12-12T14:59:56Z"
+    },
+    {
+      "number": 32,
+      "title": "Tool call timeouts, retries and circuit breakers",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/32",
+      "assignees": [],
+      "components": [
+        "tool-orchestration"
+      ],
+      "updatedAt": "2026-12-12T14:59:55Z"
+    },
+    {
+      "number": 31,
+      "title": "Central tool registry with owners and scopes",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/31",
+      "assignees": [],
+      "components": [
+        "tool-orchestration"
+      ],
+      "updatedAt": "2026-12-12T14:59:54Z"
+    },
+    {
+      "number": 30,
+      "title": "Task decomposition templates for common requests",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/30",
+      "assignees": [],
+      "components": [
+        "goal-decomposition"
+      ],
+      "updatedAt": "2026-12-12T14:59:53Z"
+    },
+    {
+      "number": 29,
+      "title": "Schema validation for structured agent outputs",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/29",
+      "assignees": [],
+      "components": [
+        "output-validation"
+      ],
+      "updatedAt": "2026-12-12T14:59:52Z"
+    },
+    {
+      "number": 28,
+      "title": "Pick agent framework and runtime standard",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/28",
+      "assignees": [],
+      "components": [
+        "frameworks-runtimes"
+      ],
+      "updatedAt": "2026-12-12T14:59:51Z"
+    },
+    {
+      "number": 27,
+      "title": "Code assistant guardrails and review policy",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/27",
+      "assignees": [],
+      "components": [
+        "code-gen"
+      ],
+      "updatedAt": "2026-12-12T14:59:49Z"
+    },
+    {
+      "number": 26,
+      "title": "Approved image generation for internal diagrams",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/26",
+      "assignees": [],
+      "components": [
+        "image-gen"
+      ],
+      "updatedAt": "2026-12-12T14:59:47Z"
+    },
+    {
+      "number": 25,
+      "title": "Decide scope for video generation",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/25",
+      "assignees": [],
+      "components": [
+        "video-gen"
+      ],
+      "updatedAt": "2026-12-12T14:59:46Z"
+    },
+    {
+      "number": 24,
+      "title": "Decide scope for audio generation",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/24",
+      "assignees": [],
+      "components": [
+        "audio-music"
+      ],
+      "updatedAt": "2026-12-12T14:59:46Z"
+    },
+    {
+      "number": 23,
+      "title": "Voice input for hands-free status queries",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/23",
+      "assignees": [],
+      "components": [
+        "speech"
+      ],
+      "updatedAt": "2026-12-12T14:59:45Z"
+    },
+    {
+      "number": 22,
+      "title": "Retrieval quality evaluation harness",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/22",
+      "assignees": [],
+      "components": [
+        "rag"
+      ],
+      "updatedAt": "2026-12-12T14:59:44Z"
+    },
+    {
+      "number": 21,
+      "title": "Add access-control filtering to retrieval",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/21",
+      "assignees": [],
+      "components": [
+        "rag"
+      ],
+      "updatedAt": "2026-12-12T14:59:43Z"
+    },
+    {
+      "number": 20,
+      "title": "Stand up vector store and ingestion pipeline",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/20",
+      "assignees": [],
+      "components": [
+        "rag"
+      ],
+      "updatedAt": "2026-12-12T14:59:41Z"
+    },
+    {
+      "number": 19,
+      "title": "Create versioned prompt library with review",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/19",
+      "assignees": [],
+      "components": [
+        "prompt-eng"
+      ],
+      "updatedAt": "2026-12-12T14:59:40Z"
+    },
+    {
+      "number": 18,
+      "title": "Define function-calling schema conventions",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/18",
+      "assignees": [],
+      "components": [
+        "tool-use"
+      ],
+      "updatedAt": "2026-12-12T14:59:38Z"
+    },
+    {
+      "number": 17,
+      "title": "Build hallucination regression test set",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/17",
+      "assignees": [],
+      "components": [
+        "hallucination"
+      ],
+      "updatedAt": "2026-12-12T14:59:37Z"
+    },
+    {
+      "number": 16,
+      "title": "Citation-required mode for factual answers",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/16",
+      "assignees": [],
+      "components": [
+        "hallucination"
+      ],
+      "updatedAt": "2026-12-12T14:59:36Z"
+    },
+    {
+      "number": 15,
+      "title": "Accept screenshots as agent input",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/15",
+      "assignees": [],
+      "components": [
+        "multimodal"
+      ],
+      "updatedAt": "2026-12-12T14:59:35Z"
+    },
+    {
+      "number": 14,
+      "title": "Meeting and thread summarizer with source links",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/14",
+      "assignees": [],
+      "components": [
+        "summarisation"
+      ],
+      "updatedAt": "2026-12-12T14:59:33Z"
+    },
+    {
+      "number": 13,
+      "title": "User preference profile for response style",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/13",
+      "assignees": [],
+      "components": [
+        "personalisation"
+      ],
+      "updatedAt": "2026-12-12T14:59:31Z"
+    },
+    {
+      "number": 12,
+      "title": "Retire legacy LSTM forecasting job",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/12",
+      "assignees": [],
+      "components": [
+        "rnn-lstm"
+      ],
+      "updatedAt": "2026-12-12T14:59:30Z"
+    },
+    {
+      "number": 11,
+      "title": "Evaluate image classification for document triage",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/11",
+      "assignees": [],
+      "components": [
+        "cnn"
+      ],
+      "updatedAt": "2026-12-12T14:59:29Z"
+    },
+    {
+      "number": 10,
+      "title": "Inventory embedding models in use",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/10",
+      "assignees": [],
+      "components": [
+        "transformers"
+      ],
+      "updatedAt": "2026-12-12T14:59:28Z"
+    },
+    {
+      "number": 9,
+      "title": "Add model-version pinning and upgrade runbook",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/9",
+      "assignees": [],
+      "components": [
+        "llm"
+      ],
+      "updatedAt": "2026-12-12T14:59:27Z"
+    },
+    {
+      "number": 8,
+      "title": "Approve LLM provider shortlist and fallback order",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/8",
+      "assignees": [],
+      "components": [
+        "llm"
+      ],
+      "updatedAt": "2026-12-12T14:59:25Z"
+    },
+    {
+      "number": 7,
+      "title": "Assess fine-tune vs prompt-only for domain vocabulary",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/7",
+      "assignees": [],
+      "components": [
+        "transfer-learning"
+      ],
+      "updatedAt": "2026-12-12T14:59:22Z"
+    },
+    {
+      "number": 6,
+      "title": "Document long-context limits for our primary model",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/6",
+      "assignees": [],
+      "components": [
+        "attention"
+      ],
+      "updatedAt": "2026-12-12T14:59:21Z"
+    },
+    {
+      "number": 5,
+      "title": "Cluster unlabeled incidents to discover new categories",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/5",
+      "assignees": [],
+      "components": [
+        "unsupervised"
+      ],
+      "updatedAt": "2026-12-12T14:59:20Z"
+    },
+    {
+      "number": 4,
+      "title": "Prototype reward signal from human approvals",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/4",
+      "assignees": [],
+      "components": [
+        "reinforcement"
+      ],
+      "updatedAt": "2026-12-12T14:59:19Z"
+    },
+    {
+      "number": 3,
+      "title": "Train ticket-priority classifier",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/3",
+      "assignees": [],
+      "components": [
+        "supervised"
+      ],
+      "updatedAt": "2026-12-12T14:59:17Z"
+    },
+    {
+      "number": 2,
+      "title": "Evaluate reasoning models for multi-step triage",
+      "state": "open",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/2",
+      "assignees": [],
+      "components": [
+        "reasoning"
+      ],
+      "updatedAt": "2026-12-12T14:59:15Z"
+    },
+    {
+      "number": 1,
+      "title": "Standardize NLP intake for support tickets",
+      "state": "closed",
+      "url": "https://github.com/dstaulcu/pm-agentic-ai-framework/issues/1",
+      "assignees": [],
+      "components": [
+        "nlp"
+      ],
+      "updatedAt": "2026-12-12T14:59:14Z"
+    }
+  ]
+}

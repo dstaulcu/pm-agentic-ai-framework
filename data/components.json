@@ -1,5 +1,5 @@
 {
-  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>.",
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example).",
   "rings": [
     {
       "id": "ai-ml",
@@ -47,16 +47,22 @@
       "label": "Natural Language Processing",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Natural Language Processing in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "reasoning",
       "label": "Reasoning & Problem Solving",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -65,16 +71,22 @@
       "label": "Supervised Learning",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Supervised Learning in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "reinforcement",
       "label": "Reinforcement Learning",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -83,7 +95,7 @@
       "label": "Unsupervised Learning",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -92,16 +104,22 @@
       "label": "Attention Mechanisms",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Attention Mechanisms in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "transfer-learning",
       "label": "Transfer Learning",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -110,16 +128,22 @@
       "label": "Large Language Models (LLMs)",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Large Language Models (LLMs) in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "transformers",
       "label": "Transformers",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -137,7 +161,7 @@
       "label": "Recurrent Networks & LSTMs",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -146,7 +170,7 @@
       "label": "Convolutional Neural Networks (CNNs)",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -155,7 +179,7 @@
       "label": "Personalisation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -164,16 +188,22 @@
       "label": "Summarisation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Summarisation in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "multimodal",
       "label": "Multimodal Generation (text, image, audio)",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -182,7 +212,7 @@
       "label": "Hallucination Mitigation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -191,16 +221,22 @@
       "label": "Tool Use & Function Calling",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Tool Use & Function Calling in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "prompt-eng",
       "label": "Prompt Engineering",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -209,16 +245,22 @@
       "label": "Retrieval-Augmented Generation (RAG)",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 0,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Retrieval-Augmented Generation (RAG) in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "speech",
       "label": "Speech Interfaces (TTS & ASR)",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -227,7 +269,7 @@
       "label": "Audio/Music Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -236,7 +278,7 @@
       "label": "Video Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -245,7 +287,7 @@
       "label": "Image Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -254,25 +296,37 @@
       "label": "Code Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Code Generation in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "frameworks-runtimes",
       "label": "Frameworks & Runtimes",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Frameworks & Runtimes in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "output-validation",
       "label": "Output Validation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -281,7 +335,7 @@
       "label": "Goal Decomposition",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -290,7 +344,7 @@
       "label": "Tool Orchestration (actions/plugins)",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -299,7 +353,7 @@
       "label": "Context Management (state & history)",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -308,16 +362,22 @@
       "label": "Human-in-the-Loop Oversight",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Human-in-the-Loop Oversight in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "memory-systems",
       "label": "Memory Systems (short-term & long-term)",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -326,7 +386,7 @@
       "label": "Self-reflection & Error Recovery",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -335,7 +395,7 @@
       "label": "Autonomous Execution",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -344,7 +404,7 @@
       "label": "Dynamic Tooling",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -353,7 +413,7 @@
       "label": "Failure Recovery & Replanning",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -362,7 +422,7 @@
       "label": "Agent Protocol",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -371,7 +431,7 @@
       "label": "Intent Preservation",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -380,7 +440,7 @@
       "label": "Self-Improving Agents",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -389,7 +449,7 @@
       "label": "Agent Coordination & Communication",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -398,7 +458,7 @@
       "label": "Multi-agent Collaboration",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -407,7 +467,7 @@
       "label": "State Persistence",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -416,16 +476,22 @@
       "label": "Planning (ReAct, CoT, ToT)",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 0,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Planning (ReAct, CoT, ToT) in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "task-scheduling",
       "label": "Task Scheduling & Prioritisation",
       "ring": "agentic-ai",
       "group": "management",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -434,7 +500,7 @@
       "label": "Rollback Mechanisms",
       "ring": "agentic-ai",
       "group": "management",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -443,7 +509,7 @@
       "label": "Feedback Loops & Evaluators",
       "ring": "agentic-ai",
       "group": "management",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -452,7 +518,7 @@
       "label": "Cost & Resource Management",
       "ring": "agentic-ai",
       "group": "management",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -461,7 +527,7 @@
       "label": "Long-term Autonomy & Goal Chaining",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -470,16 +536,22 @@
       "label": "Governance, Safety & Guardrails",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Governance, Safety & Guardrails in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ]
     },
     {
       "id": "memory-governance",
       "label": "Memory Governance & Retention Policies",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -488,7 +560,7 @@
       "label": "Observability & Tracing",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -497,7 +569,7 @@
       "label": "Delegation & Handoff Protocol",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -506,7 +578,7 @@
       "label": "Risk Management & Constraints",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     },
@@ -515,7 +587,7 @@
       "label": "Agent Marketplaces & Contracts",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 0,
+      "maturity": 1,
       "description": "",
       "expressions": []
     }
