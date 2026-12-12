@@ -23,14 +23,14 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 - **Click a component** (or press Enter on it) → right-hand panel shows its maturity, **Operational expressions** (what we actually run, with links and owners; gaps are called out), and **Linked issues** with open/closed state.
 - **Color by** *Maturity* (grey → yellow → light green → green = unassessed / prototype / pilot / production) or *Open work* (more orange = more open issues). Red badges show open-issue counts.
 - **Filter** by ring (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
-- **Journey strip** (top): the human view — Pre-AI → AI → Marketplaces & plugins → Workflows / Orchestration → Shared context — with "Examples spotted" and chips that jump to related components.
+- **Journey strip** (top): the human view — Pre-AI → AI → Marketplaces & plugins → Workflows / Orchestration → Shared context — with chips that jump to related components.
 - **Deep links**: `…/index.html#rag` opens straight to a component, so issues and docs can link into the diagram.
 - Footer summarises components, gaps with no operational expression, and total open issues.
 
 ## How state gets in
 1. **Issues → diagram.** Label any issue `component:<id>` (ids are in `data/components.json`). `.github/workflows/build-site.yml` runs on push, on issue changes and nightly, syncs them to `data/issues.json` and rebuilds the page. Use the **Component work item** issue form to file them.
 2. **Maturity and expressions** are hand-edited in `data/components.json` (`maturity` 0–3; `expressions: [{name, url, owner, note}]`).
-3. **Journey examples** go in `data/journey.json`.
+3. **Journey stages** and the components they link to are in `data/journey.json`.
 
 ## Use as a template
 - `node scripts/create-labels.mjs` — creates the 53 `component:<id>` labels.

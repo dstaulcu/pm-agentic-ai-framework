@@ -1,10 +1,51 @@
 {
-  "_note": "Human-perspective journey from docs/journey.png. Plates = Work, Family, Health, Learning, Home; fewer dropped plates as shared context matures. 'examples' = team-spotted real examples (fill in). 'components' = ids from components.json that characterise the stage.",
+  "_note": "Human-perspective journey from docs/journey.jpg. 'components' = ids from components.json that characterise the stage.",
   "stages": [
-    { "id": "pre-ai", "label": "Pre-AI", "summary": "Working alone at the desk; plates wobble and collaboration is chaotic.", "examples": [], "components": [] },
-    { "id": "ai", "label": "AI", "summary": "Assisted by AI (exoskeleton legs); individuals faster but work still uncoordinated.", "examples": [], "components": ["llm", "prompt-eng", "code-gen"] },
-    { "id": "marketplaces", "label": "Marketplaces and plugins", "summary": "Reusable tools/agents are shared; coordination starts to converge.", "examples": [], "components": ["tool-use", "agent-marketplaces", "dynamic-tooling"] },
-    { "id": "workflows", "label": "Workflows / Orchestration", "summary": "Agents aligned in repeatable flows; plates stay balanced.", "examples": [], "components": ["tool-orchestration", "multi-agent", "task-scheduling"] },
-    { "id": "shared-context", "label": "Shared context", "summary": "Running free: techniques, tools, areas, projects all tagged and shared with agents.", "examples": [], "components": ["context-mgmt", "state-persistence", "memory-governance"] }
+    {
+      "id": "pre-ai",
+      "label": "Pre-AI",
+      "summary": "Working alone at the desk; plates wobble and collaboration is chaotic.",
+      "components": []
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "summary": "Assisted by AI (exoskeleton legs); individuals faster but work still uncoordinated.",
+      "components": [
+        "llm",
+        "prompt-eng",
+        "code-gen"
+      ]
+    },
+    {
+      "id": "marketplaces",
+      "label": "Marketplaces and plugins",
+      "summary": "Reusable tools/agents are shared; coordination starts to converge.",
+      "components": [
+        "tool-use",
+        "agent-marketplaces",
+        "dynamic-tooling"
+      ]
+    },
+    {
+      "id": "workflows",
+      "label": "Workflows / Orchestration",
+      "summary": "Agents aligned in repeatable flows; plates stay balanced.",
+      "components": [
+        "tool-orchestration",
+        "multi-agent",
+        "task-scheduling"
+      ]
+    },
+    {
+      "id": "shared-context",
+      "label": "Shared context",
+      "summary": "Running free: techniques, tools, areas, projects all tagged and shared with agents.",
+      "components": [
+        "context-mgmt",
+        "state-persistence",
+        "memory-governance"
+      ]
+    }
   ]
 }

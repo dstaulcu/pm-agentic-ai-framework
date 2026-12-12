@@ -133,12 +133,10 @@ if (location.hash.length > 1) state.sel = location.hash.slice(1);
 window.addEventListener('hashchange', () => { state.sel = location.hash.slice(1); renderPanel(); paint(); });
 renderPanel(); paint();
 
-// ---- journey strip (human perspective, from docs/journey.png)
+// ---- journey strip (human perspective, from docs/journey.jpg)
 const J = document.getElementById('journey');
 journey.stages.forEach((st, i) => J.append(h('div', { class: 'stage' },
   h('div', { class: 'n' }, String(i + 1)), h('b', {}, st.label), h('p', {}, st.summary),
-  h('div', { class: 'ex' }, h('i', {}, 'Examples spotted'),
-    st.examples.length ? h('ul', {}, st.examples.map((e) => h('li', {}, e))) : h('span', { class: 'gap' }, ' none yet')),
   st.components?.length ? h('div', { class: 'links' }, st.components.map((id) => { const b = h('button', {}, ringLabel(id)); b.addEventListener('click', () => select(id)); return b; })) : '')));
 const why = h('button', { class: 'whybtn', title: 'The human side of the journey' }, 'What we\u2019re playing for \u2192');
 why.addEventListener('click', () => document.getElementById('why').showModal());
