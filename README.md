@@ -1,5 +1,7 @@
 # Agentic AI: A Complete Framework — interactive tracker
 
+**▶ Live page: https://dstaulcu.github.io/pm-agentic-ai-framework/**
+
 A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`). Every component of the framework shows what is **already operating** and which **GitHub issues** are needed to mature it. Built as a **template**: clone it, replace the demo data, and host the single HTML file anywhere.
 
 ![Component selected: maturity colors, open-issue badges, linked issues](docs/preview-component.png)
