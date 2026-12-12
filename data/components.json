@@ -1,0 +1,523 @@
+{
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>.",
+  "rings": [
+    {
+      "id": "ai-ml",
+      "label": "AI & ML",
+      "tagline": "Turn your data into decisions",
+      "color": "#1f3fa8"
+    },
+    {
+      "id": "deep-learning",
+      "label": "Deep Learning",
+      "tagline": "Multi-layered neural networks for complex tasks",
+      "color": "#1f9d55"
+    },
+    {
+      "id": "gen-ai",
+      "label": "Gen AI",
+      "tagline": "Create new content",
+      "color": "#e08a1e"
+    },
+    {
+      "id": "ai-agents",
+      "label": "AI Agents",
+      "tagline": "Autonomous tasks",
+      "color": "#c62828"
+    },
+    {
+      "id": "agentic-ai",
+      "label": "Agentic AI",
+      "tagline": "Automate entire processes with automation",
+      "color": "#222222"
+    }
+  ],
+  "groups": {
+    "foundation": "Foundation",
+    "outputs": "Outputs & Interfaces",
+    "creation": "Creation",
+    "core-systems": "Core Systems",
+    "capabilities": "Agent Capabilities",
+    "management": "Agent Management",
+    "governance": "Governance & Future"
+  },
+  "components": [
+    {
+      "id": "nlp",
+      "label": "Natural Language Processing",
+      "ring": "ai-ml",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "reasoning",
+      "label": "Reasoning & Problem Solving",
+      "ring": "ai-ml",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "supervised",
+      "label": "Supervised Learning",
+      "ring": "ai-ml",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "reinforcement",
+      "label": "Reinforcement Learning",
+      "ring": "ai-ml",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "unsupervised",
+      "label": "Unsupervised Learning",
+      "ring": "ai-ml",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "attention",
+      "label": "Attention Mechanisms",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "transfer-learning",
+      "label": "Transfer Learning",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "llm",
+      "label": "Large Language Models (LLMs)",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "transformers",
+      "label": "Transformers",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "deep-belief",
+      "label": "Deep Belief Networks",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "rnn-lstm",
+      "label": "Recurrent Networks & LSTMs",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "cnn",
+      "label": "Convolutional Neural Networks (CNNs)",
+      "ring": "deep-learning",
+      "group": "foundation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "personalisation",
+      "label": "Personalisation",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "summarisation",
+      "label": "Summarisation",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "multimodal",
+      "label": "Multimodal Generation (text, image, audio)",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "hallucination",
+      "label": "Hallucination Mitigation",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "tool-use",
+      "label": "Tool Use & Function Calling",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "prompt-eng",
+      "label": "Prompt Engineering",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "rag",
+      "label": "Retrieval-Augmented Generation (RAG)",
+      "ring": "gen-ai",
+      "group": "creation",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "speech",
+      "label": "Speech Interfaces (TTS & ASR)",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "audio-music",
+      "label": "Audio/Music Generation",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "video-gen",
+      "label": "Video Generation",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "image-gen",
+      "label": "Image Generation",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "code-gen",
+      "label": "Code Generation",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "frameworks-runtimes",
+      "label": "Frameworks & Runtimes",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "output-validation",
+      "label": "Output Validation",
+      "ring": "gen-ai",
+      "group": "outputs",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "goal-decomposition",
+      "label": "Goal Decomposition",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "tool-orchestration",
+      "label": "Tool Orchestration (actions/plugins)",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "context-mgmt",
+      "label": "Context Management (state & history)",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "human-in-loop",
+      "label": "Human-in-the-Loop Oversight",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "memory-systems",
+      "label": "Memory Systems (short-term & long-term)",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "self-reflection",
+      "label": "Self-reflection & Error Recovery",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "autonomous-execution",
+      "label": "Autonomous Execution",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "dynamic-tooling",
+      "label": "Dynamic Tooling",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "failure-recovery",
+      "label": "Failure Recovery & Replanning",
+      "ring": "ai-agents",
+      "group": "core-systems",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "agent-protocol",
+      "label": "Agent Protocol",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "intent-preservation",
+      "label": "Intent Preservation",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "self-improving",
+      "label": "Self-Improving Agents",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "agent-coordination",
+      "label": "Agent Coordination & Communication",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "multi-agent",
+      "label": "Multi-agent Collaboration",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "state-persistence",
+      "label": "State Persistence",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "planning",
+      "label": "Planning (ReAct, CoT, ToT)",
+      "ring": "agentic-ai",
+      "group": "capabilities",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "task-scheduling",
+      "label": "Task Scheduling & Prioritisation",
+      "ring": "agentic-ai",
+      "group": "management",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "rollback",
+      "label": "Rollback Mechanisms",
+      "ring": "agentic-ai",
+      "group": "management",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "feedback-loops",
+      "label": "Feedback Loops & Evaluators",
+      "ring": "agentic-ai",
+      "group": "management",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "cost-resource",
+      "label": "Cost & Resource Management",
+      "ring": "agentic-ai",
+      "group": "management",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "long-term-autonomy",
+      "label": "Long-term Autonomy & Goal Chaining",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "governance-safety",
+      "label": "Governance, Safety & Guardrails",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "memory-governance",
+      "label": "Memory Governance & Retention Policies",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "observability",
+      "label": "Observability & Tracing",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "delegation-handoff",
+      "label": "Delegation & Handoff Protocol",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "risk-mgmt",
+      "label": "Risk Management & Constraints",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    },
+    {
+      "id": "agent-marketplaces",
+      "label": "Agent Marketplaces & Contracts",
+      "ring": "agentic-ai",
+      "group": "governance",
+      "maturity": 0,
+      "description": "",
+      "expressions": []
+    }
+  ]
+}

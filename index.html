@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic AI: A Complete Framework</title>
+  <link rel="stylesheet" href="src/styles.css">
+</head>
+<body>
+  <header>
+    <h1><span class="r">Agentic</span> <span class="b">AI:</span> A Complete Framework</h1>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search components…" aria-label="Search components">
+      <div class="seg" role="group" aria-label="Color by">
+        <button data-mode="maturity" class="on">Maturity</button>
+        <button data-mode="work">Open work</button>
+      </div>
+      <select id="group" aria-label="Filter by section"><option value="">All sections</option></select>
+    </div>
+    <div id="rings" class="ringchips"></div>
+  </header>
+  <section id="journey" aria-label="Human journey"></section>
+  <main>
+    <div id="diagram" aria-label="Framework diagram"></div>
+    <aside id="panel" aria-live="polite"></aside>
+  </main>
+  <footer id="legend"></footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

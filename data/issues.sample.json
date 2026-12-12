@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-12T00:00:00Z",
+  "_note": "FIXTURE ONLY - fake issues to demo the UI. Real data comes from scripts/sync-issues.mjs.",
+  "issues": [
+    { "number": 1, "title": "[sample] Stand up vector store for RAG", "state": "open", "url": "#", "assignees": [], "components": ["rag"], "updatedAt": "2026-12-01T00:00:00Z" },
+    { "number": 2, "title": "[sample] Add trace IDs across agent tool calls", "state": "open", "url": "#", "assignees": [], "components": ["observability", "tool-orchestration"], "updatedAt": "2026-12-03T00:00:00Z" },
+    { "number": 3, "title": "[sample] Define rollback contract for agent actions", "state": "closed", "url": "#", "assignees": [], "components": ["rollback"], "updatedAt": "2026-11-20T00:00:00Z" }
+  ]
+}
