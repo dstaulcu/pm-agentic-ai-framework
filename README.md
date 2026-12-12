@@ -4,8 +4,6 @@
 
 A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`). Every component of the framework shows what is **already operating** and which **GitHub issues** are needed to mature it. Built as a **template**: clone it, replace the demo data, and host the single HTML file anywhere.
 
-![Component selected: maturity colors, open-issue badges, linked issues](docs/preview-component.png)
-
 ### What we're playing for
 ![From Pre-AI to shared context: every plate spinning, nothing dropped](docs/journey.jpg)
 
@@ -47,7 +45,7 @@ index.html, src/        app source (SVG ring diagram, panel, filters)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
 scripts/                build, sync-issues, create-labels, seed-issues, check-layout
 .github/                build-site workflow, issue form
-docs/                   whiteboard.jpg, journey.jpg, preview-component.png
+docs/                   whiteboard.jpg, journey.jpg
 ```
 
 ## Known gaps
