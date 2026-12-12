@@ -30,6 +30,8 @@ const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
 const openCount = (id) => (issuesBy[id] || []).filter((i) => i.state === 'open').length;
 const ringOf = Object.fromEntries(data.rings.map((r) => [r.id, r]));
+const isShown = (r) => r.show !== false;
+const live = data.components.filter((c) => isShown(ringOf[c.ring]));
 
 function fillFor(c) {
   if (state.mode === 'maturity') return MCOL[c.maturity] ?? MCOL[0];
@@ -48,15 +50,16 @@ const ringBounds = {};
 const rings = data.rings;
 [...rings].reverse().forEach((r, ri) => {
   const i = rings.length - 1 - ri, c = center(i);
-  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring', stroke: r.color, 'data-ring': r.id }));
+  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring' + (isShown(r) ? '' : ' ghost'), stroke: r.color, 'data-ring': r.id }));
 });
 rings.forEach((r, i) => { // ring titles along the tangent point at the top of each crescent
   const c = center(i);
-  const t = el('text', { x: c.x + RADII[i] * 0.02, y: c.y - RADII[i] + 22, class: 'ringlabel', fill: r.color, 'text-anchor': 'middle' }, r.label);
+  const t = el('text', { x: c.x + RADII[i] * 0.02, y: c.y - RADII[i] + 22, class: 'ringlabel' + (isShown(r) ? '' : ' ghost'), fill: r.color, 'text-anchor': 'middle' }, r.label);
   svg.append(t);
 });
 const nodeEls = {};
 rings.forEach((r, i) => {
+  if (!isShown(r)) return;
   const comps = data.components.filter((c) => c.ring === r.id);
   const pos = layoutRing(i, comps.length);
   ringBounds[r.id] = pos.reduce((b, p) => ({ x0: Math.min(b.x0, p.x - p.w / 2), y0: Math.min(b.y0, p.y - p.h / 2), x1: Math.max(b.x1, p.x + p.w / 2), y1: Math.max(b.y1, p.y + p.h / 2) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
@@ -116,7 +119,7 @@ dia.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preve
 window.addEventListener('resize', () => fitBox(...lastFit));
 
 function paint() {
-  for (const c of data.components) {
+  for (const c of live) {
     const g = nodeEls[c.id], n = openCount(c.id);
     g.querySelector('.stamp').setAttribute('fill', fillFor(c));
     g.classList.toggle('dim', !visible(c));
@@ -125,7 +128,7 @@ function paint() {
     b.style.display = n ? '' : 'none';
     b.querySelector('text').textContent = n;
   }
-  for (const c of data.components) {
+  for (const c of live) {
     const w = wallEls[c.id], n = openCount(c.id);
     w.querySelector('.stamp').style.background = fillFor(c);
     w.classList.toggle('dim', !visible(c));
@@ -136,15 +139,15 @@ function paint() {
   const items = state.mode === 'maturity'
     ? MATURITY.map((m, i) => [MCOL[i], m]) : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
   items.forEach(([c, t]) => L.append(h('span', { class: 'lg' }, h('i', { style: `background:${c}` }), t)));
-  const gaps = data.components.filter((c) => c.expressions.length === 0).length;
-  L.append(h('span', { class: 'lg stat' }, `${data.components.length} components · ${gaps} with no operational expression · ${issueData.issues.filter((i) => i.state === 'open').length} open issues`));
+  const gaps = live.filter((c) => c.expressions.length === 0).length;
+  L.append(h('span', { class: 'lg stat' }, `${live.length} components · ${gaps} with no operational expression · ${issueData.issues.filter((i) => i.state === 'open' && i.components.some((id) => ringOf[data.components.find((c) => c.id === id)?.ring] && isShown(ringOf[data.components.find((c) => c.id === id).ring]))).length} open issues`));
 }
 
 
 // ---- wall view: the same post-its as a board, one column per ring (big, readable text)
 const wallEl = document.getElementById('wall'), wallEls = {};
 const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
-data.rings.forEach((r) => {
+data.rings.filter(isShown).forEach((r) => {
   const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
   const col = h('section', { class: 'wcol', style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
     h('header', {}, h('b', {}, r.label), h('span', {}, r.tagline)));
@@ -157,7 +160,7 @@ data.rings.forEach((r) => {
   });
   col.append(list); wallEl.append(col);
 });
-wallEl.style.gridTemplateColumns = data.rings.map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
+wallEl.style.gridTemplateColumns = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
 function setView(v) {
   state.view = v;
   document.getElementById('diagram').hidden = v !== 'diagram';
@@ -197,14 +200,14 @@ function renderPanel() {
 
 // ---- controls
 document.getElementById('search').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); paint(); });
-document.querySelectorAll('.seg button').forEach((b) => b.addEventListener('click', () => {
-  state.mode = b.dataset.mode; document.querySelectorAll('.seg button').forEach((x) => x.classList.toggle('on', x === b)); paint();
+document.querySelectorAll('.seg:not(.viewseg) button').forEach((b) => b.addEventListener('click', () => {
+  state.mode = b.dataset.mode; document.querySelectorAll('.seg:not(.viewseg) button').forEach((x) => x.classList.toggle('on', x === b)); paint();
 }));
 const gs = document.getElementById('group');
 Object.entries(data.groups).forEach(([k, v]) => gs.append(h('option', { value: k }, v)));
 gs.addEventListener('change', () => { state.group = gs.value; paint(); });
 const chips = document.getElementById('rings');
-data.rings.forEach((r) => {
+data.rings.filter(isShown).forEach((r) => {
   const b = h('button', { class: 'chip', style: `--c:${r.color}`, title: r.tagline }, r.label);
   b.addEventListener('click', () => {
     const bb = ringBounds[r.id], tall = bb.y1 - bb.y0 > 480;

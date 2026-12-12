@@ -86,7 +86,7 @@ footer { flex:0 0 auto; padding:4px 14px; font-size:12px; gap:4px 14px } #credit
 
 /* ===== wall view ===== */
 .viewseg button.on { background:#222; color:#fff }
-#wall { position:absolute; inset:0; overflow:auto; display:grid; gap:12px; padding:10px 12px; background:#f3f5f7; align-content:start; font-size:clamp(12px, 1.05vw, 18px); }
+#wall { position:absolute; inset:0; overflow:auto; display:grid; gap:12px; padding:10px 12px; background:#f3f5f7; align-content:start; font-size:clamp(12px, 1.22vw, 22px); }
 #wall[hidden], #diagram[hidden] { display:none }
 .wcol { min-width:0 }
 .wcol header { border-bottom:4px solid var(--ring); margin-bottom:8px; padding-bottom:3px }
@@ -101,3 +101,6 @@ footer { flex:0 0 auto; padding:4px 14px; font-size:12px; gap:4px 14px } #credit
 .note .stamp { position:absolute; left:.45em; bottom:.45em; width:.7em; height:.7em; border-radius:50%; border:1.5px solid #fff }
 .note .cnt { position:absolute; right:-2px; top:-2px; background:#c62828; color:#fff; border-radius:999px; font:700 .75em/1 sans-serif; padding:.25em .45em; font-style:normal }
 .note .cnt[hidden] { display:none }
+
+.ring.ghost { opacity:.3; stroke-dasharray:10 8; stroke-width:3 }
+.ringlabel.ghost { opacity:.35; font-size:18px }

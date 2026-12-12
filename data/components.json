@@ -1,17 +1,19 @@
 {
-  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example).",
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them.",
   "rings": [
     {
       "id": "ai-ml",
       "label": "AI & ML",
       "tagline": "Turn your data into decisions",
-      "color": "#1f3fa8"
+      "color": "#1f3fa8",
+      "show": false
     },
     {
       "id": "deep-learning",
       "label": "Deep Learning",
       "tagline": "Multi-layered neural networks for complex tasks",
-      "color": "#1f9d55"
+      "color": "#1f9d55",
+      "show": false
     },
     {
       "id": "gen-ai",

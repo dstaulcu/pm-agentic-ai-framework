@@ -56,3 +56,6 @@ A few component boxes straddle ring lines near the inner rings; ring titles can 
 ## Credits
 - **Framework infographic** ("Agentic AI: A Complete Framework", whiteboard): found on Instagram while searching for "agentic ai complete framework"; the original author is not yet identified. This project is a redrawn, interactive interpretation of that framework (`docs/whiteboard.jpg` is kept for reference only). If you know the creator, please open an issue or PR so we can credit them properly and, if they prefer, remove the reference photo.
 - **"What we're playing for" journey art** (`docs/journey.jpg`): concept art shared with the team; source to be added.
+
+## Hiding rings
+Set `"show": false` on a ring in `data/components.json` to drop it from the Wall view, chips and counts (the Map keeps it as a faint context circle). The AI & ML and Deep Learning rings are hidden by default because the team is well past that stage; remove the key to show them again.

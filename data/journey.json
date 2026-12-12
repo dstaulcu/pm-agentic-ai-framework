@@ -12,7 +12,7 @@
       "label": "AI",
       "summary": "Assisted by AI (exoskeleton legs); individuals faster but work still uncoordinated.",
       "components": [
-        "llm",
+        "rag",
         "prompt-eng",
         "code-gen"
       ]
