@@ -104,3 +104,12 @@ footer { flex:0 0 auto; padding:4px 14px; font-size:12px; gap:4px 14px } #credit
 
 .ring.ghost { opacity:.3; stroke-dasharray:10 8; stroke-width:3 }
 .ringlabel.ghost { opacity:.35; font-size:18px }
+
+/* Wall: make room for the drawer instead of sliding over the last column */
+#wall { transition:right .18s; }
+body.panel-open #wall { right:340px; }
+@media (max-width:520px) { body.panel-open #wall { right:0; } }
+body.panel-open #wall { font-size:clamp(10.5px, 0.95vw, 18px); }
+.note { overflow-wrap:anywhere; padding-left:1.25em; }
+.note .stamp { left:.35em; }
+.note.sel, .note:hover, .note:focus-visible { clip-path:none; }
