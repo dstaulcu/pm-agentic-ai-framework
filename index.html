@@ -10,16 +10,22 @@
   <header>
     <h1><span class="r">Agentic</span> <span class="b">AI:</span> A Complete Framework</h1>
     <div class="controls">
-      <input id="search" type="search" placeholder="Search components…" aria-label="Search components">
+      <input id="search" type="search" placeholder="Search…" aria-label="Search components">
       <div class="seg" role="group" aria-label="Color by">
         <button data-mode="maturity" class="on">Maturity</button>
         <button data-mode="work">Open work</button>
       </div>
       <select id="group" aria-label="Filter by section"><option value="">All sections</option></select>
+      <div id="rings" class="ringchips"></div>
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
+        <button id="zfit" title="Show whole diagram">Fit</button>
+        <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+      </div>
+      <button id="jtoggle" class="jtoggle" aria-expanded="false">Journey</button>
     </div>
-    <div id="rings" class="ringchips"></div>
   </header>
-  <section id="journey" aria-label="Human journey"></section>
+  <section id="journey" class="journey" aria-label="Human journey"></section>
   <dialog id="why" aria-label="What we're playing for">
     <form method="dialog"><button class="x" aria-label="Close">×</button></form>
     <h2>What we're playing for</h2>

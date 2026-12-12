@@ -21,7 +21,8 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 
 ## What you can do in the page
 - **Click a component** (or press Enter on it) → right-hand panel shows its maturity, **Operational expressions** (what we actually run, with links and owners; gaps are called out), and **Linked issues** with open/closed state.
-- **Color by** *Maturity* (grey → yellow → light green → green = unassessed / prototype / pilot / production) or *Open work* (more orange = more open issues). Red badges show open-issue counts.
+- **Post-it notes**, colored by ring. A small **status stamp** on each note shows *Maturity* (grey = unassessed, orange = prototype, blue = pilot, green = production) or, in *Open work* mode, how many issues are open (grey → orange → red). Red badges count open issues.
+- **Presenting (tuned for 1024×768 projectors):** the page fits one screen. Click a ring chip to zoom in: the top half, then the bottom half, then back out. Use +/−/Fit, the mouse wheel and drag to pan. Details open in a slide-over drawer (Esc closes it), and the Journey strip is behind the Journey button.
 - **Filter** by ring (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
 - **Journey strip** (top): the human view — Pre-AI → AI → Marketplaces & plugins → Workflows / Orchestration → Shared context — with chips that jump to related components.
 - **Deep links**: `…/index.html#rag` opens straight to a component, so issues and docs can link into the diagram.

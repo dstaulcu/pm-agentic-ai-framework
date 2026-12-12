@@ -20,8 +20,11 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 const MATURITY = ['Unassessed', 'Idea / prototype', 'Pilot / partial', 'Production'];
-const MCOL = ['#f4f1ea', '#fde9a8', '#b9e0b0', '#5cb85c'];
-const state = { mode: 'maturity', ring: '', group: '', q: '', sel: null };
+const MCOL = ['#b8b8b8', '#f5a623', '#3d9be9', '#2e9e4f']; // status stamp: unassessed, prototype, pilot, production
+const POSTIT = { 'ai-ml': '#eaf47a', 'deep-learning': '#cfe96b', 'gen-ai': '#ffe66b', 'ai-agents': '#ffcf5e', 'agentic-ai': '#a9d2f5' };
+const WCOL = ['#b8b8b8', '#f5a623', '#ef7d22', '#d9480f'];
+const tilt = (id) => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997; return ((s % 50) - 25) / 10; };
+const state = { mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
@@ -30,8 +33,7 @@ const ringOf = Object.fromEntries(data.rings.map((r) => [r.id, r]));
 
 function fillFor(c) {
   if (state.mode === 'maturity') return MCOL[c.maturity] ?? MCOL[0];
-  const n = openCount(c.id);
-  return n === 0 ? '#f4f1ea' : n === 1 ? '#ffd6a5' : n === 2 ? '#ffab6b' : '#ff7a45';
+  return WCOL[Math.min(3, openCount(c.id))];
 }
 function visible(c) {
   if (state.ring && c.ring !== state.ring) return false;
@@ -41,7 +43,8 @@ function visible(c) {
 }
 
 // ---- diagram
-const svg = el('svg', { viewBox: `0 0 ${VIEW.w} ${VIEW.h}`, role: 'img' });
+const svg = el('svg', { viewBox: `0 0 ${VIEW.w} ${VIEW.h}`, role: 'img', preserveAspectRatio: 'xMidYMid meet' });
+const ringBounds = {};
 const rings = data.rings;
 [...rings].reverse().forEach((r, ri) => {
   const i = rings.length - 1 - ri, c = center(i);
@@ -56,10 +59,13 @@ const nodeEls = {};
 rings.forEach((r, i) => {
   const comps = data.components.filter((c) => c.ring === r.id);
   const pos = layoutRing(i, comps.length);
+  ringBounds[r.id] = pos.reduce((b, p) => ({ x0: Math.min(b.x0, p.x - p.w / 2), y0: Math.min(b.y0, p.y - p.h / 2), x1: Math.max(b.x1, p.x + p.w / 2), y1: Math.max(b.y1, p.y + p.h / 2) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
   comps.forEach((c, k) => {
     const p = pos[k];
-    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2})` });
-    g.append(el('rect', { width: p.w, height: p.h, rx: 10, stroke: r.color }));
+    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2}) rotate(${tilt(c.id)} ${p.w / 2} ${p.h / 2})` });
+    g.append(el('rect', { width: p.w, height: p.h, rx: 2, fill: POSTIT[r.id], stroke: 'rgba(0,0,0,.2)' }));
+    g.append(el('path', { d: `M${p.w - 11},${p.h} L${p.w},${p.h - 11} L${p.w},${p.h} Z`, class: 'fold' }));
+    g.append(el('circle', { class: 'stamp', cx: 9, cy: p.h - 8, r: 5.5 }));
     const lines = wrap(c.label, p.w).slice(0, p.h < 40 ? 2 : 3), lh = 13.5, y0 = p.h / 2 - ((lines.length - 1) * lh) / 2 + 4;
     lines.forEach((ln, li) => g.append(el('text', { x: p.w / 2, y: y0 + li * lh, 'text-anchor': 'middle' }, ln)));
     const badge = el('g', { class: 'badge' });
@@ -73,10 +79,45 @@ rings.forEach((r, i) => {
 });
 document.getElementById('diagram').append(svg);
 
+// ---- zoom / pan (readable on small screens and projectors)
+const dia = document.getElementById('diagram');
+let vb = { x: 0, y: 0, w: VIEW.w, h: VIEW.h };
+const applyVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.h}`);
+let lastFit = [{ x0: 0, y0: 0, x1: VIEW.w, y1: VIEW.h }, 0];
+function fitBox(b, pad = 30) { // expand box to the container's aspect ratio, centred
+  lastFit = [b, pad];
+  const r = dia.getBoundingClientRect(), asp = r.width / Math.max(r.height, 1);
+  let w = b.x1 - b.x0 + pad * 2, hh = b.y1 - b.y0 + pad * 2;
+  if (w / hh < asp) w = hh * asp; else hh = w / asp;
+  vb = { x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - hh / 2, w, h: hh }; applyVB();
+}
+const fitAll = () => fitBox({ x0: 0, y0: 0, x1: VIEW.w, y1: VIEW.h }, 0);
+function zoomBy(f, cx, cy) {
+  const r = dia.getBoundingClientRect();
+  const px = cx == null ? 0.5 : (cx - r.left) / r.width, py = cy == null ? 0.5 : (cy - r.top) / r.height;
+  const w = Math.min(VIEW.w * 1.2, Math.max(260, vb.w * f)), k = w / vb.w;
+  vb = { x: vb.x + (vb.w - w) * px, y: vb.y + (vb.h - vb.h * k) * py, w, h: vb.h * k }; applyVB();
+}
+document.getElementById('zin').addEventListener('click', () => zoomBy(0.7));
+document.getElementById('zout').addEventListener('click', () => zoomBy(1 / 0.7));
+document.getElementById('zfit').addEventListener('click', () => { state.ring = ''; chips.querySelectorAll('.chip').forEach((x) => x.classList.remove('on')); paint(); fitAll(); });
+dia.addEventListener('wheel', (e) => { e.preventDefault(); zoomBy(e.deltaY > 0 ? 1.15 : 0.87, e.clientX, e.clientY); }, { passive: false });
+let drag = null, moved = false;
+dia.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, vx: vb.x, vy: vb.y }; moved = false; });
+window.addEventListener('pointermove', (e) => {
+  if (!drag) return;
+  const r = dia.getBoundingClientRect(), s = vb.w / r.width, dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+  if (Math.abs(dx) + Math.abs(dy) > 5) { moved = true; dia.classList.add('grab'); }
+  if (moved) { vb.x = drag.vx - dx * s; vb.y = drag.vy - dy * s; applyVB(); }
+});
+window.addEventListener('pointerup', () => { drag = null; dia.classList.remove('grab'); });
+dia.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+window.addEventListener('resize', () => fitBox(...lastFit));
+
 function paint() {
   for (const c of data.components) {
     const g = nodeEls[c.id], n = openCount(c.id);
-    g.querySelector('rect').setAttribute('fill', fillFor(c));
+    g.querySelector('.stamp').setAttribute('fill', fillFor(c));
     g.classList.toggle('dim', !visible(c));
     g.classList.toggle('sel', state.sel === c.id);
     const b = g.querySelector('.badge');
@@ -85,7 +126,7 @@ function paint() {
   }
   const L = document.getElementById('legend'); L.replaceChildren();
   const items = state.mode === 'maturity'
-    ? MATURITY.map((m, i) => [MCOL[i], m]) : [['#f4f1ea', '0 open issues'], ['#ffd6a5', '1'], ['#ffab6b', '2'], ['#ff7a45', '3+']];
+    ? MATURITY.map((m, i) => [MCOL[i], m]) : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
   items.forEach(([c, t]) => L.append(h('span', { class: 'lg' }, h('i', { style: `background:${c}` }), t)));
   const gaps = data.components.filter((c) => c.expressions.length === 0).length;
   L.append(h('span', { class: 'lg stat' }, `${data.components.length} components · ${gaps} with no operational expression · ${issueData.issues.filter((i) => i.state === 'open').length} open issues`));
@@ -93,12 +134,15 @@ function paint() {
 
 // ---- panel
 function select(id) { state.sel = id; history.replaceState(null, '', '#' + id); renderPanel(); paint(); }
+function closePanel() { state.sel = null; history.replaceState(null, '', location.pathname + location.search); renderPanel(); paint(); }
 function renderPanel() {
   const P = document.getElementById('panel'); P.replaceChildren();
   const c = data.components.find((x) => x.id === state.sel);
+  document.body.classList.toggle('panel-open', !!c);
   if (!c) { P.append(h('p', { class: 'hint' }, 'Click a component to see its operational expressions and linked work.')); return; }
   const r = ringOf[c.ring];
-  P.append(
+  const x = h('button', { class: 'pclose', 'aria-label': 'Close details' }, '\u00d7'); x.addEventListener('click', closePanel);
+  P.append(x,
     h('div', { class: 'tag', style: `color:${r.color}` }, `${r.label} · ${data.groups[c.group]}`),
     h('h2', {}, c.label),
     h('p', { class: 'mat' }, `Maturity: ${MATURITY[c.maturity]}`),
@@ -126,7 +170,19 @@ gs.addEventListener('change', () => { state.group = gs.value; paint(); });
 const chips = document.getElementById('rings');
 data.rings.forEach((r) => {
   const b = h('button', { class: 'chip', style: `--c:${r.color}`, title: r.tagline }, r.label);
-  b.addEventListener('click', () => { state.ring = state.ring === r.id ? '' : r.id; chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b && state.ring)); paint(); });
+  b.addEventListener('click', () => {
+    const bb = ringBounds[r.id], tall = bb.y1 - bb.y0 > 480;
+    const steps = tall ? 3 : 2; // tall rings: top half -> bottom half -> reset; short rings: zoom -> reset
+    const same = state.ring === r.id;
+    state.step = same ? (state.step + 1) % steps : 0;
+    state.ring = same && state.step === 0 ? '' : r.id;
+    chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b && !!state.ring));
+    paint();
+    if (!state.ring) return fitAll();
+    if (!tall) return fitBox(bb, 40);
+    const m = bb.y0 + (bb.y1 - bb.y0) * (state.step === 0 ? 0.5 : 0.5);
+    fitBox(state.step === 0 ? { ...bb, y1: m + 20 } : { ...bb, y0: m - 20 }, 30);
+  });
   chips.append(b);
 });
 if (location.hash.length > 1) state.sel = location.hash.slice(1);
@@ -143,3 +199,8 @@ why.addEventListener('click', () => document.getElementById('why').showModal());
 J.append(why);
 document.getElementById('why').addEventListener('click', (e) => { if (e.target.id === 'why') e.target.close(); });
 function ringLabel(id) { return data.components.find((c) => c.id === id)?.label ?? id; }
+
+const jt = document.getElementById('jtoggle');
+jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
+requestAnimationFrame(fitAll);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const d = document.getElementById('why'); if (d.open) d.close(); else if (state.sel) closePanel(); } });
