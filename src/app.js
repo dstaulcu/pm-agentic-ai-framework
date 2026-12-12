@@ -24,7 +24,7 @@ const MCOL = ['#b8b8b8', '#f5a623', '#3d9be9', '#2e9e4f']; // status stamp: unas
 const POSTIT = { 'ai-ml': '#eaf47a', 'deep-learning': '#cfe96b', 'gen-ai': '#ffe66b', 'ai-agents': '#ffcf5e', 'agentic-ai': '#a9d2f5' };
 const WCOL = ['#b8b8b8', '#f5a623', '#ef7d22', '#d9480f'];
 const tilt = (id) => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997; return ((s % 50) - 25) / 10; };
-const state = { mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
+const state = { view: innerWidth <= 1100 ? 'wall' : 'diagram', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
@@ -86,7 +86,8 @@ const applyVB = () => svg.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.w} ${vb.
 let lastFit = [{ x0: 0, y0: 0, x1: VIEW.w, y1: VIEW.h }, 0];
 function fitBox(b, pad = 30) { // expand box to the container's aspect ratio, centred
   lastFit = [b, pad];
-  const r = dia.getBoundingClientRect(), asp = r.width / Math.max(r.height, 1);
+  const r = dia.getBoundingClientRect(); if (!r.width || !r.height) return;
+  const asp = r.width / r.height;
   let w = b.x1 - b.x0 + pad * 2, hh = b.y1 - b.y0 + pad * 2;
   if (w / hh < asp) w = hh * asp; else hh = w / asp;
   vb = { x: (b.x0 + b.x1) / 2 - w / 2, y: (b.y0 + b.y1) / 2 - hh / 2, w, h: hh }; applyVB();
@@ -124,6 +125,13 @@ function paint() {
     b.style.display = n ? '' : 'none';
     b.querySelector('text').textContent = n;
   }
+  for (const c of data.components) {
+    const w = wallEls[c.id], n = openCount(c.id);
+    w.querySelector('.stamp').style.background = fillFor(c);
+    w.classList.toggle('dim', !visible(c));
+    w.classList.toggle('sel', state.sel === c.id);
+    const b = w.querySelector('.cnt'); b.hidden = !n; b.textContent = n;
+  }
   const L = document.getElementById('legend'); L.replaceChildren();
   const items = state.mode === 'maturity'
     ? MATURITY.map((m, i) => [MCOL[i], m]) : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
@@ -131,6 +139,34 @@ function paint() {
   const gaps = data.components.filter((c) => c.expressions.length === 0).length;
   L.append(h('span', { class: 'lg stat' }, `${data.components.length} components · ${gaps} with no operational expression · ${issueData.issues.filter((i) => i.state === 'open').length} open issues`));
 }
+
+
+// ---- wall view: the same post-its as a board, one column per ring (big, readable text)
+const wallEl = document.getElementById('wall'), wallEls = {};
+const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
+data.rings.forEach((r) => {
+  const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
+  const col = h('section', { class: 'wcol', style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
+    h('header', {}, h('b', {}, r.label), h('span', {}, r.tagline)));
+  const list = h('div', { class: 'wlist' });
+  comps.forEach((c) => {
+    const n = h('button', { class: 'note', style: `background:${POSTIT[r.id]}; --t:${tilt(c.id)}deg`, 'data-id': c.id },
+      h('i', { class: 'stamp' }), c.label, h('em', { class: 'cnt', hidden: '' }));
+    n.addEventListener('click', () => select(c.id));
+    list.append(n); wallEls[c.id] = n;
+  });
+  col.append(list); wallEl.append(col);
+});
+wallEl.style.gridTemplateColumns = data.rings.map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
+function setView(v) {
+  state.view = v;
+  document.getElementById('diagram').hidden = v !== 'diagram';
+  wallEl.hidden = v !== 'wall';
+  document.querySelector('.zoom').style.display = v === 'diagram' ? '' : 'none';
+  document.querySelectorAll('.viewseg button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
+  if (v === 'diagram') requestAnimationFrame(() => fitBox(...lastFit));
+}
+document.querySelectorAll('.viewseg button').forEach((b) => b.addEventListener('click', () => setView(b.dataset.view)));
 
 // ---- panel
 function select(id) { state.sel = id; history.replaceState(null, '', '#' + id); renderPanel(); paint(); }
@@ -178,6 +214,7 @@ data.rings.forEach((r) => {
     state.ring = same && state.step === 0 ? '' : r.id;
     chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', x === b && !!state.ring));
     paint();
+    if (state.view === 'wall') return;
     if (!state.ring) return fitAll();
     if (!tall) return fitBox(bb, 40);
     const m = bb.y0 + (bb.y1 - bb.y0) * (state.step === 0 ? 0.5 : 0.5);
@@ -204,3 +241,5 @@ const jt = document.getElementById('jtoggle');
 jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
 requestAnimationFrame(fitAll);
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const d = document.getElementById('why'); if (d.open) d.close(); else if (state.sel) closePanel(); } });
+
+setView(state.view);

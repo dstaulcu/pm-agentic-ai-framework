@@ -17,6 +17,10 @@
       </div>
       <select id="group" aria-label="Filter by section"><option value="">All sections</option></select>
       <div id="rings" class="ringchips"></div>
+      <div class="seg viewseg" role="group" aria-label="View">
+        <button data-view="wall">Wall</button>
+        <button data-view="diagram">Map</button>
+      </div>
       <div class="zoom" role="group" aria-label="Zoom">
         <button id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
         <button id="zfit" title="Show whole diagram">Fit</button>
@@ -34,6 +38,7 @@
   </dialog>
   <main>
     <div id="diagram" aria-label="Framework diagram"></div>
+    <div id="wall" aria-label="Framework wall" hidden></div>
     <aside id="panel" aria-live="polite"></aside>
   </main>
   <footer id="legend"></footer>
