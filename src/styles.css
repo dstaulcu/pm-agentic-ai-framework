@@ -253,3 +253,10 @@ body.present #glossary { font-size:clamp(14px,min(1.45vw,2.2vh),26px) }
 .grow { grid-template-columns:minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.2fr) 5.5em 1.6em }
 .ghead { grid-template-columns:minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.2fr) 5.5em 1.6em } .ghead::after { content:'' }
 .gcopy { color:var(--muted); text-align:center; border-radius:6px; padding:.1em 0 } .gcopy:hover { color:#fff; background:rgba(45,226,230,.2) }
+
+/* tags on notes + short screens: keep the whole board on one screen */
+@media (max-height:820px) {
+  body.showtags .note { min-height:0; padding-top:.26em; padding-bottom:.26em }
+  body.showtags .note .tg { margin-top:.05em; font-size:.64em }
+  body.present.showtags #wall { font-size:clamp(11.5px,min(1.2vw,1.58vh),30px) }
+}

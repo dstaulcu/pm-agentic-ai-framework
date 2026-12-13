@@ -24,7 +24,7 @@ const MCOL = ['#64748b', '#ffb020', '#5b8cff', '#4ade80']; // status stamp: unas
 const WCOL = ['#64748b', '#ffb020', '#ff7a3d', '#ff3d71'];
 const GCOL = ['#4ade80', '#ffb020', '#ff7a3d', '#ff3d71']; // gap = target - maturity
 const saved = (() => { try { return JSON.parse(localStorage.getItem('aif') || '{}'); } catch { return {}; } })();
-const persist = () => { try { localStorage.setItem('aif', JSON.stringify({ view: state.view, mode: state.mode, tags: document.body.classList.contains('showtags') })); } catch { /* storage blocked */ } };
+const persist = () => { try { localStorage.setItem('aif', JSON.stringify({ view: state.view, mode: state.mode })); } catch { /* storage blocked */ } };
 const state = { view: ['diagram', 'glossary'].includes(saved.view) ? saved.view : 'wall', mode: ['maturity', 'gap', 'work'].includes(saved.mode) ? saved.mode : 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
 
 const issuesBy = {};
@@ -412,7 +412,7 @@ function moveFocus(dx, dy) {
   if (document.body.classList.contains('panel-open')) select(best.dataset.id); // browse with the drawer open
 }
 function setPresent(on) { document.body.classList.toggle('present', on); document.getElementById('presentbtn').classList.toggle('on', on); requestAnimationFrame(() => fitBox(...lastFit)); }
-function setTags(on, save = true) { document.body.classList.toggle('showtags', on); const b = document.getElementById('tagsbtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (save) persist(); }
+function setTags(on, save = true) { document.body.classList.toggle('showtags', on); const b = document.getElementById('tagsbtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (save) try { localStorage.setItem('aif-tags', on ? '1' : '0'); } catch { /* storage blocked */ } }
 const togglePresent = () => setPresent(!document.body.classList.contains('present'));
 function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
   Object.assign(state, { ring: '', group: '', q: '', stage: null, step: 0 });
@@ -466,5 +466,5 @@ document.addEventListener('keydown', (e) => {
 });
 
 setView(state.view);
-setTags(saved.tags ?? innerWidth >= 1400, false); // tags on notes: on for wide screens unless the user chose
+setTags((() => { try { return localStorage.getItem('aif-tags') !== '0'; } catch { return true; } })(), false); // tags on notes: on by default; remembered only once the user toggles it
 setPresent(true); // Present (the play state) is the default
