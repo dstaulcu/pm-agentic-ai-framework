@@ -182,13 +182,14 @@ function paint() {
     if ([...list.children].map((n) => n.dataset.id).join() !== arr.join()) arr.forEach((id) => list.append(wallEls[id])); // reordering drops focus, so only when needed
   }
   paintGlossary();
-  wallEl.style.gridTemplateColumns = state.ring ? '1fr' : wallCols;
   wallEl.classList.toggle('solo', !!state.ring);
   wallEl.querySelectorAll('.wcol').forEach((col) => {
     col.hidden = !!state.ring && col.dataset.ring !== state.ring;
     const k = col.querySelectorAll('.note').length;
     col.style.setProperty('--n', state.ring ? Math.min(4, Math.max(2, Math.ceil(k / 6))) : (k > 8 ? 2 : 1));
   });
+  wallEl.querySelectorAll('.wstack').forEach((st) => { st.hidden = ![...st.children].some((c2) => !c2.hidden); });
+  fitSoon();
   document.querySelectorAll('#ready .rp').forEach((b, i) => b.classList.toggle('on', state.stage === i));
   const L = document.getElementById('legend'); L.replaceChildren();
   const items = state.mode === 'maturity'
@@ -202,6 +203,8 @@ function paint() {
 // ---- wall view: the same post-its as a board, one column per ring (big, readable text)
 const wallEl = document.getElementById('wall'), wallEls = {}, wallOrig = {};
 const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
+const INNER = ['ai-ml', 'deep-learning'], innerShown = INNER.every((id) => isShown(ringOf[id]));
+let stack = null; // the two foundation rings share one column so five rings still fit a projector
 data.rings.filter(isShown).forEach((r, ri) => {
   const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
   const col = h('section', { class: 'wcol', 'data-ring': r.id, style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
@@ -214,10 +217,33 @@ data.rings.filter(isShown).forEach((r, ri) => {
     list.append(n); wallEls[c.id] = n;
   });
   wallOrig[r.id] = comps.map((c) => c.id);
-  col.firstChild.addEventListener('click', () => { if (document.body.classList.contains('phone')) col.classList.toggle('collapsed'); });
-  col.append(list); wallEl.append(col);
+  col.firstChild.addEventListener('click', () => { if (document.body.classList.contains('phone')) col.classList.toggle('collapsed'); else if (col.parentElement.classList.contains('wstack')) { foundPref = col.parentElement.classList.contains('folded') ? 'open' : 'closed'; fitSoon(); } });
+  col.append(list);
+  if (innerShown && INNER.includes(r.id)) { if (!stack) { stack = h('div', { class: 'wstack' }); wallEl.append(stack); } stack.append(col); } else wallEl.append(col);
 });
-const wallCols = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
+const colsTpl = () => [...wallEl.children].map((el) => el.classList.contains('wstack') ? (el.classList.contains('folded') ? '.8fr' : '1.3fr') : (el.querySelectorAll('.note').length > 8 ? 2 : 1) + 'fr').join(' ');
+const wallCols = colsTpl();
+// Fit the Wall's text to the screen: the largest font that needs no scrolling (room layout only). If the foundation rings would
+// force the text below MIN_FS, fold them into a header rail until the user opens them.
+const MIN_FS = 11.5; let foundPref = 'auto'; // 'auto' | 'open' | 'closed'
+function fitWall() {
+  if (!wallEl || wallEl.hidden || document.body.classList.contains('phone')) { if (wallEl) wallEl.style.fontSize = ''; return; }
+  wallEl.classList.add('fitting'); // transitions off, or each measurement sees the previous size
+  try { fitWallNow(); void wallEl.scrollHeight; } finally { wallEl.classList.remove('fitting'); }
+}
+function fitWallNow() {
+  const fits = (px) => { wallEl.style.fontSize = px + 'px'; return wallEl.scrollHeight <= wallEl.clientHeight + 1; };
+  const best = () => { let lo = 8, hi = 26; if (fits(hi)) return hi; for (let i = 0; i < 8; i++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; } wallEl.style.fontSize = lo + 'px'; return lo; };
+  const st = stack, inner = st && !st.hidden && !state.ring; // folding only matters when the foundation column is on screen with the others
+  const setFold = (f) => { st.classList.toggle('folded', f); wallEl.style.gridTemplateColumns = state.ring ? '1fr' : colsTpl(); };
+  if (!inner) { if (st) st.classList.remove('folded'); wallEl.style.gridTemplateColumns = state.ring ? '1fr' : colsTpl(); best(); return; }
+  if (foundPref === 'open') { setFold(false); best(); return; }
+  if (foundPref === 'closed') { setFold(true); best(); return; }
+  setFold(false); if (best() < MIN_FS) { setFold(true); best(); }
+}
+let fitTimer = 0; const fitSoon = () => { fitWall(); clearTimeout(fitTimer); fitTimer = setTimeout(fitWall, 240); }; // again after the drawer's slide settles
+window.addEventListener('resize', fitSoon);
+new ResizeObserver(fitSoon).observe(wallEl); // the banner, drawer and window all change the room the Wall has
 wallEl.style.gridTemplateColumns = wallCols;
 // ---- glossary view: a flat A-Z list of every tag, the card it belongs to, and its state
 const glossEl = document.getElementById('glossary'), glossRows = [];

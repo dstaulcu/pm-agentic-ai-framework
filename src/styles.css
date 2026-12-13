@@ -337,3 +337,11 @@ body.phone .controls #search, body.phone .controls #group, body.phone .controls 
 body.phone #kbd::after { content:' Jump to\2026' } body.phone #presentbtn::after { content:' Present' }
 body.phone .controls .jtoggle { display:inline-flex; align-items:center; justify-content:center }
 body.phone.menu-open .controls { background:#080c18 }
+
+/* foundations stack: AI & ML over Deep Learning in one Wall column */
+.wstack { display:flex; flex-direction:column; gap:12px; min-width:0 } .wstack[hidden] { display:none } .wstack .wcol { flex:0 0 auto }
+.wstack .wcol header b { font-size:1.3em }
+.wstack.folded .wlist { display:none } .wstack.folded .wcol header { margin-bottom:0; padding-bottom:6px; border-bottom:0; cursor:pointer } .wstack.folded .wcol header span { display:none }
+.wstack .wcol header { cursor:pointer } .wstack .wcol header b::after { content:' \25BE'; font-size:.7em; opacity:.6 } .wstack.folded .wcol header b::after { content:' \25B8' }
+body.phone .wstack .wcol header b::after { content:none }
+#wall.fitting, #wall.fitting * { transition:none !important }

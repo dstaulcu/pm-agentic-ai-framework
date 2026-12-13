@@ -37,26 +37,24 @@
       "id": "ai-ml",
       "label": "AI & ML",
       "tagline": "Turn your data into decisions",
-      "color": "#8ef06a",
-      "show": false
+      "color": "#cfe0ff"
     },
     {
       "id": "deep-learning",
       "label": "Deep Learning",
       "tagline": "Multi-layered neural networks for complex tasks",
-      "color": "#5b8cff",
-      "show": false
+      "color": "#ffe066"
     },
     {
       "id": "gen-ai",
       "label": "Gen AI",
-      "tagline": "Create new content",
+      "tagline": "Create New Content",
       "color": "#2de2e6"
     },
     {
       "id": "ai-agents",
       "label": "AI Agents",
-      "tagline": "Autonomous tasks",
+      "tagline": "Autonomous Tasks",
       "color": "#a78bfa"
     },
     {
@@ -92,7 +90,16 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "requires": [
+        "Text sources with permission to process them",
+        "Language and domain coverage listed"
+      ],
+      "success": [
+        "Quality measured on your own text, not a benchmark",
+        "Failures reviewed by a person"
+      ],
+      "target": 2
     },
     {
       "id": "reasoning",
@@ -104,7 +111,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "Tasks the model must reason over are written down",
+        "A way to check an answer is right"
+      ],
+      "success": [
+        "Step-by-step answers hold up on a held-out set",
+        "Wrong answers are caught before they reach a user"
+      ],
+      "target": 1
     },
     {
       "id": "supervised",
@@ -122,7 +138,16 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "requires": [
+        "Labelled examples with an owner for the labels",
+        "A held-out test set"
+      ],
+      "success": [
+        "Accuracy tracked against a baseline over time",
+        "Retraining is routine, not heroic"
+      ],
+      "target": 2
     },
     {
       "id": "reinforcement",
@@ -134,7 +159,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "A reward signal that matches what you want",
+        "A safe place to explore (simulation or sandbox)"
+      ],
+      "success": [
+        "Reward hacking is monitored",
+        "Policies are rolled back easily"
+      ],
+      "target": 1
     },
     {
       "id": "unsupervised",
@@ -146,7 +180,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "Unlabelled data you are allowed to use",
+        "A question the clusters or patterns should answer"
+      ],
+      "success": [
+        "Findings are reviewed by someone who knows the domain",
+        "Results feed a decision, not just a chart"
+      ],
+      "target": 1
     },
     {
       "id": "attention",
@@ -164,7 +207,16 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "requires": [
+        "Teams know where attention-based models are used",
+        "Context-length limits are documented"
+      ],
+      "success": [
+        "Long inputs are tested, not assumed to work",
+        "Cost per request is known"
+      ],
+      "target": 2
     },
     {
       "id": "transfer-learning",
@@ -176,7 +228,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "A pretrained model whose licence fits your use",
+        "A small, representative dataset of your own"
+      ],
+      "success": [
+        "Fine-tuned model beats the base on your task",
+        "Base-model upgrades are re-tested"
+      ],
+      "target": 1
     },
     {
       "id": "llm",
@@ -194,7 +255,16 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "requires": [
+        "Approved models and providers listed",
+        "Data-handling rules for prompts and outputs"
+      ],
+      "success": [
+        "Model choice is revisited on a schedule",
+        "Usage, cost and quality are visible per team"
+      ],
+      "target": 1
     },
     {
       "id": "transformers",
@@ -206,7 +276,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "Architecture choices recorded where they matter",
+        "Hardware and serving needs sized"
+      ],
+      "success": [
+        "Serving meets latency and cost targets",
+        "Upgrades do not need a rewrite"
+      ],
+      "target": 1
     },
     {
       "id": "deep-belief",
@@ -218,7 +297,16 @@
       ],
       "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "A reason to prefer it over newer approaches",
+        "Someone who can maintain it"
+      ],
+      "success": [
+        "Replaced or retired when a simpler method does the job",
+        "No new work depends on it by default"
+      ],
+      "target": 0
     },
     {
       "id": "rnn-lstm",
@@ -230,7 +318,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "Sequence data (time series, logs) with clear ownership",
+        "A baseline to beat"
+      ],
+      "success": [
+        "Beats the simple baseline on real data",
+        "Drift is monitored"
+      ],
+      "target": 1
     },
     {
       "id": "cnn",
@@ -242,7 +339,16 @@
       ],
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "requires": [
+        "Image or signal data with labels and consent",
+        "GPU or inference capacity planned"
+      ],
+      "success": [
+        "Accuracy holds on production images, not just the test set",
+        "Edge cases are reviewed"
+      ],
+      "target": 1
     },
     {
       "id": "personalisation",
@@ -553,7 +659,7 @@
     {
       "id": "frameworks-runtimes",
       "label": "Frameworks & Runtimes",
-      "ring": "gen-ai",
+      "ring": "ai-agents",
       "group": "outputs",
       "tags": [
         "technique/ai-frameworks"
@@ -580,7 +686,7 @@
     {
       "id": "output-validation",
       "label": "Output Validation",
-      "ring": "gen-ai",
+      "ring": "ai-agents",
       "group": "outputs",
       "tags": [
         "technique/output-validation"
@@ -778,7 +884,7 @@
     {
       "id": "dynamic-tooling",
       "label": "Dynamic Tooling",
-      "ring": "ai-agents",
+      "ring": "agentic-ai",
       "group": "core-systems",
       "tags": [
         "technique/dynamic-tooling"
@@ -805,7 +911,7 @@
     {
       "id": "failure-recovery",
       "label": "Failure Recovery & Replanning",
-      "ring": "ai-agents",
+      "ring": "agentic-ai",
       "group": "core-systems",
       "tags": [
         "technique/failure-recovery"
@@ -889,7 +995,7 @@
     {
       "id": "agent-coordination",
       "label": "Agent Coordination & Communication",
-      "ring": "agentic-ai",
+      "ring": "ai-agents",
       "group": "capabilities",
       "tags": [
         "technique/agent-coordination"
@@ -910,7 +1016,7 @@
     {
       "id": "multi-agent",
       "label": "Multi-agent Collaboration",
-      "ring": "agentic-ai",
+      "ring": "ai-agents",
       "group": "capabilities",
       "tags": [
         "technique/multi-agent-collaboration"
@@ -931,7 +1037,7 @@
     {
       "id": "state-persistence",
       "label": "State Persistence",
-      "ring": "agentic-ai",
+      "ring": "ai-agents",
       "group": "capabilities",
       "tags": [
         "technique/state-persistence"
@@ -952,7 +1058,7 @@
     {
       "id": "planning",
       "label": "Planning (ReAct, CoT, ToT)",
-      "ring": "agentic-ai",
+      "ring": "ai-agents",
       "group": "capabilities",
       "tags": [
         "technique/agent-planning"
@@ -979,7 +1085,7 @@
     {
       "id": "task-scheduling",
       "label": "Task Scheduling & Prioritisation",
-      "ring": "agentic-ai",
+      "ring": "ai-agents",
       "group": "management",
       "tags": [
         "technique/agent-scheduling"

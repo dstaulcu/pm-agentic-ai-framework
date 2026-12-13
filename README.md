@@ -6,7 +6,7 @@
 
 *Map view, demo data. Open any component to see its tag, what good looks like, and the issues that unlock the next level.*
 
-Where are we on the road to scalable agentic AI? This is an interactive board of the framework's 41 building blocks. Each one shows what is **already operating**, what **good looks like**, and which **GitHub issues** will mature it, rolled up into a **journey stage** and a short list of **next best bets**. It is a **template**: clone it, replace the demo data, and host one self-contained HTML file anywhere, including on-prem.
+Where are we on the road to scalable agentic AI? This is an interactive board of the framework's 53 building blocks across five rings. Each one shows what is **already operating**, what **good looks like**, and which **GitHub issues** will mature it, rolled up into a **journey stage** and a short list of **next best bets**. It is a **template**: clone it, replace the demo data, and host one self-contained HTML file anywhere, including on-prem.
 
 | For | It gives you |
 |---|---|
@@ -38,10 +38,10 @@ Where are we on the road to scalable agentic AI? This is an interactive board of
 - **Hover** (or tab to) a note, map node or glossary row for a tooltip: maturity and target, **Requires**, **Success looks like**, and the issue that unlocks the next level.
 
 ### Move around
-- **Views.** **Wall** (a column per ring), **Map** (the concentric-circle diagram; zoom with +/−/Fit, wheel, drag; ring chips step through top half, bottom half, reset) and **Glossary** (a flat A–Z list of every tag).
+- **Views.** **Wall** (a column per ring; the two foundation rings, AI & ML and Deep Learning, share one column that folds to a header rail on small screens, click it to open; text is sized to fit the screen without scrolling), **Map** (the concentric-circle diagram; zoom with +/−/Fit, wheel, drag; ring chips step through top half, bottom half, reset) and **Glossary** (a flat A–Z list of every tag).
 - **Filter.** Ring chips (**All** clears), the section menu, search (matches name, id, description and tags, with or without `#`), or a stage pill. An amber **Filter** pill in the banner shows any active filter, even in Present mode.
 - **Present mode** is the default on wide screens: bigger type, fewer controls. `Esc` or ▶ brings the full toolbar back; **Reset** (or `R`) clears everything and returns to the default.
-- **Keyboard.** `Ctrl K` or `/` jumps to any component or command · arrows move between notes (and browse the drawer when open) · `J`/`K` next/previous · `W`/`M`/`G` Wall/Map/Glossary · `C` cycle color · `0`–`3` pick a ring · `T` tags on notes · `P` Present · `L` layout · `R` reset · `?` lists them all.
+- **Keyboard.** `Ctrl K` or `/` jumps to any component or command · arrows move between notes (and browse the drawer when open) · `J`/`K` next/previous · `W`/`M`/`G` Wall/Map/Glossary · `C` cycle color · `0`–`5` pick a ring · `T` tags on notes · `P` Present · `L` layout · `R` reset · `?` lists them all.
 - **Layouts.** **Room** (wide screens): Present mode, three columns, tooltips, Map. **Phone** (automatic at 720px wide or less): one column of full-width tiles with collapsible ring sections, controls behind the ☰ menu, the drawer as a bottom sheet, no Map or hover. Force one with `?layout=phone` or `?layout=room`, the `L` key, or the ☰ menu. View, color, tags and layout choices are remembered.
 - **Deep links.** `…/index.html#rag` opens straight to a component. The **Repo** link in the header goes back here.
 
@@ -81,7 +81,7 @@ The skills read this repo's data with the GitHub CLI, so they never guess a tag.
 ## Data reference (`data/components.json`)
 | Field | Meaning |
 |---|---|
-| `rings[]` | `id`, `label`, `tagline`, `color`, and `show` (`false` hides a ring from Wall, chips and counts, and the Map re-fits). AI & ML and Deep Learning are hidden by default. |
+| `rings[]` | `id`, `label`, `tagline`, `color`, and `show` (`false` hides a ring from Wall, chips and counts, and the Map re-fits). All five rings show by default; set `"show": false` on AI & ML and Deep Learning to hide the foundations once your team is past them. |
 | `groups` | Section names for the section menu. |
 | `tagFacets` | Allowed tag facets and a one-line definition each (shown in the Glossary). |
 | `projectTag` | Optional, e.g. `project/<name>`; appended by **Copy tags**. |
