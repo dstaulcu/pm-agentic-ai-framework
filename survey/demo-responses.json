@@ -1,0 +1,184 @@
+[
+  {
+    "number": 9000,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-team"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/platform\n\n### How was this answered?\n\nDiscussed in a team session\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n1 - Not true\n\n### People in my area use AI assistants on real work most weeks.\n\n5 - Always true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n5 - Always true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n5 - Always true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n4 - Mostly true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n3 - Sometimes true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n4 - Mostly true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n4 - Mostly true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Agent Capabilities\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Agent Management\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nUnclear ownership\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/platform, tool/jira, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/prompt-engineering\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9001,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/platform\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n5 - Always true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n5 - Always true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n5 - Always true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n3 - Sometimes true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n3 - Sometimes true\n\n### Maturity: Foundation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Agent Management\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntool/jira, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/prompt-engineering\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9002,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/platform\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n1 - Not true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n4 - Mostly true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n5 - Always true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n4 - Mostly true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n5 - Always true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n4 - Mostly true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n3 - Sometimes true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/platform, technique/context-management, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/prompt-engineering\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9003,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-team"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/support\n\n### How was this answered?\n\nOne person answering for the team\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n1 - Not true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n3 - Sometimes true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n3 - Sometimes true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nUnclear ownership\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/platform, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/agent-memory\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9004,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/support\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n4 - Mostly true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n3 - Sometimes true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n3 - Sometimes true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n4 - Mostly true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n2 - Rarely true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n3 - Sometimes true\n\n### Maturity: Foundation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Outputs & Interfaces\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/platform, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/agent-memory\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9005,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/support\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n3 - Sometimes true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n2 - Rarely true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntechnique/agent-memory, technique/observability, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/agent-memory\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9006,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/support\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n1 - Not true\n\n### People in my area use AI assistants on real work most weeks.\n\n3 - Sometimes true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n4 - Mostly true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n2 - Rarely true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n2 - Rarely true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Outputs & Interfaces\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntechnique/ai-guardrails, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/prompt-engineering\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9007,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-team"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/finance\n\n### How was this answered?\n\nDiscussed in a team session\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n3 - Sometimes true\n\n### People in my area use AI assistants on real work most weeks.\n\n2 - Rarely true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n2 - Rarely true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n2 - Rarely true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n2 - Rarely true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n2 - Rarely true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n2 - Rarely true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n1 - Not true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n2 - Rarely true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n1 - Not true\n\n### Maturity: Foundation\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Outputs & Interfaces\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Capabilities\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Management\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Governance & Future\n\n1 - Prototype: works on a sample, by hand\n\n### What blocks progress most?\n\nSkills or time\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntool/confluence, tool/jira, team/security\n\n### Other teams depend on us for (tags or team names)\n\n\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9008,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/finance\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n4 - Mostly true\n\n### People in my area use AI assistants on real work most weeks.\n\n3 - Sometimes true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n3 - Sometimes true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n2 - Rarely true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n3 - Sometimes true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n2 - Rarely true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n1 - Not true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n1 - Not true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n2 - Rarely true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Outputs & Interfaces\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Creation\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Core Systems\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Capabilities\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Management\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Governance & Future\n\n1 - Prototype: works on a sample, by hand\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntechnique/agent-memory, technique/observability, team/security\n\n### Other teams depend on us for (tags or team names)\n\n\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9009,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/finance\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n4 - Mostly true\n\n### People in my area use AI assistants on real work most weeks.\n\n3 - Sometimes true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n3 - Sometimes true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n2 - Rarely true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n1 - Not true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n1 - Not true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n1 - Not true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n1 - Not true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n1 - Not true\n\n### Maturity: Foundation\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Outputs & Interfaces\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Capabilities\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Agent Management\n\n1 - Prototype: works on a sample, by hand\n\n### Maturity: Governance & Future\n\n1 - Prototype: works on a sample, by hand\n\n### What blocks progress most?\n\nSkills or time\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntechnique/ai-guardrails, tool/confluence, team/security\n\n### Other teams depend on us for (tags or team names)\n\n\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9010,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-team"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/research\n\n### How was this answered?\n\nDiscussed in a team session\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n4 - Mostly true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n2 - Rarely true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n2 - Rarely true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n3 - Sometimes true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\ntechnique/ai-guardrails, tool/jira, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntool/jira\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9011,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/research\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n1 - Not true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n3 - Sometimes true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n4 - Mostly true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n4 - Mostly true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n4 - Mostly true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n3 - Sometimes true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n4 - Mostly true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Outputs & Interfaces\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Creation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nSecurity or access approval\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/security, tool/jira\n\n### Other teams depend on us for (tags or team names)\n\ntechnique/agent-memory\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9012,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/research\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n4 - Mostly true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n4 - Mostly true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n3 - Sometimes true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n3 - Sometimes true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n3 - Sometimes true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n3 - Sometimes true\n\n### Maturity: Foundation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Outputs & Interfaces\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nUnclear ownership\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/security, technique/context-management\n\n### Other teams depend on us for (tags or team names)\n\ntool/jira\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  },
+  {
+    "number": 9013,
+    "labels": [
+      {
+        "name": "survey-response"
+      },
+      {
+        "name": "survey-individual"
+      }
+    ],
+    "body": "### Team or work area\n\nteam/research\n\n### Important context for our work lives in a few people's heads, so work stalls when they are away.\n\n2 - Rarely true\n\n### People in my area use AI assistants on real work most weeks.\n\n5 - Always true\n\n### When someone finds a good way to use AI, others in my area benefit from it.\n\n5 - Always true\n\n### I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own.\n\n4 - Mostly true\n\n### There is an agreed place to publish and discover shared AI tools, and people use it.\n\n3 - Sometimes true\n\n### Repeatable work runs as a defined flow of people and agents, not one-off chats.\n\n3 - Sometimes true\n\n### Every handoff between people and agents has a named owner and a way to roll back.\n\n4 - Mostly true\n\n### Emails, tickets and pages about our work carry tags, so others and agents can find them.\n\n2 - Rarely true\n\n### An agent starting cold could pick up our decisions, history and owners without being re-briefed.\n\n3 - Sometimes true\n\n### We can say what good looks like for AI-assisted work in my area, and we check it.\n\n2 - Rarely true\n\n### Maturity: Foundation\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Outputs & Interfaces\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Creation\n\n3 - Production: the success criteria are met and monitored\n\n### Maturity: Core Systems\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Capabilities\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Agent Management\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### Maturity: Governance & Future\n\n2 - Pilot: one team uses it on real work and someone owns it\n\n### What blocks progress most?\n\nUnclear ownership\n\n### What slows you down most? One or two sentences, no confidential details.\n\nDemo response: invented for the template.\n\n### We depend on others for (tags or team names)\n\nteam/platform, tool/jira, team/security\n\n### Other teams depend on us for (tags or team names)\n\ntool/jira\n",
+    "createdAt": "2026-12-01T00:00:00Z"
+  }
+]

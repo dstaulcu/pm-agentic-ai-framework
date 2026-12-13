@@ -18,6 +18,8 @@ jobs:
         with: { node-version: 20 }
       - run: node scripts/sync-issues.mjs
         env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
+      - run: node scripts/sync-survey.mjs   # does nothing unless survey.enabled is true in data/survey.json
+        env: { GH_TOKEN: '${{ github.token }}', GH_REPO: '${{ github.repository }}' }
       - run: node scripts/build.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

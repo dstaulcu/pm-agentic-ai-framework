@@ -1,0 +1,263 @@
+name: "Survey: my team"
+description: "Diagnose where your team stands: experiences, maturity by area and dependencies."
+title: "Survey (team): 2026"
+labels: ["survey-response", "survey-team"]
+body:
+  - type: markdown
+    attributes:
+      value: "About 15 minutes, best done together in a retro or planning session. Answer for the team as agreed in the room. Responses are issues in this repository, so everyone with access to it can read them: no confidential details."
+  - type: input
+    id: team
+    attributes:
+      label: "Team or work area"
+      description: "Use your tag if you have one, for example team/platform. Responses from the same team are grouped."
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: "How was this answered?"
+      options:
+        - "Discussed in a team session"
+        - "One person answering for the team"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-context-in-heads
+    attributes:
+      label: "Important context for our work lives in a few people's heads, so work stalls when they are away."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-ai-weekly
+    attributes:
+      label: "People in my area use AI assistants on real work most weeks."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-gains-shared
+    attributes:
+      label: "When someone finds a good way to use AI, others in my area benefit from it."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-reuse
+    attributes:
+      label: "I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-publish
+    attributes:
+      label: "There is an agreed place to publish and discover shared AI tools, and people use it."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-flows
+    attributes:
+      label: "Repeatable work runs as a defined flow of people and agents, not one-off chats."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-handoffs
+    attributes:
+      label: "Every handoff between people and agents has a named owner and a way to roll back."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-tagged
+    attributes:
+      label: "Emails, tickets and pages about our work carry tags, so others and agents can find them."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-cold-start
+    attributes:
+      label: "An agent starting cold could pick up our decisions, history and owners without being re-briefed."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: e-definition-good
+    attributes:
+      label: "We can say what good looks like for AI-assisted work in my area, and we check it."
+      options:
+        - "1 - Not true"
+        - "2 - Rarely true"
+        - "3 - Sometimes true"
+        - "4 - Mostly true"
+        - "5 - Always true"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-foundation
+    attributes:
+      label: "Maturity: Foundation"
+      description: "Covers Natural Language Processing, Reasoning & Problem Solving, Supervised Learning, Reinforcement Learning, and 8 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-outputs
+    attributes:
+      label: "Maturity: Outputs & Interfaces"
+      description: "Covers Speech Interfaces (TTS & ASR), Audio/Music Generation, Video Generation, Image Generation, and 3 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-creation
+    attributes:
+      label: "Maturity: Creation"
+      description: "Covers Personalisation, Summarisation, Multimodal Generation (text, image, audio), Hallucination Mitigation, and 3 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-core-systems
+    attributes:
+      label: "Maturity: Core Systems"
+      description: "Covers Goal Decomposition, Tool Orchestration (actions/plugins), Context Management (state & history), Human-in-the-Loop Oversight, and 5 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-capabilities
+    attributes:
+      label: "Maturity: Agent Capabilities"
+      description: "Covers Agent Protocol, Intent Preservation, Self-Improving Agents, Agent Coordination & Communication, and 3 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-management
+    attributes:
+      label: "Maturity: Agent Management"
+      description: "Covers Task Scheduling & Prioritisation, Rollback Mechanisms, Feedback Loops & Evaluators, Cost & Resource Management. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: area-governance
+    attributes:
+      label: "Maturity: Governance & Future"
+      description: "Covers Long-term Autonomy & Goal Chaining, Governance, Safety & Guardrails, Memory Governance & Retention Policies, Observability & Tracing, and 3 more. Choose the level that is true for your team today."
+      options:
+        - "0 - Not started"
+        - "1 - Prototype: works on a sample, by hand"
+        - "2 - Pilot: one team uses it on real work and someone owns it"
+        - "3 - Production: the success criteria are met and monitored"
+        - "Don't know / not applicable"
+    validations:
+      required: true
+  - type: dropdown
+    id: blocker
+    attributes:
+      label: "What blocks progress most?"
+      options:
+        - "Skills or time"
+        - "Security or access approval"
+        - "Data quality or access"
+        - "Tooling or platform"
+        - "Unclear ownership"
+        - "Budget"
+        - "Something else"
+    validations:
+      required: true
+  - type: textarea
+    id: pain
+    attributes:
+      label: "What slows you down most? One or two sentences, no confidential details."
+  - type: textarea
+    id: dependsOn
+    attributes:
+      label: "We depend on others for (tags or team names)"
+      description: "For example technique/agent-memory, tool/jira, team/security. One per line or separated by commas."
+  - type: textarea
+    id: offers
+    attributes:
+      label: "Other teams depend on us for (tags or team names)"
+      description: "Same format. What do others rely on your area to provide?"

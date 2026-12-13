@@ -12,3 +12,6 @@ const mcol = ['', 'ffb020', '5b8cff', '4ade80'], mname = ['', 'prototype', 'pilo
 for (const n of [1, 2, 3]) {
   execFileSync('gh', ['label', 'create', `maturity:${n}`, '--force', '--color', mcol[n], '--description', `Closing this takes the component to ${mname[n]}`], { stdio: 'inherit' });
 }
+// survey responses (see survey/README.md)
+const sv = JSON.parse(readFileSync(new URL('../data/survey.json', import.meta.url))).labels;
+for (const [k, n] of Object.entries(sv)) execFileSync('gh', ['label', 'create', n, '--force', '--color', 'a78bfa', '--description', k === 'response' ? 'A diagnostic survey response' : `Survey response: ${k}`], { stdio: 'inherit' });

@@ -1,9 +1,11 @@
 import { RADII, VIEW, center, layoutRing, wrap, configure } from './ring-layout.js';
 
-const [data, issueData, journey] = await Promise.all([
+const [data, issueData, journey, survey, surveySum] = await Promise.all([
   fetch('data/components.json').then((r) => r.json()),
   fetch('data/issues.json').then((r) => r.json()).catch(() => ({ issues: [] })),
   fetch('data/journey.json').then((r) => r.json()).catch(() => ({ stages: [] })),
+  fetch('data/survey.json').then((r) => r.json()).catch(() => null),
+  fetch('data/survey-summary.json').then((r) => r.json()).catch(() => null),
 ]);
 const NS = 'http://www.w3.org/2000/svg';
 const el = (tag, attrs = {}, text) => {
@@ -46,8 +48,17 @@ const targetOf = (c) => c.target ?? 3;
 const gapOf = (c) => Math.max(0, targetOf(c) - c.maturity);
 const compById = Object.fromEntries(data.components.map((c) => [c.id, c]));
 // repo base for "new issue" links, taken from the synced issue URLs (works for github.com and GHES)
-const repoBase = issueData.repo || (issueData.issues[0]?.url.match(/^(.*?)\/issues\/\d+/) || [])[1] || '';
-const newIssueUrl = (c) => repoBase ? `${repoBase}/issues/new?labels=${encodeURIComponent('component:' + c.id + (c.maturity < 3 ? ',maturity:' + (c.maturity + 1) : ''))}&title=${encodeURIComponent(c.label + ': ')}` : '';
+const repoBase = issueData.repo || (issueData.issues[0]?.url.match(/^(.*?)(?:\/-)?\/issues\/\d+/) || [])[1] || '';
+// every repo link goes through here: GitLab puts /-/ before blob, tree and issues
+const provider = /\/-\/issues\/\d+/.test(issueData.issues[0]?.url || '') ? 'gitlab' : 'github';
+const fileUrl = (p, tree) => `${repoBase}${provider === 'gitlab' ? '/-' : ''}/${tree ? 'tree' : 'blob'}/HEAD/${p}`;
+const surveyUrl = (scope) => provider === 'gitlab' ? `${repoBase}/-/issues/new?issuable_template=survey-${scope}` : `${repoBase}/issues/new?template=survey-${scope}.yml`;
+const newIssueUrl = (c) => {
+  if (!repoBase) return '';
+  const labels = ['component:' + c.id, ...(c.maturity < 3 ? ['maturity:' + (c.maturity + 1)] : [])];
+  return provider === 'gitlab' ? `${repoBase}/-/issues/new?issue%5Btitle%5D=${encodeURIComponent(c.label + ': ')}&issue%5Bdescription%5D=${encodeURIComponent('/label ' + labels.map((l) => `~"${l}"`).join(' ') + '\n')}`
+    : `${repoBase}/issues/new?labels=${encodeURIComponent(labels.join(','))}&title=${encodeURIComponent(c.label + ': ')}`;
+};
 
 // ---- journey readiness: which stage are we in, and what should we do next
 const stages = journey.stages.map((st) => {
@@ -470,7 +481,7 @@ function buildPop() {
     h('div', { class: 'ps' }, '1. Add the marketplace'), codeRow(`/plugin marketplace add ${marketplaceSpec()}`),
     h('div', { class: 'ps' }, '2. Install the plugin'), codeRow(`/plugin install ${k.plugin}@${k.marketplace}`),
     h('p', { class: 'pn' }, 'Needs the GitHub CLI signed in to this repo\u2019s host (gh auth login).'),
-    h('div', { class: 'pl' }, h('a', { href: `${repoBase}/blob/HEAD/${k.path}`, target: '_blank', rel: 'noopener' }, 'Read SKILL.md'), h('a', { href: `${repoBase}/tree/HEAD/${k.dir}`, target: '_blank', rel: 'noopener' }, 'Browse the plugin')));
+    h('div', { class: 'pl' }, h('a', { href: fileUrl(k.path), target: '_blank', rel: 'noopener' }, 'Read SKILL.md'), h('a', { href: fileUrl(k.dir, true), target: '_blank', rel: 'noopener' }, 'Browse the plugin')));
 }
 function togglePop(force) {
   const open = force ?? pop.hidden; if (open && !pop.childElementCount) buildPop();
@@ -480,6 +491,45 @@ function togglePop(force) {
 skillBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePop(); });
 document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.stopImmediatePropagation(); togglePop(false); skillBtn.focus(); } }, true);
+
+// ---- Survey: a diagnosis for individuals, teams and the whole organisation. Results set self-reported maturity beside the board's evidence.
+const svDlg = document.getElementById('survey'), svBtn = document.getElementById('surveybtn');
+const stageName = (id) => journey.stages.find((x) => x.id === id)?.label || id;
+const sbar = (v, max, cls = '') => h('span', { class: 'sbar ' + cls }, h('i', { style: `width:${Math.round(Math.max(0, Math.min(1, v / max)) * 100)}%` }));
+const sec = (t) => h('h3', {}, t);
+function buildSurvey() {
+  const S = surveySum, k = survey, kids = [h('form', { method: 'dialog' }, h('button', { class: 'x', 'aria-label': 'Close' }, '\u00d7')), h('h2', {}, 'Diagnose your area'),
+    h('p', { class: 'lead' }, 'Ten statements about how work really goes, a maturity question per area, and your dependencies. An individual takes about 5 minutes; a team takes 15 together. The results set what people report beside what the board derives from closed issues, and show where they disagree.')];
+  const take = h('div', { class: 'stake' });
+  if (k.enabled && repoBase) take.append(h('a', { class: 'sbtn', href: surveyUrl('individual'), target: '_blank', rel: 'noopener' }, 'Take it: just me'), h('a', { class: 'sbtn', href: surveyUrl('team'), target: '_blank', rel: 'noopener' }, 'Take it: my team'));
+  else take.append(h('span', { class: 'snote' }, 'The survey is not switched on in this repository. The questions and forms are in survey/; the handbook explains how to enable them.'));
+  if (repoBase) take.append(h('a', { class: 'slink', href: fileUrl('data/survey.json'), target: '_blank', rel: 'noopener' }, 'Read the questions'));
+  kids.push(take);
+  if (S?.demo) kids.push(h('p', { class: 'sdemo' }, 'DEMO DATA \u00b7 invented responses, to show what the results look like.'));
+  if (!S) kids.push(h('p', { class: 'snote' }, 'No results yet.'));
+  else if (S.insufficient) kids.push(h('p', { class: 'snote' }, `${S.counts.total} response${S.counts.total === 1 ? '' : 's'} so far. Numbers appear once at least ${S.minResponses} people have answered, so no one can be picked out.`));
+  else {
+    kids.push(h('p', { class: 'smeta' }, `${S.counts.total} responses (${S.counts.team} team, ${S.counts.individual} individual). A number is shown only when at least ${S.minResponses} people stand behind it.`));
+    kids.push(sec('Where people say we are'), h('p', { class: 'sline' }, h('span', {}, 'Board, from closed issues: ', h('b', {}, cur.st.label)), h('span', {}, 'Survey, as reported: ', h('b', {}, stageName(S.stage)))));
+    kids.push(h('div', { class: 'sgrid' }, S.stages.map((st) => h('div', { class: 'srow' + (st.id === S.stage ? ' on' : '') }, h('span', {}, st.label), st.avg == null ? h('em', {}, 'not enough answers') : h('span', { class: 'bars' }, sbar(st.avg, 5, 'stg'), h('b', {}, st.avg.toFixed(1)))))));
+    kids.push(h('p', { class: 'snote' }, 'Each stage is scored 1 to 5 from its statements; 3.5 or more counts as reached.'));
+    kids.push(sec('Self-reported maturity vs. the board'));
+    kids.push(h('div', { class: 'sgrid' }, S.areas.map((a) => {
+      const cs = live.filter((c) => c.group === a.id); if (!cs.length || a.mean == null) return null;
+      const ev = cs.reduce((x, c) => x + c.maturity, 0) / cs.length, d = a.mean - ev, flag = Math.abs(d) >= 0.75;
+      return h('div', { class: 'srow two' + (flag ? ' warn' : '') }, h('span', {}, a.label), h('span', { class: 'bars' }, h('span', { class: 'bl' }, 'said'), sbar(a.mean, 3, 'self'), h('b', {}, a.mean.toFixed(1)), h('span', { class: 'bl' }, 'board'), sbar(ev, 3, 'ev'), h('b', {}, ev.toFixed(1))), flag ? h('em', {}, d > 0 ? 'people rate higher than the issues show' : 'issues show more than people say') : '');
+    }).filter(Boolean)));
+    const chips = (rows) => h('div', { class: 'schips' }, rows.map((r) => r.component && compById[r.component] && isShown(ringOf[compById[r.component].ring])
+      ? h('button', { class: 'schip', title: r.label }, `#${r.tag} \u00d7${r.n}`.replace('#', ''), ) : h('span', { class: 'schip' }, `${r.tag} \u00d7${r.n}`)));
+    const dep = (title, rows) => { if (!rows.length) return; const c = chips(rows); [...c.children].forEach((b, i) => { if (b.tagName === 'BUTTON') b.addEventListener('click', () => { svDlg.close(); select(rows[i].component); }); }); kids.push(sec(title), c); };
+    dep('Most common dependencies (we rely on)', S.dependsOn); dep('Most relied on (others rely on us)', S.offers);
+    if (S.blockers.length) kids.push(sec('What blocks progress'), h('div', { class: 'schips' }, S.blockers.map((b) => h('span', { class: 'schip' }, `${b.text} \u00d7${b.n}`))));
+    if (S.teams.length) kids.push(sec('Teams with enough responses'), h('div', { class: 'sgrid' }, S.teams.map((t) => h('div', { class: 'srow' }, h('span', {}, t.team), h('em', {}, `${t.n} responses \u00b7 ${stageName(t.stage)}`)))));
+  }
+  kids.push(h('p', { class: 'snote' }, 'Responses are issues, so anyone with access to the repository can read them. Use a private repository for real surveys. Only these aggregates are published.'));
+  svDlg.replaceChildren(...kids);
+}
+svBtn.addEventListener('click', () => { buildSurvey(); svDlg.showModal(); });
 
 // ---- keyboard, command palette, present mode
 const pal = document.getElementById('pal'), pin = pal.querySelector('input'), plist = pal.querySelector('ul'), help = document.getElementById('help');
@@ -534,12 +584,14 @@ function resetView() { // back to the default: Wall, Present, nothing filtered, 
   const J2 = document.getElementById('journey'); J2.classList.remove('show'); jt.classList.remove('on'); jt.setAttribute('aria-expanded', false);
   closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(!isPhone()); fitAll();
 }
-{ const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; document.getElementById('resgrp').hidden = false; if (data.skill?.path) document.getElementById('skillbtn').hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
+{ const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; document.getElementById('resgrp').hidden = false; if (data.skill?.path) document.getElementById('skillbtn').hidden = false;
+  if (survey) document.getElementById('surveybtn').hidden = false;
+  if (data.handbook) { const hb = document.getElementById('handbookbtn'); hb.href = fileUrl(data.handbook); hb.hidden = false; } } } // from the synced issue URLs, so it follows the repo to GHES
 document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
   ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')], ['View: Glossary (tags A-Z)', () => setView('glossary')],
   ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
-  ['Present mode', togglePresent], ['Layout: switch phone / room', () => setLayout(isPhone() ? 'room' : 'phone')], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Claude Code skills: install and use', () => { if (!skillBtn.hidden) togglePop(true); }], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+  ['Present mode', togglePresent], ['Layout: switch phone / room', () => setLayout(isPhone() ? 'room' : 'phone')], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Survey: diagnose your area', () => { if (!svBtn.hidden) svBtn.click(); }], ['Claude Code skills: install and use', () => { if (!skillBtn.hidden) togglePop(true); }], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
 ];
 let pitems = [], psel = 0;
 function renderPal() {

@@ -1,0 +1,101 @@
+{
+  "_readme": "Source of truth for the diagnostic survey. scripts/build-survey.mjs turns it into a GitHub issue form and a GitLab issue template (survey/); scripts/sync-survey.mjs turns the filed issues into aggregate numbers (data/survey-summary.json). Edit the wording here, then run node scripts/build-survey.mjs. Maturity-by-area questions are generated from the groups in components.json, so they follow the board.",
+  "enabled": false,
+  "minResponses": 3,
+  "labels": {
+    "response": "survey-response",
+    "individual": "survey-individual",
+    "team": "survey-team"
+  },
+  "likert": [
+    "1 - Not true",
+    "2 - Rarely true",
+    "3 - Sometimes true",
+    "4 - Mostly true",
+    "5 - Always true"
+  ],
+  "levels": [
+    "0 - Not started",
+    "1 - Prototype: works on a sample, by hand",
+    "2 - Pilot: one team uses it on real work and someone owns it",
+    "3 - Production: the success criteria are met and monitored"
+  ],
+  "unknown": "Don't know / not applicable",
+  "experiences": [
+    {
+      "id": "e-context-in-heads",
+      "stage": "pre-ai",
+      "text": "Important context for our work lives in a few people's heads, so work stalls when they are away.",
+      "reverse": true
+    },
+    {
+      "id": "e-ai-weekly",
+      "stage": "ai",
+      "text": "People in my area use AI assistants on real work most weeks."
+    },
+    {
+      "id": "e-gains-shared",
+      "stage": "ai",
+      "text": "When someone finds a good way to use AI, others in my area benefit from it."
+    },
+    {
+      "id": "e-reuse",
+      "stage": "marketplaces",
+      "text": "I can find and reuse a colleague's prompt, skill, plugin or agent instead of building my own."
+    },
+    {
+      "id": "e-publish",
+      "stage": "marketplaces",
+      "text": "There is an agreed place to publish and discover shared AI tools, and people use it."
+    },
+    {
+      "id": "e-flows",
+      "stage": "workflows",
+      "text": "Repeatable work runs as a defined flow of people and agents, not one-off chats."
+    },
+    {
+      "id": "e-handoffs",
+      "stage": "workflows",
+      "text": "Every handoff between people and agents has a named owner and a way to roll back."
+    },
+    {
+      "id": "e-tagged",
+      "stage": "shared-context",
+      "text": "Emails, tickets and pages about our work carry tags, so others and agents can find them."
+    },
+    {
+      "id": "e-cold-start",
+      "stage": "shared-context",
+      "text": "An agent starting cold could pick up our decisions, history and owners without being re-briefed."
+    },
+    {
+      "id": "e-definition-good",
+      "stage": "shared-context",
+      "text": "We can say what good looks like for AI-assisted work in my area, and we check it."
+    }
+  ],
+  "blockers": [
+    "Skills or time",
+    "Security or access approval",
+    "Data quality or access",
+    "Tooling or platform",
+    "Unclear ownership",
+    "Budget",
+    "Something else"
+  ],
+  "text": {
+    "team": "Team or work area",
+    "teamHint": "Use your tag if you have one, for example team/platform. Responses from the same team are grouped.",
+    "blocker": "What blocks progress most?",
+    "pain": "What slows you down most? One or two sentences, no confidential details.",
+    "dependsOn": "We depend on others for (tags or team names)",
+    "dependsOnHint": "For example technique/agent-memory, tool/jira, team/security. One per line or separated by commas.",
+    "offers": "Other teams depend on us for (tags or team names)",
+    "offersHint": "Same format. What do others rely on your area to provide?",
+    "mode": "How was this answered?"
+  },
+  "modes": [
+    "Discussed in a team session",
+    "One person answering for the team"
+  ]
+}
