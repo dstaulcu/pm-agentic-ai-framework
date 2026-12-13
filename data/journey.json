@@ -1,5 +1,5 @@
 {
-  "_note": "Human-perspective journey from docs/journey.jpg. 'components' = ids from components.json that characterise the stage.",
+  "_note": "Human-perspective journey from docs/journey.jpg. 'components' = ids from components.json that characterise the stage. 'need' = maturity each of the stage's components must reach for the stage to count as done; the first stage not done is 'where we are'.",
   "stages": [
     {
       "id": "pre-ai",
@@ -15,7 +15,8 @@
         "rag",
         "prompt-eng",
         "code-gen"
-      ]
+      ],
+      "need": 3
     },
     {
       "id": "marketplaces",
@@ -25,7 +26,8 @@
         "tool-use",
         "agent-marketplaces",
         "dynamic-tooling"
-      ]
+      ],
+      "need": 3
     },
     {
       "id": "workflows",
@@ -35,7 +37,8 @@
         "tool-orchestration",
         "multi-agent",
         "task-scheduling"
-      ]
+      ],
+      "need": 2
     },
     {
       "id": "shared-context",
@@ -45,7 +48,8 @@
         "context-mgmt",
         "state-persistence",
         "memory-governance"
-      ]
+      ],
+      "need": 2
     }
   ]
 }

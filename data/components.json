@@ -1,5 +1,5 @@
 {
-  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them.",
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them. Each component has maturity (0 unassessed, 1 idea/prototype, 2 pilot/partial, 3 production) and target (where you want it; default 3). The gap = target - maturity drives Gap colouring and Next best bets. Maturity/target values here are DEMO data.",
   "rings": [
     {
       "id": "ai-ml",
@@ -181,9 +181,16 @@
       "label": "Personalisation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Personalisation in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "summarisation",
@@ -198,25 +205,40 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "multimodal",
       "label": "Multimodal Generation (text, image, audio)",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Multimodal Generation (text, image, audio) in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "hallucination",
       "label": "Hallucination Mitigation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Hallucination Mitigation in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "tool-use",
@@ -231,23 +253,31 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "prompt-eng",
       "label": "Prompt Engineering",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 1,
+      "maturity": 3,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Prompt Engineering in production use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "rag",
       "label": "Retrieval-Augmented Generation (RAG)",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 2,
+      "maturity": 3,
       "description": "",
       "expressions": [
         {
@@ -255,7 +285,8 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "speech",
@@ -264,16 +295,18 @@
       "group": "outputs",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 1
     },
     {
       "id": "audio-music",
       "label": "Audio/Music Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 1,
+      "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 0
     },
     {
       "id": "video-gen",
@@ -282,16 +315,24 @@
       "group": "outputs",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 1
     },
     {
       "id": "image-gen",
       "label": "Image Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Image Generation in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 2
     },
     {
       "id": "code-gen",
@@ -306,7 +347,8 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "frameworks-runtimes",
@@ -321,50 +363,79 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "output-validation",
       "label": "Output Validation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Output Validation in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "goal-decomposition",
       "label": "Goal Decomposition",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Goal Decomposition in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "tool-orchestration",
       "label": "Tool Orchestration (actions/plugins)",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Tool Orchestration (actions/plugins) in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "context-mgmt",
       "label": "Context Management (state & history)",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Context Management (state & history) in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "human-in-loop",
       "label": "Human-in-the-Loop Oversight",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 2,
+      "maturity": 3,
       "description": "",
       "expressions": [
         {
@@ -372,7 +443,8 @@
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "memory-systems",
@@ -381,7 +453,8 @@
       "group": "core-systems",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "self-reflection",
@@ -390,7 +463,8 @@
       "group": "core-systems",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 2
     },
     {
       "id": "autonomous-execution",
@@ -399,16 +473,24 @@
       "group": "core-systems",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "dynamic-tooling",
       "label": "Dynamic Tooling",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Dynamic Tooling in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "failure-recovery",
@@ -417,7 +499,8 @@
       "group": "core-systems",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "agent-protocol",
@@ -426,7 +509,8 @@
       "group": "capabilities",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "intent-preservation",
@@ -435,16 +519,18 @@
       "group": "capabilities",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "self-improving",
       "label": "Self-Improving Agents",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 1,
+      "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 2
     },
     {
       "id": "agent-coordination",
@@ -453,7 +539,8 @@
       "group": "capabilities",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "multi-agent",
@@ -462,7 +549,8 @@
       "group": "capabilities",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "state-persistence",
@@ -471,22 +559,24 @@
       "group": "capabilities",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "planning",
       "label": "Planning (ReAct, CoT, ToT)",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
-          "name": "(sample) Planning (ReAct, CoT, ToT) in production use",
+          "name": "(sample) Planning (ReAct, CoT, ToT) in pilot use",
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "task-scheduling",
@@ -495,16 +585,18 @@
       "group": "management",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "rollback",
       "label": "Rollback Mechanisms",
       "ring": "agentic-ai",
       "group": "management",
-      "maturity": 1,
+      "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "feedback-loops",
@@ -513,7 +605,8 @@
       "group": "management",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "cost-resource",
@@ -522,16 +615,18 @@
       "group": "management",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "long-term-autonomy",
       "label": "Long-term Autonomy & Goal Chaining",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 1,
+      "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 2
     },
     {
       "id": "governance-safety",
@@ -542,29 +637,38 @@
       "description": "",
       "expressions": [
         {
-          "name": "(sample) Governance, Safety & Guardrails in production use",
+          "name": "(sample) Governance, Safety & Guardrails in pilot use",
           "owner": "Platform team",
           "note": "Demo value from the template; replace with a real example and link."
         }
-      ]
+      ],
+      "target": 3
     },
     {
       "id": "memory-governance",
       "label": "Memory Governance & Retention Policies",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 1,
+      "maturity": 0,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "observability",
       "label": "Observability & Tracing",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 1,
+      "maturity": 2,
       "description": "",
-      "expressions": []
+      "expressions": [
+        {
+          "name": "(sample) Observability & Tracing in pilot use",
+          "owner": "Platform team",
+          "note": "Demo value from the template; replace with a real example and link."
+        }
+      ],
+      "target": 3
     },
     {
       "id": "delegation-handoff",
@@ -573,7 +677,8 @@
       "group": "governance",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "risk-mgmt",
@@ -582,7 +687,8 @@
       "group": "governance",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     },
     {
       "id": "agent-marketplaces",
@@ -591,7 +697,8 @@
       "group": "governance",
       "maturity": 1,
       "description": "",
-      "expressions": []
+      "expressions": [],
+      "target": 3
     }
   ]
 }

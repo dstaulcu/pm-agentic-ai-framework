@@ -21,6 +21,8 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 
 ## What you can do in the page
 - **Click a component** (or press Enter on it) → right-hand panel shows its maturity, **Operational expressions** (what we actually run, with links and owners; gaps are called out), and **Linked issues** with open/closed state.
+- **Where are we?** The banner under the title computes your journey stage from component maturity (each stage in `data/journey.json` has a `need`: the maturity its components must reach). Click a stage pill to show only its components. **Next best bets** are the biggest gaps that hold up the current stage and have no open work.
+- **Gap mode** colors notes by *target minus maturity* (set `target` per component, default 3). The panel shows current vs target, and **+ New issue** opens a pre-labelled GitHub issue for that component.
 - **Post-it notes**, colored by ring. A small **status stamp** on each note shows *Maturity* (grey = unassessed, orange = prototype, blue = pilot, green = production) or, in *Open work* mode, how many issues are open (grey → orange → red). Red badges count open issues.
 - **Wall view** (default) shows the same post-its as a board, one column per ring, with large readable text; **Map** is the concentric-circle diagram. Same colors, status stamps, filters and detail drawer in both.
 - **Presenting (tuned for 1024×768 projectors):** the page fits one screen. Click a ring chip to zoom in: the top half, then the bottom half, then back out. Use +/−/Fit, the mouse wheel and drag to pan. Details open in a slide-over drawer (Esc closes it), and the Journey strip is behind the Journey button.
@@ -31,7 +33,7 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 
 ## How state gets in
 1. **Issues → diagram.** Label any issue `component:<id>` (ids are in `data/components.json`). `.github/workflows/build-site.yml` runs on push, on issue changes and nightly, syncs them to `data/issues.json` and rebuilds the page. Use the **Component work item** issue form to file them.
-2. **Maturity and expressions** are hand-edited in `data/components.json` (`maturity` 0–3; `expressions: [{name, url, owner, note}]`).
+2. **Maturity and expressions** are hand-edited in `data/components.json` (`maturity` and `target` 0–3; `expressions: [{name, url, owner, note}]`).
 3. **Journey stages** and the components they link to are in `data/journey.json`.
 
 ## Use as a template

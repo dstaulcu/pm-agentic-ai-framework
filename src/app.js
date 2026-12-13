@@ -24,7 +24,8 @@ const MCOL = ['#b8b8b8', '#f5a623', '#3d9be9', '#2e9e4f']; // status stamp: unas
 const POSTIT = { 'ai-ml': '#eaf47a', 'deep-learning': '#cfe96b', 'gen-ai': '#ffe66b', 'ai-agents': '#ffcf5e', 'agentic-ai': '#a9d2f5' };
 const WCOL = ['#b8b8b8', '#f5a623', '#ef7d22', '#d9480f'];
 const tilt = (id) => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997; return ((s % 50) - 25) / 10; };
-const state = { view: 'wall', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
+const GCOL = ['#2e9e4f', '#f5a623', '#ef7d22', '#d9480f']; // gap = target - maturity
+const state = { view: 'wall', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
@@ -32,8 +33,36 @@ const openCount = (id) => (issuesBy[id] || []).filter((i) => i.state === 'open')
 const ringOf = Object.fromEntries(data.rings.map((r) => [r.id, r]));
 const isShown = (r) => r.show !== false;
 const live = data.components.filter((c) => isShown(ringOf[c.ring]));
+const targetOf = (c) => c.target ?? 3;
+const gapOf = (c) => Math.max(0, targetOf(c) - c.maturity);
+const compById = Object.fromEntries(data.components.map((c) => [c.id, c]));
+// repo base for "new issue" links, taken from the synced issue URLs (works for github.com and GHES)
+const repoBase = issueData.repo || (issueData.issues[0]?.url.match(/^(.*?)\/issues\/\d+/) || [])[1] || '';
+const newIssueUrl = (c) => repoBase ? `${repoBase}/issues/new?labels=${encodeURIComponent('component:' + c.id)}&title=${encodeURIComponent(c.label + ': ')}` : '';
+
+// ---- journey readiness: which stage are we in, and what should we do next
+const stages = journey.stages.map((st) => {
+  const need = st.need ?? 2, cs = (st.components || []).map((id) => compById[id]).filter(Boolean);
+  const pct = cs.length ? cs.reduce((s, c) => s + Math.min(c.maturity, need) / need, 0) / cs.length : 1;
+  return { st, cs, need, pct, done: pct >= 1 };
+});
+const firstOpen = stages.findIndex((s) => !s.done), curIdx = firstOpen < 0 ? stages.length - 1 : firstOpen, cur = stages[curIdx];
+const scored = stages.filter((s) => s.cs.length);
+const overall = scored.length ? Math.round((scored.reduce((s, x) => s + x.pct, 0) / scored.length) * 100) : 0;
+function bets() {
+  const inCur = new Set(cur ? cur.cs.filter((c) => c.maturity < cur.need).map((c) => c.id) : []);
+  const next = new Set(stages[curIdx + 1]?.cs.map((c) => c.id) || []);
+  return live.filter((c) => gapOf(c) > 0).map((c) => {
+    const why = [`${gapOf(c)} step${gapOf(c) > 1 ? 's' : ''} to target`];
+    let s = gapOf(c) * 2;
+    if (!openCount(c.id)) { s += 1; why.push('no open work'); }
+    if (inCur.has(c.id)) { s += 4; why.push('holds up the current stage'); } else if (next.has(c.id)) { s += 1; why.push('next stage'); }
+    return { c, s, why: why.join(', ') };
+  }).sort((x, y) => y.s - x.s || x.c.label.localeCompare(y.c.label)).slice(0, 3);
+}
 
 function fillFor(c) {
+  if (state.mode === 'gap') return GCOL[Math.min(3, gapOf(c))];
   if (state.mode === 'maturity') return MCOL[c.maturity] ?? MCOL[0];
   return WCOL[Math.min(3, openCount(c.id))];
 }
@@ -41,6 +70,7 @@ function visible(c) {
   if (state.ring && c.ring !== state.ring) return false;
   if (state.group && c.group !== state.group) return false;
   if (state.q && !c.label.toLowerCase().includes(state.q)) return false;
+  if (state.stage != null && !stages[state.stage].cs.includes(c)) return false;
   return true;
 }
 
@@ -142,9 +172,10 @@ function paint() {
     const k = col.querySelectorAll('.note').length;
     col.style.setProperty('--n', state.ring ? Math.min(4, Math.max(2, Math.ceil(k / 6))) : (k > 8 ? 2 : 1));
   });
+  document.querySelectorAll('#ready .rp').forEach((b, i) => b.classList.toggle('on', state.stage === i));
   const L = document.getElementById('legend'); L.replaceChildren();
   const items = state.mode === 'maturity'
-    ? MATURITY.map((m, i) => [MCOL[i], m]) : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
+    ? MATURITY.map((m, i) => [MCOL[i], m]) : state.mode === 'gap' ? [[GCOL[0], 'at target'], [GCOL[1], '1 step to go'], [GCOL[2], '2 steps'], [GCOL[3], '3 steps']] : [[WCOL[0], '0 open issues'], [WCOL[1], '1 open'], [WCOL[2], '2 open'], [WCOL[3], '3+ open']];
   items.forEach(([c, t]) => L.append(h('span', { class: 'lg' }, h('i', { style: `background:${c}` }), t)));
   const gaps = live.filter((c) => c.expressions.length === 0).length;
   L.append(h('span', { class: 'lg stat' }, `${live.length} components · ${gaps} with no operational expression · ${issueData.issues.filter((i) => i.state === 'open' && i.components.some((id) => ringOf[data.components.find((c) => c.id === id)?.ring] && isShown(ringOf[data.components.find((c) => c.id === id).ring]))).length} open issues`));
@@ -192,7 +223,8 @@ function renderPanel() {
   P.append(x,
     h('div', { class: 'tag', style: `color:${r.color}` }, `${r.label} · ${data.groups[c.group]}`),
     h('h2', {}, c.label),
-    h('p', { class: 'mat' }, `Maturity: ${MATURITY[c.maturity]}`),
+    h('p', { class: 'mat' }, `Maturity: ${MATURITY[c.maturity]}`, gapOf(c) ? ` \u2192 target ${MATURITY[targetOf(c)]}` : ' (on target)'),
+    h('div', { class: 'steps', title: 'filled = current maturity, ring = target' }, MATURITY.map((m, i) => h('span', { class: `s${i <= c.maturity && i > 0 ? ' on' : ''}${i === targetOf(c) ? ' tg' : ''}`, title: m }, String(i)))),
   );
   if (c.description) P.append(h('p', {}, c.description));
   P.append(h('h3', {}, 'Operational expressions'));
@@ -204,6 +236,8 @@ function renderPanel() {
   P.append(iss.length
     ? h('ul', {}, iss.map((i) => h('li', {}, h('span', { class: `st ${i.state}` }, i.state), ' ', h('a', { href: i.url, target: '_blank', rel: 'noopener' }, `#${i.number} ${i.title}`))))
     : h('p', { class: 'gap' }, `No issues labelled component:${c.id}.`));
+  const nu = newIssueUrl(c);
+  if (nu) P.append(h('a', { class: 'newissue', href: nu, target: '_blank', rel: 'noopener' }, '+ New issue for this component'));
 }
 
 // ---- controls
@@ -252,6 +286,21 @@ J.append(why);
 document.getElementById('why').addEventListener('click', (e) => { if (e.target.id === 'why') e.target.close(); });
 function ringLabel(id) { return data.components.find((c) => c.id === id)?.label ?? id; }
 
+const R = document.getElementById('ready');
+R.append(h('div', { class: 'rtxt' }, h('b', {}, `Stage ${curIdx + 1} of ${stages.length}`), ` \u00b7 ${cur.st.label}`, h('span', {}, `${overall}% of the way to ${stages[stages.length - 1].st.label}`)));
+const pills = h('div', { class: 'rpills' });
+stages.forEach((s, i) => {
+  const b = h('button', { class: `rp ${s.done ? 'done' : i === curIdx ? 'cur' : ''}`, style: `--p:${Math.round(s.pct * 100)}%`, title: `${s.st.label}: ${Math.round(s.pct * 100)}%. Click to show its components` }, s.st.label);
+  b.addEventListener('click', () => { state.stage = state.stage === i ? null : i; paint(); });
+  pills.append(b);
+});
+R.append(pills);
+const bs = bets();
+if (bs.length) {
+  const bw = h('div', { class: 'bets' }, h('span', {}, 'Next best bets'));
+  bs.forEach(({ c, why }) => { const b = h('button', { title: why }, c.label); b.addEventListener('click', () => select(c.id)); bw.append(b); });
+  R.append(bw);
+}
 const jt = document.getElementById('jtoggle');
 jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
 requestAnimationFrame(fitAll);
