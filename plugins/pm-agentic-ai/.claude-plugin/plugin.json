@@ -1,0 +1,24 @@
+{
+  "name": "pm-agentic-ai",
+  "description": "Skills for contributing to the Agentic AI framework board: get the right #technique/ and #tool/ tags for an email, Jira issue or Confluence page; find which component a piece of work belongs to and where it stands; file a component issue with the right labels.",
+  "version": "0.1.0",
+  "license": "MIT",
+  "keywords": [
+    "agentic-ai",
+    "tags",
+    "project-management",
+    "github-issues"
+  ],
+  "userConfig": {
+    "framework_repo": {
+      "type": "string",
+      "title": "Framework repo",
+      "description": "The repo that holds the board's data (data/components.json, data/issues.json), as owner/name on github.com or a full https URL for GitHub Enterprise Server. The skills read it with the GitHub CLI (gh), so gh must be signed in to that host.",
+      "required": false,
+      "default": "dstaulcu/pm-agentic-ai-framework"
+    }
+  },
+  "author": {
+    "name": "pm-agentic-ai-framework maintainers"
+  }
+}

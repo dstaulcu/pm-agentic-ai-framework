@@ -426,6 +426,33 @@ document.addEventListener('click', hideTip, true);
 document.addEventListener('scroll', hideTip, true);
 window.addEventListener('wheel', hideTip, { passive: true });
 
+// ---- Skill pill: how to install and use the project's Claude Code plugin
+const pop = document.getElementById('skillpop'), skillBtn = document.getElementById('skillbtn');
+function marketplaceSpec() { const m = repoBase.match(/^https?:\/\/([^/]+)\/([^/]+)\/([^/]+)$/); return m && m[1] === 'github.com' ? `${m[2]}/${m[3]}` : `${repoBase}.git`; }
+function codeRow(text) {
+  const b = h('button', { class: 'cpy', title: 'Copy', 'aria-label': 'Copy command' }, '\u29c9');
+  b.addEventListener('click', () => navigator.clipboard?.writeText(text).then(() => { b.textContent = '\u2713'; setTimeout(() => { b.textContent = '\u29c9'; }, 1200); }, () => {}));
+  return h('div', { class: 'codeRow' }, h('code', {}, text), b);
+}
+function buildPop() {
+  const k = data.skill;
+  pop.replaceChildren(
+    h('h4', {}, 'Claude Code skills for this board'), h('p', {}, k.blurb || ''),
+    h('ul', {}, (k.skills || []).map(([n, d]) => h('li', {}, h('b', {}, `/${k.plugin}:${n}`), h('span', {}, d)))),
+    h('div', { class: 'ps' }, '1. Add the marketplace'), codeRow(`/plugin marketplace add ${marketplaceSpec()}`),
+    h('div', { class: 'ps' }, '2. Install the plugin'), codeRow(`/plugin install ${k.plugin}@${k.marketplace}`),
+    h('p', { class: 'pn' }, 'Needs the GitHub CLI signed in to this repo\u2019s host (gh auth login).'),
+    h('div', { class: 'pl' }, h('a', { href: `${repoBase}/blob/HEAD/${k.path}`, target: '_blank', rel: 'noopener' }, 'Read SKILL.md'), h('a', { href: `${repoBase}/tree/HEAD/${k.dir}`, target: '_blank', rel: 'noopener' }, 'Browse the plugin')));
+}
+function togglePop(force) {
+  const open = force ?? pop.hidden; if (open && !pop.childElementCount) buildPop();
+  pop.hidden = !open; skillBtn.setAttribute('aria-expanded', open); skillBtn.classList.toggle('on', open);
+  if (open) { const r = skillBtn.getBoundingClientRect(), w = pop.offsetWidth; pop.style.left = Math.max(12, Math.min(r.left, innerWidth - w - 12)) + 'px'; pop.style.top = r.bottom + 8 + 'px'; }
+}
+skillBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePop(); });
+document.addEventListener('click', (e) => { if (!pop.hidden && !pop.contains(e.target)) togglePop(false); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pop.hidden) { e.stopImmediatePropagation(); togglePop(false); skillBtn.focus(); } }, true);
+
 // ---- keyboard, command palette, present mode
 const pal = document.getElementById('pal'), pin = pal.querySelector('input'), plist = pal.querySelector('ul'), help = document.getElementById('help');
 function reveal(c) {
@@ -462,12 +489,12 @@ function resetView() { // back to the default: Wall, Present, nothing filtered, 
   const J2 = document.getElementById('journey'); J2.classList.remove('show'); jt.classList.remove('on'); jt.setAttribute('aria-expanded', false);
   closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(true); fitAll();
 }
-{ const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
+{ const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; document.getElementById('resgrp').hidden = false; if (data.skill?.path) document.getElementById('skillbtn').hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
 document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
   ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')], ['View: Glossary (tags A-Z)', () => setView('glossary')],
   ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
-  ['Present mode', togglePresent], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+  ['Present mode', togglePresent], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Claude Code skills: install and use', () => { if (!skillBtn.hidden) togglePop(true); }], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
 ];
 let pitems = [], psel = 0;
 function renderPal() {
