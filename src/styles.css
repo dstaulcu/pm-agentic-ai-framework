@@ -260,3 +260,16 @@ body.present #glossary { font-size:clamp(14px,min(1.45vw,2.2vh),26px) }
   body.showtags .note .tg { margin-top:.05em; font-size:.64em }
   body.present.showtags #wall { font-size:clamp(11.5px,min(1.2vw,1.58vh),30px) }
 }
+
+/* requirements / success: tooltip and drawer */
+#tip { position:fixed; z-index:200; max-width:min(340px,86vw); padding:11px 13px 9px; border:1px solid var(--cyan); border-radius:12px; pointer-events:none; font-size:12.5px; line-height:1.4;
+  background:linear-gradient(180deg,rgba(16,26,48,.97),rgba(8,12,24,.98)); box-shadow:0 0 28px rgba(45,226,230,.3), 0 10px 30px rgba(0,0,0,.55); backdrop-filter:blur(8px) }
+#tip[hidden] { display:none }
+#tip .tn { display:block; font-size:14px; text-shadow:0 0 12px rgba(45,226,230,.4) } #tip .tm { color:var(--muted); font:11px var(--mono); margin:2px 0 6px }
+#tip .ts { margin-top:6px; font:700 9.5px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--amber) } #tip .ts.ok { color:var(--green) }
+#tip ul { margin:2px 0 0; padding-left:16px } #tip li { margin:1px 0 }
+#tip .tx { margin-top:6px; color:var(--dim); font:10.5px var(--mono) }
+body.present #tip { font-size:14.5px; max-width:min(420px,86vw) } body.present #tip .tn { font-size:16px }
+p.crit { margin:8px 0 0; color:var(--amber); font:700 10px var(--mono); letter-spacing:.16em; text-transform:uppercase } p.crit + ul { margin:3px 0 0 }
+ul.crit.ok + p.ladder, p.ladder { margin:10px 0 0; padding:7px 9px; color:var(--muted); font-size:12px; border-left:3px solid var(--dim); background:rgba(255,255,255,.03); border-radius:0 6px 6px 0 }
+p.crit:has(+ ul.ok) { color:var(--green) }

@@ -115,7 +115,6 @@ rings.forEach((r, i) => {
     const badge = el('g', { class: 'badge' });
     badge.append(el('circle', { cx: p.w - 4, cy: 4, r: 9 }), el('text', { x: p.w - 4, y: 8, 'text-anchor': 'middle' }, '0'));
     g.append(badge);
-    g.append(el('title', {}, c.label));
     g.addEventListener('click', () => select(c.id));
     g.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(c.id); } });
     svg.append(g); nodeEls[c.id] = g;
@@ -209,7 +208,7 @@ data.rings.filter(isShown).forEach((r, ri) => {
     h('header', {}, h('small', {}, `0${ri + 1} // RING`), h('b', {}, r.label), h('span', {}, r.tagline)));
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
-    const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id, title: `${c.label}${c.tags?.length ? '\n#' + c.tags.join(' #') : ''}\n${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open` },
+    const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id },
       h('i', { class: 'stamp' }), c.label, c.tags?.length ? h('small', { class: 'tg' }, `#${c.tags[0]}`) : '', h('em', { class: 'cnt', hidden: '' }));
     n.addEventListener('click', () => select(c.id));
     list.append(n); wallEls[c.id] = n;
@@ -229,7 +228,7 @@ const FACETS = { technique: 'a capability or method the work uses, named by capa
   let facet = '';
   for (const { t, c } of entries) {
     if (t.split('/')[0] !== facet) { facet = t.split('/')[0]; list.append(h('h4', { class: 'gfacet' }, facet, h('small', {}, FACETS[facet] || ''))); }
-    const row = h('button', { class: 'grow', style: `--c:${ringOf[c.ring].color}`, 'data-id': c.id, title: c.description || c.label },
+    const row = h('button', { class: 'grow', style: `--c:${ringOf[c.ring].color}`, 'data-id': c.id },
       h('span', { class: 'gtag' }, `#${t}`), h('span', { class: 'gcard' }, c.label, h('small', {}, ringOf[c.ring].label)), h('span', { class: 'gstat' }, h('i', { class: 'stamp' }), h('b', {}, '')), h('span', { class: 'gwork' }, ''));
     row.addEventListener('click', () => select(c.id));
     row.append(h('span', { class: 'gcopy', title: 'Copy the tag', role: 'button' }, '\u29c9'));
@@ -291,6 +290,12 @@ function renderPanel() {
     h('div', { class: 'steps', title: 'filled = current maturity, ring = target' }, MATURITY.map((m, i) => h('span', { class: `s${i <= c.maturity && i > 0 ? ' on' : ''}${i === targetOf(c) ? ' tg' : ''}`, title: m }, String(i)))),
   );
   if (c.description) P.append(h('p', {}, c.description));
+  if (c.requires?.length || c.success?.length) {
+    P.append(h('h3', {}, 'What good looks like'));
+    if (c.requires?.length) P.append(h('p', { class: 'crit' }, h('b', {}, 'Requires')), h('ul', { class: 'crit' }, c.requires.map((x) => h('li', {}, x))));
+    if (c.success?.length) P.append(h('p', { class: 'crit' }, h('b', {}, 'Success looks like (production)')), h('ul', { class: 'crit ok' }, c.success.map((x) => h('li', {}, x))));
+    P.append(h('p', { class: 'ladder' }, 'Prototype: works on a sample, by hand. Pilot: one team uses it on real work and someone owns it. Production: the success criteria above are met and monitored.'));
+  }
   P.append(h('h3', {}, 'Operational expressions'));
   P.append(c.expressions.length
     ? h('ul', {}, c.expressions.map((x) => h('li', {}, x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name) : x.name, x.owner ? ` — ${x.owner}` : '', x.note ? h('div', { class: 'sub' }, x.note) : '')))
@@ -383,6 +388,43 @@ if (bs.length) {
 const jt = document.getElementById('jtoggle');
 jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
 requestAnimationFrame(fitAll);
+
+// ---- rich tooltip: requirements and success for whatever the pointer or keyboard focus is on
+const tip = h('div', { id: 'tip', role: 'tooltip', hidden: '' });
+document.body.append(tip);
+let tipTimer = 0, tipFor = null;
+function tipHTML(c) {
+  const g = gapOf(c), kids = [h('b', { class: 'tn' }, c.label),
+    h('div', { class: 'tm' }, `${MATURITY[c.maturity]}${g ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open`)];
+  if (c.requires?.length) kids.push(h('div', { class: 'ts' }, 'Requires'), h('ul', {}, c.requires.map((x) => h('li', {}, x))));
+  if (c.success?.length) kids.push(h('div', { class: 'ts ok' }, 'Success looks like'), h('ul', {}, c.success.map((x) => h('li', {}, x))));
+  if (c.next) kids.push(h('div', { class: 'tx' }, `Next: #${c.next.number} ${c.next.title}`));
+  if (!c.requires?.length && !c.success?.length) kids.push(h('div', { class: 'tx' }, 'No criteria defined yet. Add requires and success to this component in data/components.json.'));
+  kids.push(h('div', { class: 'tx' }, 'Click for details'));
+  return kids;
+}
+function showTip(el2, x, y) {
+  const c = compById[el2.dataset.id]; if (!c) return;
+  tip.replaceChildren(...tipHTML(c)); tip.hidden = false; tipFor = el2;
+  const r = tip.getBoundingClientRect(), pad = 12;
+  let left = x + 16, top = y + 16;
+  if (left + r.width > innerWidth - pad) left = Math.max(pad, x - r.width - 16);
+  if (top + r.height > innerHeight - pad) top = Math.max(pad, innerHeight - r.height - pad);
+  tip.style.left = left + 'px'; tip.style.top = top + 'px';
+}
+const hideTip = () => { clearTimeout(tipTimer); tip.hidden = true; tipFor = null; };
+const tipTarget = (e) => e.target.closest?.('.note[data-id], .node[data-id], .grow[data-id]');
+document.addEventListener('mouseover', (e) => {
+  const t = tipTarget(e); if (!t || t === tipFor) return;
+  clearTimeout(tipTimer); const x = e.clientX, y = e.clientY;
+  tipTimer = setTimeout(() => showTip(t, x, y), 220);
+});
+document.addEventListener('mouseout', (e) => { const t = tipTarget(e); if (t && !t.contains(e.relatedTarget)) hideTip(); });
+document.addEventListener('focusin', (e) => { const t = tipTarget(e); if (!t) return; const r = t.getBoundingClientRect(); showTip(t, r.left + r.width / 2, r.bottom - 6); });
+document.addEventListener('focusout', hideTip);
+document.addEventListener('click', hideTip, true);
+document.addEventListener('scroll', hideTip, true);
+window.addEventListener('wheel', hideTip, { passive: true });
 
 // ---- keyboard, command palette, present mode
 const pal = document.getElementById('pal'), pin = pal.querySelector('input'), plist = pal.querySelector('ul'), help = document.getElementById('help');

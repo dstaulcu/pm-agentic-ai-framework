@@ -1,5 +1,5 @@
 {
-  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them. Each component has maturity (0 unassessed, 1 idea/prototype, 2 pilot/partial, 3 production) and target (where you want it; default 3). The gap = target - maturity drives Gap colouring and Next best bets. Maturity/target values here are DEMO data. tags[]: registry tags (<facet>/<name>) from the shared tag registry (https://github.com/dstaulcu/tag-registry); check them with node scripts/check-tags.mjs.",
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them. Each component has maturity (0 unassessed, 1 idea/prototype, 2 pilot/partial, 3 production) and target (where you want it; default 3). The gap = target - maturity drives Gap colouring and Next best bets. Maturity/target values here are DEMO data. tags[]: registry tags (<facet>/<name>) from the shared tag registry (https://github.com/dstaulcu/tag-registry); check them with node scripts/check-tags.mjs. requires[] / success[]: what must be in place and what success looks like (shown in tooltips and the drawer); sample wording, edit to your own thresholds.",
   "rings": [
     {
       "id": "ai-ml",
@@ -229,7 +229,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "User profile data and consent the model may use",
+        "Opt-out and per-user data isolation"
+      ],
+      "success": [
+        "Measurable lift in engagement or task completion vs. the generic experience",
+        "No cross-user data leakage in audits"
+      ]
     },
     {
       "id": "summarisation",
@@ -248,7 +256,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Source material the team may summarise",
+        "Reviewed prompt plus length and format rules"
+      ],
+      "success": [
+        "Reviewers judge sampled summaries accurate (90%+)",
+        "Time-to-read cut without missed decisions or actions"
+      ]
     },
     {
       "id": "multimodal",
@@ -267,7 +283,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Approved model for text, image and audio input and output",
+        "Handling rules for images, audio and personal data"
+      ],
+      "success": [
+        "Round-trips a real document or call into usable output",
+        "Quality and cost tracked against a text-only baseline"
+      ]
     },
     {
       "id": "hallucination",
@@ -286,7 +310,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Ground-truth sources or retrieval to check against",
+        "An eval set of known-answer and trap questions"
+      ],
+      "success": [
+        "Unsupported-claim rate below the agreed threshold",
+        "Factual answers show citations or confidence"
+      ]
     },
     {
       "id": "tool-use",
@@ -305,7 +337,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Typed tool or function schemas with clear descriptions",
+        "Auth scoped per tool and per user"
+      ],
+      "success": [
+        "Tool calls succeed on 95%+ of eval tasks",
+        "Every call logged with inputs, outputs and caller"
+      ]
     },
     {
       "id": "prompt-eng",
@@ -324,7 +364,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Prompts in version control with a named owner",
+        "A regression set that runs on every change"
+      ],
+      "success": [
+        "Prompt changes ship only after the eval set passes",
+        "Prompts reused across teams, not copy-pasted forks"
+      ]
     },
     {
       "id": "rag",
@@ -343,7 +391,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Indexed, access-controlled knowledge sources",
+        "Retrieval quality evals (recall, relevance)"
+      ],
+      "success": [
+        "Answers cite sources the user can open",
+        "Hit rate above target on the eval set; freshness SLA met"
+      ]
     },
     {
       "id": "speech",
@@ -356,7 +412,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 1
+      "target": 1,
+      "requires": [
+        "ASR and TTS models approved for the data involved",
+        "Accent, noise and latency targets"
+      ],
+      "success": [
+        "Word error rate under target on real recordings",
+        "Round-trip latency fits a natural conversation"
+      ]
     },
     {
       "id": "audio-music",
@@ -369,7 +433,15 @@
       "maturity": 0,
       "description": "",
       "expressions": [],
-      "target": 0
+      "target": 0,
+      "requires": [
+        "Licensing position for generated and training audio",
+        "Approved models and usage rules"
+      ],
+      "success": [
+        "Outputs cleared for the intended use",
+        "Reviewers accept quality for the use case"
+      ]
     },
     {
       "id": "video-gen",
@@ -382,7 +454,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 1
+      "target": 1,
+      "requires": [
+        "Licensing and likeness policy",
+        "Compute budget and approved models"
+      ],
+      "success": [
+        "Outputs pass brand and legal review",
+        "Cost per clip within budget"
+      ]
     },
     {
       "id": "image-gen",
@@ -401,7 +481,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 2
+      "target": 2,
+      "requires": [
+        "Approved models and a brand or style guide",
+        "Review step for sensitive or public use"
+      ],
+      "success": [
+        "Most assets accepted without manual rework",
+        "Provenance recorded for every image"
+      ]
     },
     {
       "id": "code-gen",
@@ -420,7 +508,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Assistant approved for the codebases involved",
+        "Tests and code review stay mandatory"
+      ],
+      "success": [
+        "Measurable cycle-time gain with no rise in defects",
+        "Generated code passes the same CI and review as human code"
+      ]
     },
     {
       "id": "frameworks-runtimes",
@@ -439,7 +535,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Agreed framework or runtime and supported versions",
+        "Documented deploy, observe and upgrade path"
+      ],
+      "success": [
+        "Teams build on it without bespoke glue",
+        "Upgrades roll out without breaking agents"
+      ]
     },
     {
       "id": "output-validation",
@@ -458,7 +562,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Schemas or rules each output must satisfy",
+        "A fallback when validation fails"
+      ],
+      "success": [
+        "Invalid output is caught before it reaches users or systems",
+        "Failure rate falls release over release"
+      ]
     },
     {
       "id": "goal-decomposition",
@@ -477,7 +589,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Goals stated with success criteria",
+        "A planner that splits goals into checkable steps"
+      ],
+      "success": [
+        "Plans complete and ordered on the eval set",
+        "Every failed step traces back to a plan decision"
+      ]
     },
     {
       "id": "tool-orchestration",
@@ -496,7 +616,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Tool catalogue with timeouts, retries and limits",
+        "Routing rules for which tool when"
+      ],
+      "success": [
+        "Multi-tool tasks finish without manual stitching",
+        "Circuit breakers stop runaway loops"
+      ]
     },
     {
       "id": "context-mgmt",
@@ -515,7 +643,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Rules for what enters the context window",
+        "Summarising or eviction for long sessions"
+      ],
+      "success": [
+        "Long tasks stay coherent past the window size",
+        "Token use per task within budget"
+      ]
     },
     {
       "id": "human-in-loop",
@@ -534,7 +670,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Approval points defined by risk level",
+        "Reviewer UI that shows full context"
+      ],
+      "success": [
+        "High-risk actions never run without sign-off",
+        "Review time and override rate tracked"
+      ]
     },
     {
       "id": "memory-systems",
@@ -547,7 +691,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Short- and long-term stores, each with an owner",
+        "Write, read and expiry rules"
+      ],
+      "success": [
+        "Agents recall earlier decisions accurately across sessions",
+        "Wrong or stale memories can be corrected"
+      ]
     },
     {
       "id": "self-reflection",
@@ -560,7 +712,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 2
+      "target": 2,
+      "requires": [
+        "A critique step with explicit criteria",
+        "Retry and stop limits"
+      ],
+      "success": [
+        "Reflection measurably raises the eval pass rate",
+        "No endless correction loops"
+      ]
     },
     {
       "id": "autonomous-execution",
@@ -573,7 +733,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Scoped permissions and a kill switch",
+        "Budget and time limits per run"
+      ],
+      "success": [
+        "Routine tasks finish end to end unattended",
+        "Every action auditable and reversible within policy"
+      ]
     },
     {
       "id": "dynamic-tooling",
@@ -592,7 +760,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A safe way to discover and add tools at runtime",
+        "Allow-list and sandbox for new tools"
+      ],
+      "success": [
+        "Agents pick up new tools without a redeploy",
+        "No unapproved tool ever runs"
+      ]
     },
     {
       "id": "failure-recovery",
@@ -605,7 +781,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A failure taxonomy and retry policy",
+        "Checkpoints to replan from"
+      ],
+      "success": [
+        "Most failures recover without a human",
+        "Recovery time and outcome tracked"
+      ]
     },
     {
       "id": "agent-protocol",
@@ -618,7 +802,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "An agreed message and tool protocol (for example MCP or A2A)",
+        "Versioning and auth between agents"
+      ],
+      "success": [
+        "Agents from different teams interoperate unchanged",
+        "Protocol conformance tested in CI"
+      ]
     },
     {
       "id": "intent-preservation",
@@ -631,7 +823,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Original intent captured and carried with the task",
+        "Checks that outputs still serve it"
+      ],
+      "success": [
+        "Handoffs keep the goal intact on the eval set",
+        "Drift is detected and flagged"
+      ]
     },
     {
       "id": "self-improving",
@@ -644,7 +844,15 @@
       "maturity": 0,
       "description": "",
       "expressions": [],
-      "target": 2
+      "target": 2,
+      "requires": [
+        "A feedback signal and eval harness",
+        "A human gate on changes the agent proposes to itself"
+      ],
+      "success": [
+        "Measured gains across releases with no regressions",
+        "Every self-change reviewed and reversible"
+      ]
     },
     {
       "id": "agent-coordination",
@@ -657,7 +865,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Roles, ownership and a shared task board",
+        "Conflict and deadlock rules"
+      ],
+      "success": [
+        "Agents split work without duplication or collisions",
+        "Coordination overhead stays below the gain"
+      ]
     },
     {
       "id": "multi-agent",
@@ -670,7 +886,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Defined agent roles and interfaces",
+        "An orchestrator and shared state"
+      ],
+      "success": [
+        "Beats a single agent on the target tasks",
+        "Failures stay isolated to one agent"
+      ]
     },
     {
       "id": "state-persistence",
@@ -683,7 +907,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A durable store for task and agent state",
+        "Resume and replay semantics"
+      ],
+      "success": [
+        "Runs survive restarts and resume correctly",
+        "State is inspectable and recoverable"
+      ]
     },
     {
       "id": "planning",
@@ -702,7 +934,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A planning method per task type (for example ReAct or tree search)",
+        "Plan-quality evals"
+      ],
+      "success": [
+        "Plans execute at the target success rate",
+        "Replans on new information without human help"
+      ]
     },
     {
       "id": "task-scheduling",
@@ -715,7 +955,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A queue with priorities, deadlines and limits",
+        "Fair-share and retry rules"
+      ],
+      "success": [
+        "Deadlines met at the agreed rate",
+        "No starvation or runaway queue growth"
+      ]
     },
     {
       "id": "rollback",
@@ -728,7 +976,15 @@
       "maturity": 0,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Reversible actions or snapshots for every write",
+        "Tested rollback runbooks"
+      ],
+      "success": [
+        "Any agent change can be undone within the agreed time",
+        "Rollback drills pass"
+      ]
     },
     {
       "id": "feedback-loops",
@@ -741,7 +997,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Outcome signals from users and systems",
+        "Evaluators that turn them into scores"
+      ],
+      "success": [
+        "Feedback changes behaviour within a release cycle",
+        "Evaluator accuracy checked against humans"
+      ]
     },
     {
       "id": "cost-resource",
@@ -754,7 +1018,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Per-agent and per-task cost metering",
+        "Budgets with alerts and hard caps"
+      ],
+      "success": [
+        "Cost per task known and within budget",
+        "No surprise overruns"
+      ]
     },
     {
       "id": "long-term-autonomy",
@@ -767,7 +1039,15 @@
       "maturity": 0,
       "description": "",
       "expressions": [],
-      "target": 2
+      "target": 2,
+      "requires": [
+        "Goal chaining with checkpoints and a review cadence",
+        "Drift and safety monitoring"
+      ],
+      "success": [
+        "Multi-week goals progress with only scheduled human check-ins",
+        "Safety and cost limits never breached"
+      ]
     },
     {
       "id": "governance-safety",
@@ -786,7 +1066,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Policy for allowed actions, data and models",
+        "Guardrails enforced in code, not only documents"
+      ],
+      "success": [
+        "Violations are blocked and logged, not just reported",
+        "Audits find no unreviewed high-risk agent"
+      ]
     },
     {
       "id": "memory-governance",
@@ -799,7 +1087,15 @@
       "maturity": 0,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Retention, deletion and access rules for memory",
+        "An owner for each memory store"
+      ],
+      "success": [
+        "Deletion requests honoured across every store",
+        "Memory access is auditable"
+      ]
     },
     {
       "id": "observability",
@@ -818,7 +1114,15 @@
           "note": "Demo value from the template; replace with a real example and link."
         }
       ],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "Traces for each agent step, tool call and model call",
+        "Dashboards and alerts"
+      ],
+      "success": [
+        "Any failure diagnosed from traces alone",
+        "Latency, cost and error rate visible per agent"
+      ]
     },
     {
       "id": "delegation-handoff",
@@ -831,7 +1135,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A handoff contract: context, goal, constraints, owner",
+        "An escalation path to humans"
+      ],
+      "success": [
+        "The receiver never has to re-ask",
+        "Handoff failures tracked and shrinking"
+      ]
     },
     {
       "id": "risk-mgmt",
@@ -844,7 +1156,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A risk register covering agent failure modes",
+        "Controls mapped to each risk"
+      ],
+      "success": [
+        "Top risks have owners, controls and tests",
+        "Reviewed on a fixed cadence"
+      ]
     },
     {
       "id": "agent-marketplaces",
@@ -857,7 +1177,15 @@
       "maturity": 1,
       "description": "",
       "expressions": [],
-      "target": 3
+      "target": 3,
+      "requires": [
+        "A catalogue with ownership, versions and contracts",
+        "Vetting and security review before listing"
+      ],
+      "success": [
+        "Teams find and reuse agents instead of rebuilding",
+        "Every listed agent has a working contract and owner"
+      ]
     }
   ]
 }
