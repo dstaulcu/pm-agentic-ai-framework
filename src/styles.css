@@ -204,3 +204,9 @@ body.present main::after { content:"PRESENTING \00b7  ESC to exit"; position:abs
 }
 
 a.jtoggle { text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-size:12px; border-radius:8px; padding:5px 10px } a.jtoggle[hidden] { display:none }
+
+/* labeled control groups */
+.grp { display:inline-flex; align-items:center; gap:7px; padding:3px 6px 3px 9px; border:1px solid var(--line); border-radius:11px; background:rgba(255,255,255,.025) }
+.grp .gl, .rpills .gl { font:600 8.5px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--dim) }
+.grp .seg button { padding-top:3px; padding-bottom:3px } .grp .chip { padding-top:2px; padding-bottom:2px }
+.rpills { align-items:center } .rpills .gl { margin-right:4px }

@@ -304,7 +304,7 @@ requestAnimationFrame(() => requestAnimationFrame(() => { gauge.querySelector('.
 const gt0 = performance.now();
 (function tick(t) { const k = Math.min(1, (t - gt0) / 1000); gauge.querySelector('text').textContent = Math.round(overall * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); })(gt0);
 R.append(h('div', { class: 'rtxt' }, h('b', {}, `Stage ${curIdx + 1} of ${stages.length}`), ` \u00b7 ${cur.st.label}`, h('span', {}, `${overall}% of the way to ${stages[stages.length - 1].st.label}`)));
-const pills = h('div', { class: 'rpills' });
+const pills = h('div', { class: 'rpills' }, h('span', { class: 'gl' }, 'Stage'));
 stages.forEach((s, i) => {
   const b = h('button', { class: `rp ${s.done ? 'done' : i === curIdx ? 'cur' : ''}`, style: `--p:${Math.round(s.pct * 100)}%`, title: `${s.st.label}: ${Math.round(s.pct * 100)}%. Click to show its components` }, s.st.label);
   b.addEventListener('click', () => { state.stage = state.stage === i ? null : i; paint(); });
