@@ -24,7 +24,7 @@ const MCOL = ['#b8b8b8', '#f5a623', '#3d9be9', '#2e9e4f']; // status stamp: unas
 const POSTIT = { 'ai-ml': '#eaf47a', 'deep-learning': '#cfe96b', 'gen-ai': '#ffe66b', 'ai-agents': '#ffcf5e', 'agentic-ai': '#a9d2f5' };
 const WCOL = ['#b8b8b8', '#f5a623', '#ef7d22', '#d9480f'];
 const tilt = (id) => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997; return ((s % 50) - 25) / 10; };
-const state = { view: innerWidth <= 1100 ? 'wall' : 'diagram', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
+const state = { view: 'wall', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0 };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
