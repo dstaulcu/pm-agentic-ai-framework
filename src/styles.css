@@ -245,3 +245,11 @@ body.panel-open #glossary { right:340px } #glossary[hidden] { display:none }
 .gwork { color:#ff9db6; font:600 .85em var(--mono) }
 @media (max-width:760px) { .ghead { display:none } .grow { grid-template-columns:1fr 1fr } }
 body.present #glossary { font-size:clamp(14px,min(1.45vw,2.2vh),26px) }
+
+/* contributor flow: copy tags into emails, Jira, Confluence */
+.ptagbox .ptip { margin:2px 0 6px; font-size:12px; color:var(--muted) }
+.pcopyall { font:600 12px var(--mono); padding:5px 11px; color:#021014; background:var(--cyan); border:0; border-radius:8px; cursor:pointer; box-shadow:0 0 12px rgba(45,226,230,.4); margin-bottom:10px } .pcopyall:hover { box-shadow:0 0 18px rgba(45,226,230,.7) }
+.gfacet small { margin-left:1.2em; font:500 1em var(--sans); letter-spacing:0; text-transform:none; color:var(--muted) }
+.grow { grid-template-columns:minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.2fr) 5.5em 1.6em }
+.ghead { grid-template-columns:minmax(0,2.3fr) minmax(0,2fr) minmax(0,1.2fr) 5.5em 1.6em } .ghead::after { content:'' }
+.gcopy { color:var(--muted); text-align:center; border-radius:6px; padding:.1em 0 } .gcopy:hover { color:#fff; background:rgba(45,226,230,.2) }

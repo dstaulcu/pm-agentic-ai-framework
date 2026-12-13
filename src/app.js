@@ -210,7 +210,7 @@ data.rings.filter(isShown).forEach((r, ri) => {
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
     const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id, title: `${c.label}${c.tags?.length ? '\n#' + c.tags.join(' #') : ''}\n${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open` },
-      h('i', { class: 'stamp' }), c.label, c.tags?.length ? h('small', { class: 'tg' }, `#${c.tags[0].split('/').pop()}`) : '', h('em', { class: 'cnt', hidden: '' }));
+      h('i', { class: 'stamp' }), c.label, c.tags?.length ? h('small', { class: 'tg' }, `#${c.tags[0]}`) : '', h('em', { class: 'cnt', hidden: '' }));
     n.addEventListener('click', () => select(c.id));
     list.append(n); wallEls[c.id] = n;
   });
@@ -221,16 +221,19 @@ const wallCols = data.rings.filter(isShown).map((r) => { const k = data.componen
 wallEl.style.gridTemplateColumns = wallCols;
 // ---- glossary view: a flat A-Z list of every tag, the card it belongs to, and its state
 const glossEl = document.getElementById('glossary'), glossRows = [];
+const FACETS = { technique: 'a capability or method the work uses, named by capability', tool: 'a named product or service the work integrates with', project: 'the initiative the work is for' };
 {
   const entries = live.flatMap((c) => (c.tags || []).map((t) => ({ t, c }))).sort((a, b) => a.t.localeCompare(b.t) || a.c.label.localeCompare(b.c.label));
   const head = h('div', { class: 'ghead' }, h('span', {}, 'Tag'), h('span', {}, 'Card'), h('span', {}, 'Status'), h('span', {}, 'Open work'));
   const list = h('div', { class: 'glist' });
   let facet = '';
   for (const { t, c } of entries) {
-    if (t.split('/')[0] !== facet) { facet = t.split('/')[0]; list.append(h('h4', { class: 'gfacet' }, facet)); }
+    if (t.split('/')[0] !== facet) { facet = t.split('/')[0]; list.append(h('h4', { class: 'gfacet' }, facet, h('small', {}, FACETS[facet] || ''))); }
     const row = h('button', { class: 'grow', style: `--c:${ringOf[c.ring].color}`, 'data-id': c.id, title: c.description || c.label },
       h('span', { class: 'gtag' }, `#${t}`), h('span', { class: 'gcard' }, c.label, h('small', {}, ringOf[c.ring].label)), h('span', { class: 'gstat' }, h('i', { class: 'stamp' }), h('b', {}, '')), h('span', { class: 'gwork' }, ''));
     row.addEventListener('click', () => select(c.id));
+    row.append(h('span', { class: 'gcopy', title: 'Copy the tag', role: 'button' }, '\u29c9'));
+    row.querySelector('.gcopy').addEventListener('click', (e) => { e.stopPropagation(); const b = e.currentTarget; navigator.clipboard?.writeText(`#${t}`).then(() => { b.textContent = '\u2713'; setTimeout(() => { b.textContent = '\u29c9'; }, 1200); }, () => {}); });
     list.append(row); glossRows.push({ row, c });
   }
   glossEl.append(head, list);
@@ -260,13 +263,16 @@ function closePanel() { state.sel = null; history.replaceState(null, '', locatio
 function setSearch(q) { state.q = q.trim().toLowerCase(); document.getElementById('search').value = q; paint(); }
 function tagRow(c) {
   if (!c.tags?.length) return '';
-  return h('div', { class: 'ptags' }, c.tags.map((t) => {
+  const all = [...c.tags, data.projectTag].filter(Boolean).map((t) => `#${t}`).join(' ');
+  const copyAll = h('button', { class: 'pcopyall', title: `Copy ${all}` }, 'Copy tags for an email, Jira or Confluence');
+  copyAll.addEventListener('click', () => navigator.clipboard?.writeText(all).then(() => { copyAll.textContent = 'Copied \u2713'; setTimeout(() => { copyAll.textContent = 'Copy tags for an email, Jira or Confluence'; }, 1400); }, () => {}));
+  return h('div', { class: 'ptagbox' }, h('div', { class: 'ptags' }, c.tags.map((t) => {
     const f = h('button', { class: 'ptag', title: 'Show only cards with this tag' }, `#${t}`);
     f.addEventListener('click', () => setSearch(`#${t}`));
     const cp = h('button', { class: 'pcopy', title: 'Copy the tag for a note or issue', 'aria-label': `Copy #${t}` }, '\u29c9');
     cp.addEventListener('click', () => navigator.clipboard?.writeText(`#${t}`).then(() => { cp.textContent = '\u2713'; setTimeout(() => { cp.textContent = '\u29c9'; }, 1200); }, () => {}));
     return h('span', { class: 'ptg' }, f, cp);
-  }));
+  })), h('p', { class: 'ptip' }, 'Add this tag to an email, Jira or Confluence page about this work so it rolls up to this card.'), copyAll);
 }
 function renderPanel() {
   const P = document.getElementById('panel'); P.replaceChildren();
