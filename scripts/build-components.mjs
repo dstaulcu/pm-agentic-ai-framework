@@ -16,7 +16,7 @@ const groups = {
   'core-systems': 'Core Systems', capabilities: 'Agent Capabilities',
   management: 'Agent Management', governance: 'Governance & Future',
 };
-// [id, label, ring, group, registry tag] (tags are <facet>/<name> from the shared tag registry; check with scripts/check-tags.mjs)
+// [id, label, ring, group, registry tag] (tags are <facet>/<name>; check with scripts/check-tags.mjs)
 const t = [
   ['nlp','Natural Language Processing','ai-ml','foundation','technique/natural-language-processing'],
   ['reasoning','Reasoning & Problem Solving','ai-ml','foundation','technique/reasoning'],

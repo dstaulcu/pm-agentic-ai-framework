@@ -75,7 +75,7 @@ function fillFor(c) {
   if (state.mode === 'maturity') return MCOL[c.maturity] ?? MCOL[0];
   return WCOL[Math.min(3, openCount(c.id))];
 }
-// Text a search matches: label, id, description and registry tags (with or without the #).
+// Text a search matches: label, id, description and tags (with or without the #).
 const searchText = (c) => `${c.label} ${c.id} ${c.description || ''} ${(c.tags || []).map((t) => `${t} #${t}`).join(' ')}`.toLowerCase();
 function visible(c) {
   if (state.ring && c.ring !== state.ring) return false;
@@ -220,7 +220,7 @@ const wallCols = data.rings.filter(isShown).map((r) => { const k = data.componen
 wallEl.style.gridTemplateColumns = wallCols;
 // ---- glossary view: a flat A-Z list of every tag, the card it belongs to, and its state
 const glossEl = document.getElementById('glossary'), glossRows = [];
-const FACETS = { technique: 'a capability or method the work uses, named by capability', tool: 'a named product or service the work integrates with', project: 'the initiative the work is for' };
+const FACETS = data.tagFacets || {};
 {
   const entries = live.flatMap((c) => (c.tags || []).map((t) => ({ t, c }))).sort((a, b) => a.t.localeCompare(b.t) || a.c.label.localeCompare(b.c.label));
   const head = h('div', { class: 'ghead' }, h('span', {}, 'Tag'), h('span', {}, 'Card'), h('span', {}, 'Status'), h('span', {}, 'Open work'));

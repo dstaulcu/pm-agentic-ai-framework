@@ -1,5 +1,16 @@
 {
-  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them. Each component has maturity (0 unassessed, 1 idea/prototype, 2 pilot/partial, 3 production) and target (where you want it; default 3). The gap = target - maturity drives Gap colouring and Next best bets. Maturity/target values here are DEMO data. tags[]: registry tags (<facet>/<name>) from the shared tag registry (https://github.com/dstaulcu/tag-registry); check them with node scripts/check-tags.mjs. requires[] / success[]: what must be in place and what success looks like (shown in tooltips and the drawer); sample wording, edit to your own thresholds.",
+  "_readme": "maturity: 0 unassessed/not started, 1 idea/prototype, 2 pilot/partial, 3 production. expressions[]: {name, url?, owner?, note?}. GitHub issues link via label component:<id>. Maturity/expressions currently hold DEMO values derived from seeded sample issues (label template-example). Rings with show:false are hidden from the Wall view and chips and drawn only as faint context circles on the Map; set show to true (or delete the key) to display them. Each component has maturity (0 unassessed, 1 idea/prototype, 2 pilot/partial, 3 production) and target (where you want it; default 3). The gap = target - maturity drives Gap colouring and Next best bets. Maturity/target values here are DEMO data. tags[]: <facet>/<name> tags; the allowed facets are listed in tagFacets (the convention comes from a tag registry's core facets, but this repo does not depend on one). Check them with node scripts/check-tags.mjs.",
+  "tagFacets": {
+    "area": "the life domain the work belongs to",
+    "with": "who the work involves, as a kind of person or group",
+    "objective": "a longer-lived goal that several projects, techniques and tools serve",
+    "project": "the initiative the work is for",
+    "technique": "a capability or method, named by capability, not by tool",
+    "tool": "a named product or service the work uses or integrates with",
+    "org": "a named organization the work is for or about",
+    "team": "a named group of people inside one organization",
+    "person": "a named individual"
+  },
   "rings": [
     {
       "id": "ai-ml",
