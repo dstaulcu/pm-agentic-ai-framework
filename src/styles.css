@@ -122,6 +122,9 @@ body.panel-open aside#panel { transform:none; }
 aside h2 { margin:4px 0 4px; font:700 21px/1.15 var(--sans); text-shadow:0 0 14px rgba(45,226,230,.35) }
 aside h3 { margin:18px 0 6px; font:600 10.5px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--cyan) }
 aside ul { padding-left:18px; margin:4px 0 } aside a { color:#7fe9ff }
+.ptags { display:flex; flex-wrap:wrap; gap:6px; margin:4px 0 8px }
+.ptag { font:500 12px var(--mono); padding:3px 9px; border:1px solid var(--muted); border-radius:999px; color:var(--ink); background:rgba(255,255,255,.04); cursor:pointer }
+.ptag:hover { border-color:currentColor } .ptag.copied::after { content:' copied'; color:var(--muted) }
 .sub, .hint, .mat { color:var(--muted) } .gap { color:var(--amber); font-style:italic }
 .tag { font:700 10.5px var(--mono); letter-spacing:.16em; text-transform:uppercase }
 .pclose { position:absolute; top:8px; right:10px; border:0; background:none; font-size:26px; line-height:1; cursor:pointer; color:var(--muted) } .pclose:hover { color:#fff }

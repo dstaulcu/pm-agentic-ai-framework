@@ -29,13 +29,15 @@ A clickable, state-aware version of the "Agentic AI: A Complete Framework" conce
 - **Presenting (tuned for 1024×768 projectors):** the page fits one screen. Click a ring chip to zoom in: the top half, then the bottom half, then back out. Use +/−/Fit, the mouse wheel and drag to pan. Details open in a slide-over drawer (Esc closes it), and the Journey strip is behind the Journey button.
 - **Filter** by ring (the **All** chip, or clicking the active chip again, clears it; in Wall view a ring fills the whole board with larger text) (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
 - **Journey strip** (top): the human view — Pre-AI → AI → Marketplaces & plugins → Workflows / Orchestration → Shared context — with chips that jump to related components.
+- **Tags**: every component carries a tag from the shared [tag registry](https://github.com/dstaulcu/tag-registry) (for example `#technique/retrieval-augmented-generation`). The drawer lists them; click one to copy it into a note or issue. Search and `Ctrl K` match tags too, with or without the `#`. Notes in an Obsidian vault tagged the same way roll up to the same card.
 - **Deep links**: `…/index.html#rag` opens straight to a component, so issues and docs can link into the diagram.
 - Footer summarises components, gaps with no operational expression, and total open issues.
 
 ## How state gets in
 1. **Issues → diagram.** Label any issue `component:<id>` (ids are in `data/components.json`). `.github/workflows/build-site.yml` runs on push, on issue changes and nightly, syncs them to `data/issues.json` and rebuilds the page. Use the **Component work item** issue form to file them.
 2. **Maturity is derived from issues.** Label an issue `maturity:1`/`2`/`3` to mean "closing this takes the component to that level". A component's maturity is the highest level among its *closed* such issues, or its `maturity` baseline in `data/components.json` if that is higher. The drawer shows how it got there (**Reached via #N**) and what unlocks the next level (**Next: … blocked on #M**); the **+ New issue** button pre-fills the next `maturity:` label. Close an issue and the board updates on the next sync. **Expressions** and **targets** are still hand-edited in `data/components.json` (`target` 0–3; `expressions: [{name, url, owner, note}]`).
-3. **Journey stages** and the components they link to are in `data/journey.json`.
+3. **Tags** are hand-edited in `data/components.json` (`tags: ["<facet>/<name>"]`). Use tags the [tag registry](https://github.com/dstaulcu/tag-registry) defines, reusing an existing one before proposing a new one there. `node scripts/check-tags.mjs` checks every card against the registry's `registry.json` (the public `main` branch by default, or pass a path or URL to your own). A tag still `proposed` in the registry passes with a note. The page never contacts the registry; only this script does.
+4. **Journey stages** and the components they link to are in `data/journey.json`.
 
 ## Use as a template
 - `node scripts/create-labels.mjs` — creates the 53 `component:<id>` labels plus `maturity:1`–`3`.
@@ -44,12 +46,13 @@ A clickable, state-aware version of the "Agentic AI: A Complete Framework" conce
 - `pages.yml` is github.com-specific; on GitHub Enterprise Server delete it and publish `dist/` your way.
 - Works on GitHub Enterprise Server: the workflow uses only `GITHUB_TOKEN` and `gh`; set `runs-on` to your runner and authenticate `gh` to your host.
 - `node scripts/check-layout.mjs` sanity-checks node placement.
+- Running your own registry? Point `node scripts/check-tags.mjs <url-or-path-to-registry.json>` at it and retag the cards with your vocabulary.
 
 ## Layout
 ```
 index.html, src/        app source (SVG ring diagram, panel, filters)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
-scripts/                build, sync-issues, create-labels, seed-issues, seed-maturity, check-layout
+scripts/                build, sync-issues, create-labels, seed-issues, seed-maturity, check-layout, check-tags
 .github/                build-site workflow, issue form
 docs/                   journey.jpg
 ```
