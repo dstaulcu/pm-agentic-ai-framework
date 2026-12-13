@@ -61,7 +61,7 @@ docs/                   journey.jpg
 A few component boxes straddle ring lines near the inner rings; ring titles can touch nearby boxes (layout tuning in `src/ring-layout.js`).
 
 ## Credits
-- **Framework infographic** ("Agentic AI: A Complete Framework", whiteboard): found on Instagram while searching for "agentic ai complete framework"; the original author is not yet identified. This project is a redrawn, interactive interpretation of that framework. If you know the creator, please open an issue or PR so we can credit them properly and, if they prefer.
+- **Framework infographic** ("Agentic AI: A Complete Framework"): found on Instagram while searching for "agentic ai complete framework"; the original author is not yet identified. This project is a redrawn, interactive interpretation of that framework. If you know the creator, please open an issue or PR so we can credit them properly.
 - **"What we're playing for" journey art** (`docs/journey.jpg`): concept art shared with the team; source to be added.
 
 ## Hiding rings

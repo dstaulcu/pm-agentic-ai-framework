@@ -1,4 +1,4 @@
-// Geometry for the nested, left-tangent circles of the whiteboard.
+// Geometry for the nested, left-tangent circles of the framework diagram.
 // configure(k) re-fits the layout to the k visible rings, so hiding rings recovers the space.
 const PRESETS = { 3: [300, 425, 545], 4: [210, 340, 460, 580], 5: [150, 275, 410, 545, 680] };
 export let RADII = PRESETS[5];
