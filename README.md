@@ -34,11 +34,12 @@ A clickable, state-aware version of the "Agentic AI: A Complete Framework" conce
 
 ## How state gets in
 1. **Issues → diagram.** Label any issue `component:<id>` (ids are in `data/components.json`). `.github/workflows/build-site.yml` runs on push, on issue changes and nightly, syncs them to `data/issues.json` and rebuilds the page. Use the **Component work item** issue form to file them.
-2. **Maturity and expressions** are hand-edited in `data/components.json` (`maturity` and `target` 0–3; `expressions: [{name, url, owner, note}]`).
+2. **Maturity is derived from issues.** Label an issue `maturity:1`/`2`/`3` to mean "closing this takes the component to that level". A component's maturity is the highest level among its *closed* such issues, or its `maturity` baseline in `data/components.json` if that is higher. The drawer shows how it got there (**Reached via #N**) and what unlocks the next level (**Next: … blocked on #M**); the **+ New issue** button pre-fills the next `maturity:` label. Close an issue and the board updates on the next sync. **Expressions** and **targets** are still hand-edited in `data/components.json` (`target` 0–3; `expressions: [{name, url, owner, note}]`).
 3. **Journey stages** and the components they link to are in `data/journey.json`.
 
 ## Use as a template
-- `node scripts/create-labels.mjs` — creates the 53 `component:<id>` labels.
+- `node scripts/create-labels.mjs` — creates the 53 `component:<id>` labels plus `maturity:1`–`3`.
+- `node scripts/seed-maturity.mjs` — demo helper: tags the seeded issues with `maturity:N` so the board derives its levels from issue state.
 - `node scripts/seed-issues.mjs` — creates 61 **demo** issues (labelled `template-example`, 12 closed) so the state tracking has something to show. Delete them with the label filter when you go live, and reset `maturity`/`expressions` in `components.json` (they currently hold demo values; the "(sample)" expressions are placeholders).
 - `pages.yml` is github.com-specific; on GitHub Enterprise Server delete it and publish `dist/` your way.
 - Works on GitHub Enterprise Server: the workflow uses only `GITHUB_TOKEN` and `gh`; set `runs-on` to your runner and authenticate `gh` to your host.
@@ -48,7 +49,7 @@ A clickable, state-aware version of the "Agentic AI: A Complete Framework" conce
 ```
 index.html, src/        app source (SVG ring diagram, panel, filters)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
-scripts/                build, sync-issues, create-labels, seed-issues, check-layout
+scripts/                build, sync-issues, create-labels, seed-issues, seed-maturity, check-layout
 .github/                build-site workflow, issue form
 docs/                   journey.jpg
 ```

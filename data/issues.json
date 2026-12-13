@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T15:00:32.430Z",
+  "generatedAt": "2026-12-13T17:21:35.010Z",
   "issues": [
     {
       "number": 61,
@@ -10,7 +10,10 @@
       "components": [
         "agent-marketplaces"
       ],
-      "updatedAt": "2026-12-12T15:00:27Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:27Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:17Z"
     },
     {
       "number": 60,
@@ -21,7 +24,10 @@
       "components": [
         "risk-mgmt"
       ],
-      "updatedAt": "2026-12-12T15:00:26Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:26Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:18Z"
     },
     {
       "number": 59,
@@ -32,7 +38,10 @@
       "components": [
         "delegation-handoff"
       ],
-      "updatedAt": "2026-12-12T15:00:25Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:25Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:19Z"
     },
     {
       "number": 58,
@@ -43,7 +52,10 @@
       "components": [
         "observability"
       ],
-      "updatedAt": "2026-12-12T15:00:24Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T15:00:24Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:20Z"
     },
     {
       "number": 57,
@@ -54,7 +66,10 @@
       "components": [
         "observability"
       ],
-      "updatedAt": "2026-12-12T15:00:23Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T15:00:23Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:21Z"
     },
     {
       "number": 56,
@@ -65,7 +80,10 @@
       "components": [
         "memory-governance"
       ],
-      "updatedAt": "2026-12-12T15:00:22Z"
+      "maturity": 1,
+      "createdAt": "2026-12-12T15:00:22Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:23Z"
     },
     {
       "number": 55,
@@ -76,7 +94,10 @@
       "components": [
         "governance-safety"
       ],
-      "updatedAt": "2026-12-12T15:00:21Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T15:00:21Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:24Z"
     },
     {
       "number": 54,
@@ -87,7 +108,10 @@
       "components": [
         "governance-safety"
       ],
-      "updatedAt": "2026-12-12T15:00:20Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:19Z",
+      "closedAt": "2026-12-12T15:00:20Z",
+      "updatedAt": "2026-12-13T17:20:25Z"
     },
     {
       "number": 53,
@@ -98,7 +122,10 @@
       "components": [
         "long-term-autonomy"
       ],
-      "updatedAt": "2026-12-12T15:00:18Z"
+      "maturity": 1,
+      "createdAt": "2026-12-12T15:00:18Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:26Z"
     },
     {
       "number": 52,
@@ -109,7 +136,10 @@
       "components": [
         "cost-resource"
       ],
-      "updatedAt": "2026-12-12T15:00:17Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:17Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:27Z"
     },
     {
       "number": 51,
@@ -120,7 +150,10 @@
       "components": [
         "feedback-loops"
       ],
-      "updatedAt": "2026-12-12T15:00:16Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:16Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:28Z"
     },
     {
       "number": 50,
@@ -131,7 +164,10 @@
       "components": [
         "feedback-loops"
       ],
-      "updatedAt": "2026-12-12T15:00:15Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:15Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:29Z"
     },
     {
       "number": 49,
@@ -142,7 +178,10 @@
       "components": [
         "rollback"
       ],
-      "updatedAt": "2026-12-12T15:00:14Z"
+      "maturity": 1,
+      "createdAt": "2026-12-12T15:00:14Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:31Z"
     },
     {
       "number": 48,
@@ -153,7 +192,10 @@
       "components": [
         "task-scheduling"
       ],
-      "updatedAt": "2026-12-12T15:00:13Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:13Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:32Z"
     },
     {
       "number": 47,
@@ -164,7 +206,10 @@
       "components": [
         "planning"
       ],
-      "updatedAt": "2026-12-12T15:00:12Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:11Z",
+      "closedAt": "2026-12-12T15:00:12Z",
+      "updatedAt": "2026-12-13T17:20:33Z"
     },
     {
       "number": 46,
@@ -175,7 +220,10 @@
       "components": [
         "state-persistence"
       ],
-      "updatedAt": "2026-12-12T15:00:10Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:10Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:34Z"
     },
     {
       "number": 45,
@@ -186,7 +234,10 @@
       "components": [
         "multi-agent"
       ],
-      "updatedAt": "2026-12-12T15:00:09Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:09Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:35Z"
     },
     {
       "number": 44,
@@ -197,7 +248,10 @@
       "components": [
         "agent-coordination"
       ],
-      "updatedAt": "2026-12-12T15:00:08Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:08Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:37Z"
     },
     {
       "number": 43,
@@ -208,7 +262,10 @@
       "components": [
         "self-improving"
       ],
-      "updatedAt": "2026-12-12T15:00:07Z"
+      "maturity": 1,
+      "createdAt": "2026-12-12T15:00:07Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:38Z"
     },
     {
       "number": 42,
@@ -219,7 +276,10 @@
       "components": [
         "intent-preservation"
       ],
-      "updatedAt": "2026-12-12T15:00:05Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:05Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:39Z"
     },
     {
       "number": 41,
@@ -230,7 +290,10 @@
       "components": [
         "agent-protocol"
       ],
-      "updatedAt": "2026-12-12T15:00:04Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:04Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:40Z"
     },
     {
       "number": 40,
@@ -241,7 +304,10 @@
       "components": [
         "failure-recovery"
       ],
-      "updatedAt": "2026-12-12T15:00:03Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:03Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:42Z"
     },
     {
       "number": 39,
@@ -252,7 +318,10 @@
       "components": [
         "dynamic-tooling"
       ],
-      "updatedAt": "2026-12-12T15:00:02Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T15:00:02Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:43Z"
     },
     {
       "number": 38,
@@ -263,7 +332,10 @@
       "components": [
         "autonomous-execution"
       ],
-      "updatedAt": "2026-12-12T15:00:02Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:02Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:44Z"
     },
     {
       "number": 37,
@@ -274,7 +346,10 @@
       "components": [
         "self-reflection"
       ],
-      "updatedAt": "2026-12-12T15:00:01Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:01Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:45Z"
     },
     {
       "number": 36,
@@ -285,7 +360,10 @@
       "components": [
         "memory-systems"
       ],
-      "updatedAt": "2026-12-12T15:00:00Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T15:00:00Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:46Z"
     },
     {
       "number": 35,
@@ -296,7 +374,10 @@
       "components": [
         "human-in-loop"
       ],
-      "updatedAt": "2026-12-12T14:59:59Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:59Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:48Z"
     },
     {
       "number": 34,
@@ -307,7 +388,10 @@
       "components": [
         "human-in-loop"
       ],
-      "updatedAt": "2026-12-12T14:59:58Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:57Z",
+      "closedAt": "2026-12-12T14:59:58Z",
+      "updatedAt": "2026-12-13T17:20:49Z"
     },
     {
       "number": 33,
@@ -318,7 +402,10 @@
       "components": [
         "context-mgmt"
       ],
-      "updatedAt": "2026-12-12T14:59:56Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:56Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:50Z"
     },
     {
       "number": 32,
@@ -329,7 +416,10 @@
       "components": [
         "tool-orchestration"
       ],
-      "updatedAt": "2026-12-12T14:59:55Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:55Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:51Z"
     },
     {
       "number": 31,
@@ -340,7 +430,10 @@
       "components": [
         "tool-orchestration"
       ],
-      "updatedAt": "2026-12-12T14:59:54Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:54Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:52Z"
     },
     {
       "number": 30,
@@ -351,7 +444,10 @@
       "components": [
         "goal-decomposition"
       ],
-      "updatedAt": "2026-12-12T14:59:53Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:53Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:53Z"
     },
     {
       "number": 29,
@@ -362,7 +458,10 @@
       "components": [
         "output-validation"
       ],
-      "updatedAt": "2026-12-12T14:59:52Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:52Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:54Z"
     },
     {
       "number": 28,
@@ -373,7 +472,10 @@
       "components": [
         "frameworks-runtimes"
       ],
-      "updatedAt": "2026-12-12T14:59:51Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:50Z",
+      "closedAt": "2026-12-12T14:59:51Z",
+      "updatedAt": "2026-12-13T17:20:55Z"
     },
     {
       "number": 27,
@@ -384,7 +486,10 @@
       "components": [
         "code-gen"
       ],
-      "updatedAt": "2026-12-12T14:59:49Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:48Z",
+      "closedAt": "2026-12-12T14:59:49Z",
+      "updatedAt": "2026-12-13T17:20:56Z"
     },
     {
       "number": 26,
@@ -395,7 +500,10 @@
       "components": [
         "image-gen"
       ],
-      "updatedAt": "2026-12-12T14:59:47Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:47Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:58Z"
     },
     {
       "number": 25,
@@ -406,7 +514,10 @@
       "components": [
         "video-gen"
       ],
-      "updatedAt": "2026-12-12T14:59:46Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:46Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:20:59Z"
     },
     {
       "number": 24,
@@ -417,7 +528,10 @@
       "components": [
         "audio-music"
       ],
-      "updatedAt": "2026-12-12T14:59:46Z"
+      "maturity": 1,
+      "createdAt": "2026-12-12T14:59:46Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:00Z"
     },
     {
       "number": 23,
@@ -428,7 +542,10 @@
       "components": [
         "speech"
       ],
-      "updatedAt": "2026-12-12T14:59:45Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:45Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:01Z"
     },
     {
       "number": 22,
@@ -439,7 +556,10 @@
       "components": [
         "rag"
       ],
-      "updatedAt": "2026-12-12T14:59:44Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:44Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:02Z"
     },
     {
       "number": 21,
@@ -450,7 +570,10 @@
       "components": [
         "rag"
       ],
-      "updatedAt": "2026-12-12T14:59:43Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:43Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:04Z"
     },
     {
       "number": 20,
@@ -461,7 +584,10 @@
       "components": [
         "rag"
       ],
-      "updatedAt": "2026-12-12T14:59:41Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:41Z",
+      "closedAt": "2026-12-12T14:59:41Z",
+      "updatedAt": "2026-12-13T17:21:05Z"
     },
     {
       "number": 19,
@@ -472,7 +598,10 @@
       "components": [
         "prompt-eng"
       ],
-      "updatedAt": "2026-12-12T14:59:40Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:40Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:06Z"
     },
     {
       "number": 18,
@@ -483,7 +612,10 @@
       "components": [
         "tool-use"
       ],
-      "updatedAt": "2026-12-12T14:59:38Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:38Z",
+      "closedAt": "2026-12-12T14:59:38Z",
+      "updatedAt": "2026-12-13T17:21:07Z"
     },
     {
       "number": 17,
@@ -494,7 +626,10 @@
       "components": [
         "hallucination"
       ],
-      "updatedAt": "2026-12-12T14:59:37Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:37Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:08Z"
     },
     {
       "number": 16,
@@ -505,7 +640,10 @@
       "components": [
         "hallucination"
       ],
-      "updatedAt": "2026-12-12T14:59:36Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:36Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:10Z"
     },
     {
       "number": 15,
@@ -516,7 +654,10 @@
       "components": [
         "multimodal"
       ],
-      "updatedAt": "2026-12-12T14:59:35Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:35Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:11Z"
     },
     {
       "number": 14,
@@ -527,7 +668,10 @@
       "components": [
         "summarisation"
       ],
-      "updatedAt": "2026-12-12T14:59:33Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:32Z",
+      "closedAt": "2026-12-12T14:59:33Z",
+      "updatedAt": "2026-12-13T17:21:12Z"
     },
     {
       "number": 13,
@@ -538,7 +682,10 @@
       "components": [
         "personalisation"
       ],
-      "updatedAt": "2026-12-12T14:59:31Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:31Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:13Z"
     },
     {
       "number": 12,
@@ -549,7 +696,10 @@
       "components": [
         "rnn-lstm"
       ],
-      "updatedAt": "2026-12-12T14:59:30Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:30Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:14Z"
     },
     {
       "number": 11,
@@ -560,7 +710,10 @@
       "components": [
         "cnn"
       ],
-      "updatedAt": "2026-12-12T14:59:29Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:29Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:16Z"
     },
     {
       "number": 10,
@@ -571,7 +724,10 @@
       "components": [
         "transformers"
       ],
-      "updatedAt": "2026-12-12T14:59:28Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:28Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:17Z"
     },
     {
       "number": 9,
@@ -582,7 +738,10 @@
       "components": [
         "llm"
       ],
-      "updatedAt": "2026-12-12T14:59:27Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:27Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:18Z"
     },
     {
       "number": 8,
@@ -593,7 +752,10 @@
       "components": [
         "llm"
       ],
-      "updatedAt": "2026-12-12T14:59:25Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:24Z",
+      "closedAt": "2026-12-12T14:59:25Z",
+      "updatedAt": "2026-12-13T17:21:19Z"
     },
     {
       "number": 7,
@@ -604,7 +766,10 @@
       "components": [
         "transfer-learning"
       ],
-      "updatedAt": "2026-12-12T14:59:22Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:22Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:20Z"
     },
     {
       "number": 6,
@@ -615,7 +780,10 @@
       "components": [
         "attention"
       ],
-      "updatedAt": "2026-12-12T14:59:21Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:21Z",
+      "closedAt": "2026-12-12T14:59:21Z",
+      "updatedAt": "2026-12-13T17:21:22Z"
     },
     {
       "number": 5,
@@ -626,7 +794,10 @@
       "components": [
         "unsupervised"
       ],
-      "updatedAt": "2026-12-12T14:59:20Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:20Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:23Z"
     },
     {
       "number": 4,
@@ -637,7 +808,10 @@
       "components": [
         "reinforcement"
       ],
-      "updatedAt": "2026-12-12T14:59:19Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:19Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:24Z"
     },
     {
       "number": 3,
@@ -648,7 +822,10 @@
       "components": [
         "supervised"
       ],
-      "updatedAt": "2026-12-12T14:59:17Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:16Z",
+      "closedAt": "2026-12-12T14:59:17Z",
+      "updatedAt": "2026-12-13T17:21:25Z"
     },
     {
       "number": 2,
@@ -659,7 +836,10 @@
       "components": [
         "reasoning"
       ],
-      "updatedAt": "2026-12-12T14:59:15Z"
+      "maturity": 2,
+      "createdAt": "2026-12-12T14:59:15Z",
+      "closedAt": null,
+      "updatedAt": "2026-12-13T17:21:26Z"
     },
     {
       "number": 1,
@@ -670,7 +850,10 @@
       "components": [
         "nlp"
       ],
-      "updatedAt": "2026-12-12T14:59:14Z"
+      "maturity": 3,
+      "createdAt": "2026-12-12T14:59:13Z",
+      "closedAt": "2026-12-12T14:59:14Z",
+      "updatedAt": "2026-12-13T17:21:27Z"
     }
   ]
 }

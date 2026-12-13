@@ -30,6 +30,15 @@ const state = { view: saved.view === 'diagram' ? 'diagram' : 'wall', mode: ['mat
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
 const openCount = (id) => (issuesBy[id] || []).filter((i) => i.state === 'open').length;
+// Maturity is derived: the highest maturity:N label among a component's CLOSED issues, or its baseline in components.json if higher.
+// c.next = the open issue that would take it to the next level (lowest N above the current level).
+for (const c of data.components) {
+  const mine = issuesBy[c.id] || [], done = mine.filter((i) => i.state === 'closed' && i.maturity != null);
+  c.base = c.maturity;
+  c.maturity = Math.max(c.base, ...done.map((i) => i.maturity));
+  c.evidence = done.filter((i) => i.maturity > c.base).sort((a, b) => b.maturity - a.maturity);
+  c.next = mine.filter((i) => i.state === 'open' && i.maturity != null && i.maturity > c.maturity).sort((a, b) => a.maturity - b.maturity)[0] || null;
+}
 const ringOf = Object.fromEntries(data.rings.map((r) => [r.id, r]));
 const isShown = (r) => r.show !== false;
 const live = data.components.filter((c) => isShown(ringOf[c.ring]));
@@ -38,7 +47,7 @@ const gapOf = (c) => Math.max(0, targetOf(c) - c.maturity);
 const compById = Object.fromEntries(data.components.map((c) => [c.id, c]));
 // repo base for "new issue" links, taken from the synced issue URLs (works for github.com and GHES)
 const repoBase = issueData.repo || (issueData.issues[0]?.url.match(/^(.*?)\/issues\/\d+/) || [])[1] || '';
-const newIssueUrl = (c) => repoBase ? `${repoBase}/issues/new?labels=${encodeURIComponent('component:' + c.id)}&title=${encodeURIComponent(c.label + ': ')}` : '';
+const newIssueUrl = (c) => repoBase ? `${repoBase}/issues/new?labels=${encodeURIComponent('component:' + c.id + (c.maturity < 3 ? ',maturity:' + (c.maturity + 1) : ''))}&title=${encodeURIComponent(c.label + ': ')}` : '';
 
 // ---- journey readiness: which stage are we in, and what should we do next
 const stages = journey.stages.map((st) => {
@@ -55,7 +64,7 @@ function bets() {
   return live.filter((c) => gapOf(c) > 0).map((c) => {
     const why = [`${gapOf(c)} step${gapOf(c) > 1 ? 's' : ''} to target`];
     let s = gapOf(c) * 2;
-    if (!openCount(c.id)) { s += 1; why.push('no open work'); }
+    if (!c.next && !openCount(c.id)) { s += 1; why.push('no open work'); } else if (!c.next) { s += 1; why.push('open work does not advance maturity'); }
     if (inCur.has(c.id)) { s += 4; why.push('holds up the current stage'); } else if (next.has(c.id)) { s += 1; why.push('next stage'); }
     return { c, s, why: why.join(', ') };
   }).sort((x, y) => y.s - x.s || x.c.label.localeCompare(y.c.label)).slice(0, 3);
@@ -239,6 +248,13 @@ function renderPanel() {
   P.append(c.expressions.length
     ? h('ul', {}, c.expressions.map((x) => h('li', {}, x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name) : x.name, x.owner ? ` — ${x.owner}` : '', x.note ? h('div', { class: 'sub' }, x.note) : '')))
     : h('p', { class: 'gap' }, 'None recorded yet — a gap. Add to data/components.json.'));
+  P.append(h('h3', {}, 'Path to the next level'));
+  const lnk = (i) => h('a', { href: i.url, target: '_blank', rel: 'noopener' }, `#${i.number} ${i.title}`);
+  P.append(
+    c.evidence.length ? h('p', { class: 'path done' }, h('span', {}, 'Reached via '), lnk(c.evidence[0]), c.evidence.length > 1 ? ` (+${c.evidence.length - 1} more)` : '') : '',
+    c.maturity >= 3 ? h('p', { class: 'path' }, 'In production. Nothing further to unlock.')
+      : c.next ? h('p', { class: 'path next' }, h('span', {}, `Next: ${MATURITY[c.next.maturity]}, blocked on `), lnk(c.next))
+      : h('p', { class: 'gap' }, `No open issue is labelled maturity:${c.maturity + 1}, so nothing is moving this forward.`));
   const iss = issuesBy[c.id] || [];
   P.append(h('h3', {}, `Linked issues (${iss.length})`));
   P.append(iss.length

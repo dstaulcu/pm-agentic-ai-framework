@@ -210,3 +210,6 @@ a.jtoggle { text-decoration:none; display:inline-flex; align-items:center; gap:6
 .grp .gl, .rpills .gl { font:600 8.5px var(--mono); letter-spacing:.2em; text-transform:uppercase; color:var(--dim) }
 .grp .seg button { padding-top:3px; padding-bottom:3px } .grp .chip { padding-top:2px; padding-bottom:2px }
 .rpills { align-items:center } .rpills .gl { margin-right:4px }
+
+.path { margin:4px 0; padding:6px 9px; border-left:3px solid var(--dim); background:rgba(255,255,255,.04); border-radius:0 6px 6px 0; font-size:13px }
+.path.done { border-left-color:var(--green) } .path.next { border-left-color:var(--amber) } .path span { color:var(--muted) }

@@ -49,7 +49,7 @@
       "label": "Natural Language Processing",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -73,7 +73,7 @@
       "label": "Supervised Learning",
       "ring": "ai-ml",
       "group": "foundation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -106,7 +106,7 @@
       "label": "Attention Mechanisms",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -130,7 +130,7 @@
       "label": "Large Language Models (LLMs)",
       "ring": "deep-learning",
       "group": "foundation",
-      "maturity": 2,
+      "maturity": 1,
       "description": "",
       "expressions": [
         {
@@ -197,7 +197,7 @@
       "label": "Summarisation",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -245,7 +245,7 @@
       "label": "Tool Use & Function Calling",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -277,7 +277,7 @@
       "label": "Retrieval-Augmented Generation (RAG)",
       "ring": "gen-ai",
       "group": "creation",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -339,7 +339,7 @@
       "label": "Code Generation",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -355,7 +355,7 @@
       "label": "Frameworks & Runtimes",
       "ring": "gen-ai",
       "group": "outputs",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -435,7 +435,7 @@
       "label": "Human-in-the-Loop Oversight",
       "ring": "ai-agents",
       "group": "core-systems",
-      "maturity": 3,
+      "maturity": 2,
       "description": "",
       "expressions": [
         {
@@ -567,7 +567,7 @@
       "label": "Planning (ReAct, CoT, ToT)",
       "ring": "agentic-ai",
       "group": "capabilities",
-      "maturity": 2,
+      "maturity": 1,
       "description": "",
       "expressions": [
         {
@@ -633,7 +633,7 @@
       "label": "Governance, Safety & Guardrails",
       "ring": "agentic-ai",
       "group": "governance",
-      "maturity": 2,
+      "maturity": 1,
       "description": "",
       "expressions": [
         {
