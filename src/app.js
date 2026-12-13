@@ -348,11 +348,19 @@ function moveFocus(dx, dy) {
   best.focus(); best.scrollIntoView({ block: 'nearest', inline: 'nearest' });
   if (document.body.classList.contains('panel-open')) select(best.dataset.id); // browse with the drawer open
 }
-function togglePresent() { document.body.classList.toggle('present'); requestAnimationFrame(() => fitBox(...lastFit)); }
+function setPresent(on) { document.body.classList.toggle('present', on); document.getElementById('presentbtn').classList.toggle('on', on); requestAnimationFrame(() => fitBox(...lastFit)); }
+const togglePresent = () => setPresent(!document.body.classList.contains('present'));
+function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
+  Object.assign(state, { ring: '', group: '', q: '', stage: null, step: 0 });
+  gs.value = ''; document.getElementById('search').value = '';
+  const J2 = document.getElementById('journey'); J2.classList.remove('show'); jt.classList.remove('on'); jt.setAttribute('aria-expanded', false);
+  closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(true); fitAll();
+}
+document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
   ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')],
   ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
-  ['Present mode', togglePresent], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+  ['Present mode', togglePresent], ['Reset view', resetView], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
 ];
 let pitems = [], psel = 0;
 function renderPal() {
@@ -386,8 +394,9 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'j') stepSel(1); else if (k === 'k') stepSel(-1);
   else if (k === 'w') setView('wall'); else if (k === 'm') setView('diagram');
   else if (k === 'c') setMode(['maturity', 'gap', 'work'][(['maturity', 'gap', 'work'].indexOf(state.mode) + 1) % 3]);
-  else if (k === 'p') togglePresent();
+  else if (k === 'p') togglePresent(); else if (k === 'r') resetView();
   else if (/^[0-9]$/.test(k)) chips.querySelectorAll('.chip')[+k]?.click();
 });
 
 setView(state.view);
+setPresent(true); // Present (the play state) is the default

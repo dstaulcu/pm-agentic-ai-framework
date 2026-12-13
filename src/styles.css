@@ -186,8 +186,10 @@ dialog#help { width:min(520px,92vw); padding:18px 22px } dialog#help h2 { margin
 #help .x { position:absolute; right:10px; top:6px; border:0; background:none; font-size:26px; cursor:pointer; color:var(--muted) }
 
 /* present mode: big type, controls out of the way */
-body.present .controls > *:not(#rings):not(.viewseg), body.present #journey, body.present #credit { display:none !important }
-body.present #wall { font-size:clamp(15px,1.9vw,30px) } body.present.panel-open #wall { font-size:clamp(12px,1.3vw,22px) }
+body.present #search, body.present #group, body.present .zoom, body.present #jtoggle, body.present #journey, body.present #credit { display:none !important }
+#presentbtn.on { color:#021014; background:var(--cyan); border-color:var(--cyan) }
+body.present #wall { font-size:clamp(12.5px,min(1.35vw,1.9vh),30px) } body.present.panel-open #wall { font-size:clamp(11px,min(1.05vw,1.6vh),20px) }
+body.present #wall.solo { font-size:clamp(14px,min(1.7vw,2.6vh),34px) }
 body.present #ready { font-size:15px }
 body.present main::after { content:"PRESENTING \00b7  ESC to exit"; position:absolute; right:16px; bottom:8px; font:10px var(--mono); letter-spacing:.2em; color:var(--dim); pointer-events:none }
 
