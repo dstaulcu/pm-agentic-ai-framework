@@ -2,14 +2,15 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Agentic AI: A Complete Framework</title>
   <link rel="stylesheet" href="src/styles.css">
 </head>
 <body>
   <header>
     <h1><span class="eyebrow">Track // Agentic-AI</span>Agentic AI <em>A Complete Framework</em></h1>
-    <div class="controls">
+    <button id="menubtn" class="jtoggle" aria-label="Filters and options" aria-expanded="false" aria-controls="controls">&#9776;</button>
+    <div class="controls" id="controls">
       <input id="search" type="search" placeholder="Search…" aria-label="Search components">
       <div class="grp"><span class="gl">Color</span><div class="seg" role="group" aria-label="Color by">
         <button data-mode="maturity" class="on">Maturity</button>
@@ -18,6 +19,7 @@
       </div></div>
       <div class="grp" id="resgrp" hidden><span class="gl">Resources</span><a id="repolink" class="jtoggle" href="#" target="_blank" rel="noopener" title="Open this project on GitHub: issues, data and docs" hidden><svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg> Repo</a><button id="skillbtn" class="jtoggle" title="Claude Code skills for this board: install and use" aria-haspopup="dialog" aria-expanded="false" hidden>&#10022; Skill</button></div>
       <button id="kbd" class="jtoggle" title="Jump to anything (Ctrl+K or /); ? for shortcuts"aria-label="Search and shortcuts">&#8981;</button>
+      <button id="layoutbtn" class="jtoggle" title="Switch between the phone and conference-room layouts (L)">Phone layout</button>
       <select id="group" aria-label="Filter by section"><option value="">All sections</option></select>
       <div class="grp"><span class="gl">Ring</span><div id="rings" class="ringchips"></div></div>
       <div class="grp"><span class="gl">View</span><div class="seg viewseg" role="group" aria-label="View">
@@ -55,6 +57,7 @@
     <dt>C</dt><dd>Cycle color: maturity, gap, open work</dd>
     <dt>0 – 3</dt><dd>All rings / each ring</dd>
     <dt>T</dt><dd>Show or hide each card's tag on its note</dd>
+    <dt>L</dt><dd>Switch between the phone and conference-room layouts</dd>
     <dt>P</dt><dd>Present mode, on by default (big type, fewer controls)</dd>
     <dt>R</dt><dd>Reset view: clear filters, back to the default</dd>
     <dt>Esc</dt><dd>Close drawer, exit Present mode</dd>

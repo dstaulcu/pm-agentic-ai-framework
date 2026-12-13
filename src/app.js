@@ -214,6 +214,7 @@ data.rings.filter(isShown).forEach((r, ri) => {
     list.append(n); wallEls[c.id] = n;
   });
   wallOrig[r.id] = comps.map((c) => c.id);
+  col.firstChild.addEventListener('click', () => { if (document.body.classList.contains('phone')) col.classList.toggle('collapsed'); });
   col.append(list); wallEl.append(col);
 });
 const wallCols = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
@@ -247,6 +248,7 @@ function paintGlossary() {
   glossEl.querySelectorAll('.gfacet').forEach((f) => { let el = f.nextElementSibling, any = false; while (el && !el.classList.contains('gfacet')) { if (!el.hidden) any = true; el = el.nextElementSibling; } f.hidden = !any; });
 }
 function setView(v) {
+  if (document.body.classList.contains('phone') && v === 'diagram') v = 'wall'; // the Map needs a bigger screen
   state.view = v; persist();
   document.getElementById('diagram').hidden = v !== 'diagram';
   wallEl.hidden = v !== 'wall'; glossEl.hidden = v !== 'glossary';
@@ -413,7 +415,7 @@ function showTip(el2, x, y) {
   tip.style.left = left + 'px'; tip.style.top = top + 'px';
 }
 const hideTip = () => { clearTimeout(tipTimer); tip.hidden = true; tipFor = null; };
-const tipTarget = (e) => e.target.closest?.('.note[data-id], .node[data-id], .grow[data-id]');
+const tipTarget = (e) => !document.body.classList.contains('phone') && e.target.closest?.('.note[data-id], .node[data-id], .grow[data-id]');
 document.addEventListener('mouseover', (e) => {
   const t = tipTarget(e); if (!t || t === tipFor) return;
   clearTimeout(tipTimer); const x = e.clientX, y = e.clientY;
@@ -483,18 +485,35 @@ function moveFocus(dx, dy) {
 function setPresent(on) { document.body.classList.toggle('present', on); document.getElementById('presentbtn').classList.toggle('on', on); requestAnimationFrame(() => fitBox(...lastFit)); }
 function setTags(on, save = true) { document.body.classList.toggle('showtags', on); const b = document.getElementById('tagsbtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (save) try { localStorage.setItem('aif-tags', on ? '1' : '0'); } catch { /* storage blocked */ } }
 const togglePresent = () => setPresent(!document.body.classList.contains('present'));
+// ---- layouts: 'room' (conference-room screens) and 'phone' (touch, narrow). Auto by width; ?layout= or the L key overrides.
+const isPhone = () => document.body.classList.contains('phone');
+const layoutQ = new URLSearchParams(location.search).get('layout');
+const storedLayout = () => { try { return localStorage.getItem('aif-layout'); } catch { return null; } };
+const phoneMQ = matchMedia('(max-width: 720px)');
+function setLayout(l, save = true) {
+  document.body.classList.toggle('phone', l === 'phone'); document.body.classList.remove('menu-open');
+  document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
+  if (save) try { localStorage.setItem('aif-layout', l); } catch { /* storage blocked */ }
+  if (l === 'phone') { if (state.view === 'diagram') setView('wall'); setPresent(false); hideTip(); } else setPresent(true);
+  document.getElementById('layoutbtn').textContent = l === 'phone' ? 'Room layout' : 'Phone layout';
+  requestAnimationFrame(() => fitBox(...lastFit));
+}
+document.getElementById('menubtn').addEventListener('click', (e) => { e.stopPropagation(); const o = document.body.classList.toggle('menu-open'); e.currentTarget.setAttribute('aria-expanded', o); });
+document.addEventListener('click', (e) => { if (document.body.classList.contains('menu-open') && !e.target.closest('.controls, #menubtn')) document.body.classList.remove('menu-open'); });
+document.getElementById('layoutbtn').addEventListener('click', () => setLayout(isPhone() ? 'room' : 'phone'));
+phoneMQ.addEventListener?.('change', (e) => { if (!layoutQ && !storedLayout()) setLayout(e.matches ? 'phone' : 'room', false); });
 function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
   Object.assign(state, { ring: '', group: '', q: '', stage: null, step: 0 });
   gs.value = ''; document.getElementById('search').value = '';
   const J2 = document.getElementById('journey'); J2.classList.remove('show'); jt.classList.remove('on'); jt.setAttribute('aria-expanded', false);
-  closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(true); fitAll();
+  closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(!isPhone()); fitAll();
 }
 { const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; document.getElementById('resgrp').hidden = false; if (data.skill?.path) document.getElementById('skillbtn').hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
 document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
   ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')], ['View: Glossary (tags A-Z)', () => setView('glossary')],
   ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
-  ['Present mode', togglePresent], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Claude Code skills: install and use', () => { if (!skillBtn.hidden) togglePop(true); }], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+  ['Present mode', togglePresent], ['Layout: switch phone / room', () => setLayout(isPhone() ? 'room' : 'phone')], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Claude Code skills: install and use', () => { if (!skillBtn.hidden) togglePop(true); }], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
 ];
 let pitems = [], psel = 0;
 function renderPal() {
@@ -530,10 +549,10 @@ document.addEventListener('keydown', (e) => {
   else if (k === 'j') stepSel(1); else if (k === 'k') stepSel(-1);
   else if (k === 'w') setView('wall'); else if (k === 'm') setView('diagram'); else if (k === 'g') setView('glossary');
   else if (k === 'c') setMode(['maturity', 'gap', 'work'][(['maturity', 'gap', 'work'].indexOf(state.mode) + 1) % 3]);
-  else if (k === 'p') togglePresent(); else if (k === 't') setTags(!document.body.classList.contains('showtags')); else if (k === 'r') resetView();
+  else if (k === 'l') setLayout(isPhone() ? 'room' : 'phone'); else if (k === 'p') togglePresent(); else if (k === 't') setTags(!document.body.classList.contains('showtags')); else if (k === 'r') resetView();
   else if (/^[0-9]$/.test(k)) chips.querySelectorAll('.chip')[+k]?.click();
 });
 
 setView(state.view);
 setTags((() => { try { return localStorage.getItem('aif-tags') !== '0'; } catch { return true; } })(), false); // tags on notes: on by default; remembered only once the user toggles it
-setPresent(true); // Present (the play state) is the default
+setLayout(layoutQ === 'phone' || layoutQ === 'room' ? layoutQ : storedLayout() || (phoneMQ.matches ? 'phone' : 'room'), false); // room layout opens in Present mode; phone does not

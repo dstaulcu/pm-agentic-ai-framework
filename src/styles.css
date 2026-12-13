@@ -286,3 +286,54 @@ p.crit:has(+ ul.ok) { color:var(--green) }
 .codeRow code { flex:1; font:12px var(--mono); color:var(--ink); overflow-wrap:anywhere }
 .cpy { border:1px solid var(--line); border-radius:6px; background:rgba(45,226,230,.1); color:var(--muted); cursor:pointer; padding:1px 7px } .cpy:hover { color:#fff; border-color:var(--cyan) }
 .pop .pn { font-size:11.5px } .pop .pl { display:flex; gap:14px; margin-top:6px } .pop .pl a { color:#7fe9ff; font-size:12.5px }
+
+/* ===== phone layout (body.phone): touch-first, one column, controls behind a menu ===== */
+#menubtn, #layoutbtn { display:none }
+body.phone { --pad:12px; height:100dvh }
+body.phone::after { display:none } body.phone::before { height:28vh }
+body.phone > header { position:relative; z-index:60; flex-wrap:nowrap; justify-content:space-between; gap:8px; padding:calc(8px + env(safe-area-inset-top)) var(--pad) 8px }
+body.phone h1 { font-size:17px; white-space:normal; line-height:1.08 } body.phone h1 .eyebrow { display:none }
+body.phone #menubtn { display:inline-flex; align-items:center; justify-content:center; min-width:46px; min-height:42px; font-size:20px; border-radius:10px }
+body.phone #layoutbtn { display:inline-flex }
+body.phone .controls { display:none; position:absolute; top:100%; left:0; right:0; max-height:78dvh; overflow:auto; flex-direction:column; align-items:stretch; gap:10px; flex:none;
+  padding:12px var(--pad) 16px; background:rgba(8,12,24,.98); border-bottom:1px solid var(--cyan); box-shadow:0 18px 30px rgba(0,0,0,.55) }
+body.phone.menu-open .controls { display:flex }
+body.phone .controls > * { margin:0 }
+body.phone #search, body.phone #group { width:100%; font-size:16px; padding:10px 12px } /* 16px stops iOS zooming on focus */
+body.phone .grp { display:flex; flex-wrap:wrap; width:100%; padding:6px 8px }
+body.phone .grp .seg { display:flex; flex:1 } body.phone .seg button { flex:1; padding:11px 8px; font-size:13px }
+body.phone .ringchips { flex-wrap:wrap } body.phone .chip { padding:9px 13px; font-size:13px }
+body.phone .jtoggle, body.phone .grp .jtoggle { min-height:42px; font-size:13px }
+body.phone .zoom { display:none !important } body.phone .viewseg [data-view=diagram] { display:none }
+body.phone #resgrp .jtoggle { padding:9px 12px }
+body.phone #ready { flex-wrap:wrap; gap:6px 10px; padding:6px var(--pad) 8px }
+body.phone #ready .rtxt span { display:none } body.phone #ready .rtxt b { font-size:11px }
+body.phone .rpills { order:3; width:100%; overflow-x:auto; padding-bottom:2px; scrollbar-width:none } body.phone .rp { flex:0 0 auto; white-space:nowrap; padding:5px 12px }
+body.phone .bets { order:4; width:100%; margin-left:0; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none } body.phone .bets button { flex:0 0 auto; white-space:nowrap; padding:6px 11px }
+body.phone .qpill { order:2 }
+body.phone #wall { grid-template-columns:1fr !important; padding:6px var(--pad) calc(24px + env(safe-area-inset-bottom)); gap:10px; right:0 !important; font-size:16px !important; -webkit-overflow-scrolling:touch }
+body.phone .wcol { padding:0 10px 10px }
+body.phone .wcol header { position:sticky; top:0; z-index:3; margin:0 -10px 8px; padding:10px 34px 8px 10px; background:rgba(10,16,30,.96); border-radius:14px 14px 0 0; cursor:pointer }
+body.phone .wcol header::after { content:'\25BE'; position:absolute; right:12px; top:14px; color:var(--ring); font-size:16px }
+body.phone .wcol.collapsed header::after { content:'\25B8' } body.phone .wcol.collapsed .wlist { display:none }
+body.phone .wlist { grid-template-columns:1fr !important; gap:7px }
+body.phone .note { min-height:54px; padding:.62em .7em .62em 1.45em; font-size:1em } body.phone .note .tg { display:block; font-size:.72em; white-space:normal; overflow-wrap:anywhere }
+body.phone .note:hover { transform:none }
+body.phone aside#panel { left:0; right:0; top:6%; bottom:0; width:100%; max-width:100%; border-left:0; border-top:1px solid var(--cyan); border-radius:18px 18px 0 0; transform:translateY(103%);
+  padding:16px var(--pad) calc(24px + env(safe-area-inset-bottom)); font-size:15px }
+body.phone.panel-open aside#panel { transform:none } body.phone.panel-open #wall, body.phone.panel-open #glossary { right:0 }
+body.phone .pclose { top:6px; right:10px; padding:6px 10px; font-size:32px } body.phone .pnav button { width:46px; height:38px }
+body.phone .pnav span { display:none } body.phone .pcopyall { width:100%; padding:11px } body.phone a.newissue { display:block; text-align:center; padding:11px }
+body.phone #glossary { padding:6px var(--pad) calc(24px + env(safe-area-inset-bottom)); font-size:15px }
+body.phone .ghead { display:none }
+body.phone .grow { grid-template-columns:1fr auto; grid-template-areas:'tag copy' 'card card' 'stat work'; row-gap:3px; padding:.6em 12px }
+body.phone .gtag { grid-area:tag } body.phone .gcard { grid-area:card } body.phone .gstat { grid-area:stat } body.phone .gwork { grid-area:work; justify-self:end } body.phone .gcopy { grid-area:copy; padding:.5em .9em }
+body.phone #journey.show { max-height:40dvh }
+body.phone footer { flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; gap:12px; padding:6px var(--pad) calc(6px + env(safe-area-inset-bottom)); scrollbar-width:none } body.phone footer .stat, body.phone #credit { display:none }
+body.phone .pop { left:12px !important; right:12px; width:auto }
+/* phone menu: compact two-column buttons, full-width inputs */
+body.phone .controls { display:none; flex-direction:unset; align-items:unset } body.phone.menu-open .controls { display:grid; grid-template-columns:1fr 1fr; gap:10px }
+body.phone .controls #search, body.phone .controls #group, body.phone .controls .grp { grid-column:1 / -1 }
+body.phone #kbd::after { content:' Jump to\2026' } body.phone #presentbtn::after { content:' Present' }
+body.phone .controls .jtoggle { display:inline-flex; align-items:center; justify-content:center }
+body.phone.menu-open .controls { background:#080c18 }
