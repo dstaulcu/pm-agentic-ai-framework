@@ -24,8 +24,8 @@ const MCOL = ['#64748b', '#ffb020', '#5b8cff', '#4ade80']; // status stamp: unas
 const WCOL = ['#64748b', '#ffb020', '#ff7a3d', '#ff3d71'];
 const GCOL = ['#4ade80', '#ffb020', '#ff7a3d', '#ff3d71']; // gap = target - maturity
 const saved = (() => { try { return JSON.parse(localStorage.getItem('aif') || '{}'); } catch { return {}; } })();
-const persist = () => { try { localStorage.setItem('aif', JSON.stringify({ view: state.view, mode: state.mode })); } catch { /* storage blocked */ } };
-const state = { view: saved.view === 'diagram' ? 'diagram' : 'wall', mode: ['maturity', 'gap', 'work'].includes(saved.mode) ? saved.mode : 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
+const persist = () => { try { localStorage.setItem('aif', JSON.stringify({ view: state.view, mode: state.mode, tags: document.body.classList.contains('showtags') })); } catch { /* storage blocked */ } };
+const state = { view: ['diagram', 'glossary'].includes(saved.view) ? saved.view : 'wall', mode: ['maturity', 'gap', 'work'].includes(saved.mode) ? saved.mode : 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
@@ -160,6 +160,7 @@ dia.addEventListener('click', (e) => { if (moved) { e.stopPropagation(); e.preve
 window.addEventListener('resize', () => fitBox(...lastFit));
 
 function paint() {
+  const qp = document.getElementById('qpill'); if (qp) { qp.hidden = !state.q; qp.textContent = `Filter: ${state.q} \u2715`; }
   for (const c of live) {
     const g = nodeEls[c.id], n = openCount(c.id);
     g.querySelector('.stamp').setAttribute('fill', fillFor(c));
@@ -181,6 +182,7 @@ function paint() {
     const arr = state.mode === 'gap' ? ids.map((id, k) => [id, k]).sort((a, b) => gapOf(compById[b[0]]) - gapOf(compById[a[0]]) || a[1] - b[1]).map((x) => x[0]) : ids;
     if ([...list.children].map((n) => n.dataset.id).join() !== arr.join()) arr.forEach((id) => list.append(wallEls[id])); // reordering drops focus, so only when needed
   }
+  paintGlossary();
   wallEl.style.gridTemplateColumns = state.ring ? '1fr' : wallCols;
   wallEl.classList.toggle('solo', !!state.ring);
   wallEl.querySelectorAll('.wcol').forEach((col) => {
@@ -207,8 +209,8 @@ data.rings.filter(isShown).forEach((r, ri) => {
     h('header', {}, h('small', {}, `0${ri + 1} // RING`), h('b', {}, r.label), h('span', {}, r.tagline)));
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
-    const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id, title: `${c.label}\n${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open` },
-      h('i', { class: 'stamp' }), c.label, h('em', { class: 'cnt', hidden: '' }));
+    const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id, title: `${c.label}${c.tags?.length ? '\n#' + c.tags.join(' #') : ''}\n${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open` },
+      h('i', { class: 'stamp' }), c.label, c.tags?.length ? h('small', { class: 'tg' }, `#${c.tags[0].split('/').pop()}`) : '', h('em', { class: 'cnt', hidden: '' }));
     n.addEventListener('click', () => select(c.id));
     list.append(n); wallEls[c.id] = n;
   });
@@ -217,10 +219,35 @@ data.rings.filter(isShown).forEach((r, ri) => {
 });
 const wallCols = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
 wallEl.style.gridTemplateColumns = wallCols;
+// ---- glossary view: a flat A-Z list of every tag, the card it belongs to, and its state
+const glossEl = document.getElementById('glossary'), glossRows = [];
+{
+  const entries = live.flatMap((c) => (c.tags || []).map((t) => ({ t, c }))).sort((a, b) => a.t.localeCompare(b.t) || a.c.label.localeCompare(b.c.label));
+  const head = h('div', { class: 'ghead' }, h('span', {}, 'Tag'), h('span', {}, 'Card'), h('span', {}, 'Status'), h('span', {}, 'Open work'));
+  const list = h('div', { class: 'glist' });
+  let facet = '';
+  for (const { t, c } of entries) {
+    if (t.split('/')[0] !== facet) { facet = t.split('/')[0]; list.append(h('h4', { class: 'gfacet' }, facet)); }
+    const row = h('button', { class: 'grow', style: `--c:${ringOf[c.ring].color}`, 'data-id': c.id, title: c.description || c.label },
+      h('span', { class: 'gtag' }, `#${t}`), h('span', { class: 'gcard' }, c.label, h('small', {}, ringOf[c.ring].label)), h('span', { class: 'gstat' }, h('i', { class: 'stamp' }), h('b', {}, '')), h('span', { class: 'gwork' }, ''));
+    row.addEventListener('click', () => select(c.id));
+    list.append(row); glossRows.push({ row, c });
+  }
+  glossEl.append(head, list);
+}
+function paintGlossary() {
+  for (const { row, c } of glossRows) {
+    row.hidden = !visible(c); row.classList.toggle('sel', state.sel === c.id);
+    row.querySelector('.stamp').style.background = fillFor(c);
+    row.querySelector('.gstat b').textContent = state.mode === 'gap' ? (gapOf(c) ? `${gapOf(c)} to target` : 'on target') : MATURITY[c.maturity];
+    const n = openCount(c.id); row.querySelector('.gwork').textContent = n ? `${n} open` : '';
+  }
+  glossEl.querySelectorAll('.gfacet').forEach((f) => { let el = f.nextElementSibling, any = false; while (el && !el.classList.contains('gfacet')) { if (!el.hidden) any = true; el = el.nextElementSibling; } f.hidden = !any; });
+}
 function setView(v) {
   state.view = v; persist();
   document.getElementById('diagram').hidden = v !== 'diagram';
-  wallEl.hidden = v !== 'wall';
+  wallEl.hidden = v !== 'wall'; glossEl.hidden = v !== 'glossary';
   document.querySelector('.zoom').style.display = v === 'diagram' ? '' : 'none';
   document.querySelectorAll('.viewseg button').forEach((b) => b.classList.toggle('on', b.dataset.view === v));
   if (v === 'diagram') requestAnimationFrame(() => fitBox(...lastFit));
@@ -230,6 +257,17 @@ document.querySelectorAll('.viewseg button').forEach((b) => b.addEventListener('
 // ---- panel
 function select(id) { state.sel = id; history.replaceState(null, '', '#' + id); renderPanel(); paint(); }
 function closePanel() { state.sel = null; history.replaceState(null, '', location.pathname + location.search); renderPanel(); paint(); }
+function setSearch(q) { state.q = q.trim().toLowerCase(); document.getElementById('search').value = q; paint(); }
+function tagRow(c) {
+  if (!c.tags?.length) return '';
+  return h('div', { class: 'ptags' }, c.tags.map((t) => {
+    const f = h('button', { class: 'ptag', title: 'Show only cards with this tag' }, `#${t}`);
+    f.addEventListener('click', () => setSearch(`#${t}`));
+    const cp = h('button', { class: 'pcopy', title: 'Copy the tag for a note or issue', 'aria-label': `Copy #${t}` }, '\u29c9');
+    cp.addEventListener('click', () => navigator.clipboard?.writeText(`#${t}`).then(() => { cp.textContent = '\u2713'; setTimeout(() => { cp.textContent = '\u29c9'; }, 1200); }, () => {}));
+    return h('span', { class: 'ptg' }, f, cp);
+  }));
+}
 function renderPanel() {
   const P = document.getElementById('panel'); P.replaceChildren();
   const c = data.components.find((x) => x.id === state.sel);
@@ -242,18 +280,11 @@ function renderPanel() {
   P.append(x, h('div', { class: 'pnav' }, pv, nx, h('span', {}, 'J / K')),
     h('div', { class: 'tag', style: `color:${r.color}` }, `${r.label} · ${data.groups[c.group]}`),
     h('h2', {}, c.label),
+    tagRow(c),
     h('p', { class: 'mat' }, `Maturity: ${MATURITY[c.maturity]}`, gapOf(c) ? ` \u2192 target ${MATURITY[targetOf(c)]}` : ' (on target)'),
     h('div', { class: 'steps', title: 'filled = current maturity, ring = target' }, MATURITY.map((m, i) => h('span', { class: `s${i <= c.maturity && i > 0 ? ' on' : ''}${i === targetOf(c) ? ' tg' : ''}`, title: m }, String(i)))),
   );
   if (c.description) P.append(h('p', {}, c.description));
-  if (c.tags?.length) {
-    P.append(h('h3', {}, 'Tags'));
-    P.append(h('div', { class: 'ptags' }, c.tags.map((t) => {
-      const b = h('button', { class: 'ptag', title: 'Copy the tag for a note or issue' }, `#${t}`);
-      b.addEventListener('click', () => navigator.clipboard?.writeText(`#${t}`).then(() => { b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1200); }, () => {}));
-      return b;
-    })));
-  }
   P.append(h('h3', {}, 'Operational expressions'));
   P.append(c.expressions.length
     ? h('ul', {}, c.expressions.map((x) => h('li', {}, x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name) : x.name, x.owner ? ` — ${x.owner}` : '', x.note ? h('div', { class: 'sub' }, x.note) : '')))
@@ -375,6 +406,7 @@ function moveFocus(dx, dy) {
   if (document.body.classList.contains('panel-open')) select(best.dataset.id); // browse with the drawer open
 }
 function setPresent(on) { document.body.classList.toggle('present', on); document.getElementById('presentbtn').classList.toggle('on', on); requestAnimationFrame(() => fitBox(...lastFit)); }
+function setTags(on, save = true) { document.body.classList.toggle('showtags', on); const b = document.getElementById('tagsbtn'); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); if (save) persist(); }
 const togglePresent = () => setPresent(!document.body.classList.contains('present'));
 function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
   Object.assign(state, { ring: '', group: '', q: '', stage: null, step: 0 });
@@ -385,9 +417,9 @@ function resetView() { // back to the default: Wall, Present, nothing filtered, 
 { const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
 document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
-  ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')],
+  ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')], ['View: Glossary (tags A-Z)', () => setView('glossary')],
   ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
-  ['Present mode', togglePresent], ['Reset view', resetView], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+  ['Present mode', togglePresent], ['Show or hide tags on notes', () => setTags(!document.body.classList.contains('showtags'))], ['Reset view', resetView], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
 ];
 let pitems = [], psel = 0;
 function renderPal() {
@@ -408,6 +440,8 @@ pin.addEventListener('keydown', (e) => {
 for (const d of [pal, help, document.getElementById('why')]) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
 document.getElementById('kbd').addEventListener('click', openPal);
 document.getElementById('presentbtn').addEventListener('click', togglePresent);
+document.getElementById('tagsbtn').addEventListener('click', () => setTags(!document.body.classList.contains('showtags')));
+document.getElementById('qpill').addEventListener('click', () => setSearch(''));
 document.addEventListener('keydown', (e) => {
   const typing = e.target.matches?.('input,select,textarea');
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!pal.open) openPal(); return; }
@@ -419,11 +453,12 @@ document.addEventListener('keydown', (e) => {
   else if (k === '/') { e.preventDefault(); openPal(); }
   else if (k === '?') help.showModal();
   else if (k === 'j') stepSel(1); else if (k === 'k') stepSel(-1);
-  else if (k === 'w') setView('wall'); else if (k === 'm') setView('diagram');
+  else if (k === 'w') setView('wall'); else if (k === 'm') setView('diagram'); else if (k === 'g') setView('glossary');
   else if (k === 'c') setMode(['maturity', 'gap', 'work'][(['maturity', 'gap', 'work'].indexOf(state.mode) + 1) % 3]);
-  else if (k === 'p') togglePresent(); else if (k === 'r') resetView();
+  else if (k === 'p') togglePresent(); else if (k === 't') setTags(!document.body.classList.contains('showtags')); else if (k === 'r') resetView();
   else if (/^[0-9]$/.test(k)) chips.querySelectorAll('.chip')[+k]?.click();
 });
 
 setView(state.view);
+setTags(saved.tags ?? innerWidth >= 1400, false); // tags on notes: on for wide screens unless the user chose
 setPresent(true); // Present (the play state) is the default
