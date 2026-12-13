@@ -52,6 +52,11 @@ Click a note (or press Enter) for the drawer:
 - **Path to the next level**: *Reached via #N* (what got it here) and *Next: … blocked on #M*. If nothing open advances it, it says so.
 - **Operational expressions** (what is actually running, with owners and links), **linked issues**, and **+ New issue**, which opens a GitHub issue pre-labelled with the component and the next `maturity:` level.
 
+## Handbook and survey
+The **Handbook** pill opens [docs/handbook.md](docs/handbook.md): how to read the board in five minutes, the maturity scale, how to run a review meeting, what is derived versus hand-edited, tagging conventions and the demo-to-real checklist. It is plain Markdown, so it renders on GitHub, GitHub Enterprise Server and GitLab.
+
+The **Survey** pill opens a diagnostic for individuals (5 minutes), teams (15 minutes, together) and, rolled up, the organization: ten work-experience statements mapped to the journey stages, maturity by area, what blocks progress, and dependencies in both directions. Responses are issues; the page shows aggregates beside what the board derives from closed issues and flags where they differ. **It is off in this template** and shows clearly marked demo results. Because issues are readable by everyone with repo access, run it in a private repository; see [survey/README.md](survey/README.md) for enabling it on GitHub or GitLab, and its limits.
+
 ## Tags and Claude Code skills
 Contributors in an organization tag their emails, Jira issues and Confluence pages with the tag for the effort they are working on, so the work rolls up to a card. Tags follow `<facet>/<name>` (the convention of a tag registry's core facets: `technique`, `tool`, `project`, …). This repo does **not** depend on a registry; the allowed facets and their definitions are in `tagFacets`, and the Glossary is the source of truth for names in use.
 
@@ -84,6 +89,7 @@ The skills read this repo's data with the GitHub CLI, so they never guess a tag.
 | `rings[]` | `id`, `label`, `tagline`, `color`, and `show` (`false` hides a ring from Wall, chips and counts, and the Map re-fits). All five rings show by default; set `"show": false` on AI & ML and Deep Learning to hide the foundations once your team is past them. |
 | `groups` | Section names for the section menu. |
 | `tagFacets` | Allowed tag facets and a one-line definition each (shown in the Glossary). |
+| `handbook` | Repo path of the handbook; drives the **Handbook** pill (delete to hide it). |
 | `projectTag` | Optional, e.g. `project/<name>`; appended by **Copy tags**. |
 | `skill` | Where the Claude Code plugin lives; drives the **Skill** pill (delete to hide it). |
 | `components[]` | `id`, `label`, `ring`, `group`, `tags[]`, `maturity` (baseline 0–3), `target` (default 3), `description`, `expressions[{name,url?,owner?,note?}]`, `requires[]`, `success[]`. |
@@ -94,10 +100,11 @@ The skills read this repo's data with the GitHub CLI, so they never guess a tag.
 ```
 index.html, src/        app source (SVG map, wall, glossary, drawer, palette)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
-scripts/                build, sync-issues, create-labels, seed-issues, seed-maturity, check-layout, check-tags
+scripts/                build, sync-issues, sync-survey, build-survey, create-labels, seed-issues, seed-maturity, seed-survey-demo, check-layout, check-tags, test-survey
 plugins/pm-agentic-ai/  Claude Code plugin (skills); .claude-plugin/marketplace.json makes this repo its own marketplace
 .github/                build-site and pages workflows, issue form
-docs/                   journey.jpg, screenshot.png
+docs/                   handbook.md, journey.jpg, screenshot.png
+survey/                 survey forms for GitHub and GitLab (generated from data/survey.json), demo responses, how to enable
 ```
 
 ## Known gaps
