@@ -23,7 +23,9 @@ const MATURITY = ['Unassessed', 'Idea / prototype', 'Pilot / partial', 'Producti
 const MCOL = ['#64748b', '#ffb020', '#5b8cff', '#4ade80']; // status stamp: unassessed, prototype, pilot, production
 const WCOL = ['#64748b', '#ffb020', '#ff7a3d', '#ff3d71'];
 const GCOL = ['#4ade80', '#ffb020', '#ff7a3d', '#ff3d71']; // gap = target - maturity
-const state = { view: 'wall', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
+const saved = (() => { try { return JSON.parse(localStorage.getItem('aif') || '{}'); } catch { return {}; } })();
+const persist = () => { try { localStorage.setItem('aif', JSON.stringify({ view: state.view, mode: state.mode })); } catch { /* storage blocked */ } };
+const state = { view: saved.view === 'diagram' ? 'diagram' : 'wall', mode: ['maturity', 'gap', 'work'].includes(saved.mode) ? saved.mode : 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
 
 const issuesBy = {};
 for (const i of issueData.issues) for (const id of i.components) (issuesBy[id] ||= []).push(i);
@@ -67,7 +69,7 @@ function fillFor(c) {
 function visible(c) {
   if (state.ring && c.ring !== state.ring) return false;
   if (state.group && c.group !== state.group) return false;
-  if (state.q && !c.label.toLowerCase().includes(state.q)) return false;
+  if (state.q && !`${c.label} ${c.id} ${c.description || ''}`.toLowerCase().includes(state.q)) return false;
   if (state.stage != null && !stages[state.stage].cs.includes(c)) return false;
   return true;
 }
@@ -87,13 +89,14 @@ rings.forEach((r, i) => { // ring titles along the tangent point at the top of e
   svg.append(t);
 });
 const nodeEls = {};
+let ni = 0, gi = 0;
 rings.forEach((r, i) => {
   const comps = data.components.filter((c) => c.ring === r.id);
   const pos = layoutRing(i, comps.length);
   ringBounds[r.id] = pos.reduce((b, p) => ({ x0: Math.min(b.x0, p.x - p.w / 2), y0: Math.min(b.y0, p.y - p.h / 2), x1: Math.max(b.x1, p.x + p.w / 2), y1: Math.max(b.y1, p.y + p.h / 2) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
   comps.forEach((c, k) => {
     const p = pos[k];
-    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, style: `--c:${r.color}`, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2})` });
+    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, style: `--c:${r.color};--i:${ni++}`, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2})` });
     g.append(el('rect', { width: p.w, height: p.h, rx: 6, class: 'tile' }));
     g.append(el('circle', { class: 'stamp', cx: 9, cy: p.h - 8, r: 5.5 }));
     const lines = wrap(c.label, p.w).slice(0, p.h < 40 ? 2 : 3), lh = 15.5, y0 = p.h / 2 - ((lines.length - 1) * lh) / 2 + 4;
@@ -162,6 +165,11 @@ function paint() {
     w.classList.toggle('sel', state.sel === c.id);
     const b = w.querySelector('.cnt'); b.hidden = !n; b.textContent = n;
   }
+  for (const [rid, ids] of Object.entries(wallOrig)) { // Gap mode floats the biggest gaps to the top of each column
+    const list = wallEl.querySelector(`.wcol[data-ring="${rid}"] .wlist`);
+    const arr = state.mode === 'gap' ? ids.map((id, k) => [id, k]).sort((a, b) => gapOf(compById[b[0]]) - gapOf(compById[a[0]]) || a[1] - b[1]).map((x) => x[0]) : ids;
+    if ([...list.children].map((n) => n.dataset.id).join() !== arr.join()) arr.forEach((id) => list.append(wallEls[id])); // reordering drops focus, so only when needed
+  }
   wallEl.style.gridTemplateColumns = state.ring ? '1fr' : wallCols;
   wallEl.classList.toggle('solo', !!state.ring);
   wallEl.querySelectorAll('.wcol').forEach((col) => {
@@ -180,7 +188,7 @@ function paint() {
 
 
 // ---- wall view: the same post-its as a board, one column per ring (big, readable text)
-const wallEl = document.getElementById('wall'), wallEls = {};
+const wallEl = document.getElementById('wall'), wallEls = {}, wallOrig = {};
 const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
 data.rings.filter(isShown).forEach((r, ri) => {
   const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
@@ -188,17 +196,18 @@ data.rings.filter(isShown).forEach((r, ri) => {
     h('header', {}, h('small', {}, `0${ri + 1} // RING`), h('b', {}, r.label), h('span', {}, r.tagline)));
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
-    const n = h('button', { class: 'note', style: `--c:${r.color}`, 'data-id': c.id },
+    const n = h('button', { class: 'note', style: `--c:${r.color};--i:${gi++}`, 'data-id': c.id, title: `${c.label}\n${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 target ' + MATURITY[targetOf(c)] : ' (on target)'} \u00b7 ${openCount(c.id)} open` },
       h('i', { class: 'stamp' }), c.label, h('em', { class: 'cnt', hidden: '' }));
     n.addEventListener('click', () => select(c.id));
     list.append(n); wallEls[c.id] = n;
   });
+  wallOrig[r.id] = comps.map((c) => c.id);
   col.append(list); wallEl.append(col);
 });
 const wallCols = data.rings.filter(isShown).map((r) => { const k = data.components.filter((c) => c.ring === r.id).length; return (k > 8 ? 2 : 1) + 'fr'; }).join(' ');
 wallEl.style.gridTemplateColumns = wallCols;
 function setView(v) {
-  state.view = v;
+  state.view = v; persist();
   document.getElementById('diagram').hidden = v !== 'diagram';
   wallEl.hidden = v !== 'wall';
   document.querySelector('.zoom').style.display = v === 'diagram' ? '' : 'none';
@@ -217,7 +226,9 @@ function renderPanel() {
   if (!c) { P.append(h('p', { class: 'hint' }, 'Click a component to see its operational expressions and linked work.')); return; }
   const r = ringOf[c.ring];
   const x = h('button', { class: 'pclose', 'aria-label': 'Close details' }, '\u00d7'); x.addEventListener('click', closePanel);
-  P.append(x,
+  const pv = h('button', { title: 'Previous (K)' }, '\u2039'), nx = h('button', { title: 'Next (J)' }, '\u203a');
+  pv.addEventListener('click', () => stepSel(-1)); nx.addEventListener('click', () => stepSel(1));
+  P.append(x, h('div', { class: 'pnav' }, pv, nx, h('span', {}, 'J / K')),
     h('div', { class: 'tag', style: `color:${r.color}` }, `${r.label} · ${data.groups[c.group]}`),
     h('h2', {}, c.label),
     h('p', { class: 'mat' }, `Maturity: ${MATURITY[c.maturity]}`, gapOf(c) ? ` \u2192 target ${MATURITY[targetOf(c)]}` : ' (on target)'),
@@ -239,9 +250,9 @@ function renderPanel() {
 
 // ---- controls
 document.getElementById('search').addEventListener('input', (e) => { state.q = e.target.value.trim().toLowerCase(); paint(); });
-document.querySelectorAll('.seg:not(.viewseg) button').forEach((b) => b.addEventListener('click', () => {
-  state.mode = b.dataset.mode; document.querySelectorAll('.seg:not(.viewseg) button').forEach((x) => x.classList.toggle('on', x === b)); paint();
-}));
+function setMode(m) { state.mode = m; document.querySelectorAll('.seg:not(.viewseg) button').forEach((x) => x.classList.toggle('on', x.dataset.mode === m)); persist(); paint(); }
+document.querySelectorAll('.seg:not(.viewseg) button').forEach((b) => b.addEventListener('click', () => setMode(b.dataset.mode)));
+document.querySelectorAll('.seg:not(.viewseg) button').forEach((x) => x.classList.toggle('on', x.dataset.mode === state.mode));
 const gs = document.getElementById('group');
 const liveGroups = new Set(live.map((c) => c.group));
 Object.entries(data.groups).filter(([k]) => liveGroups.has(k)).sort((x, y) => gOrder.indexOf(x[0]) - gOrder.indexOf(y[0])).forEach(([k, v]) => gs.append(h('option', { value: k }, v)));
@@ -284,6 +295,14 @@ document.getElementById('why').addEventListener('click', (e) => { if (e.target.i
 function ringLabel(id) { return data.components.find((c) => c.id === id)?.label ?? id; }
 
 const R = document.getElementById('ready');
+const GC = 2 * Math.PI * 17, gauge = el('svg', { class: 'gauge', viewBox: '0 0 44 44', role: 'img', 'aria-label': `${overall}% ready` });
+gauge.append(el('title', {}, `${overall}% of the way to ${stages[stages.length - 1].st.label}`));
+gauge.append(el('circle', { cx: 22, cy: 22, r: 17, class: 'gt' }), el('circle', { cx: 22, cy: 22, r: 17, class: 'gv', 'stroke-dasharray': GC }), el('text', { x: 22, y: 26, 'text-anchor': 'middle' }, '0'));
+gauge.querySelector('.gv').style.strokeDashoffset = GC;
+R.append(gauge);
+requestAnimationFrame(() => requestAnimationFrame(() => { gauge.querySelector('.gv').style.strokeDashoffset = GC * (1 - overall / 100); }));
+const gt0 = performance.now();
+(function tick(t) { const k = Math.min(1, (t - gt0) / 1000); gauge.querySelector('text').textContent = Math.round(overall * (1 - (1 - k) ** 3)); if (k < 1) requestAnimationFrame(tick); })(gt0);
 R.append(h('div', { class: 'rtxt' }, h('b', {}, `Stage ${curIdx + 1} of ${stages.length}`), ` \u00b7 ${cur.st.label}`, h('span', {}, `${overall}% of the way to ${stages[stages.length - 1].st.label}`)));
 const pills = h('div', { class: 'rpills' });
 stages.forEach((s, i) => {
@@ -301,6 +320,74 @@ if (bs.length) {
 const jt = document.getElementById('jtoggle');
 jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
 requestAnimationFrame(fitAll);
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { const d = document.getElementById('why'); if (d.open) d.close(); else if (state.sel) closePanel(); } });
+
+// ---- keyboard, command palette, present mode
+const pal = document.getElementById('pal'), pin = pal.querySelector('input'), plist = pal.querySelector('ul'), help = document.getElementById('help');
+function reveal(c) {
+  if (!visible(c)) { state.ring = ''; state.group = ''; state.q = ''; state.stage = null; state.step = 0; gs.value = ''; document.getElementById('search').value = ''; syncChips(); }
+  select(c.id); wallEls[c.id]?.scrollIntoView({ block: 'nearest' });
+}
+function stepSel(d) {
+  const ids = [...wallEl.querySelectorAll('.note:not(.dim)')].map((n) => n.dataset.id); if (!ids.length) return;
+  const i = ids.indexOf(state.sel), id = ids[i < 0 ? (d > 0 ? 0 : ids.length - 1) : (i + d + ids.length) % ids.length];
+  select(id); wallEls[id].scrollIntoView({ block: 'nearest' });
+}
+function moveFocus(dx, dy) {
+  const notes = [...wallEl.querySelectorAll('.note:not(.dim)')].filter((n) => n.offsetParent);
+  const cur = document.activeElement.classList?.contains('note') ? document.activeElement : wallEls[state.sel];
+  if (!cur || !cur.offsetParent) return void notes[0]?.focus();
+  const a = cur.getBoundingClientRect(), ax = a.left + a.width / 2, ay = a.top + a.height / 2;
+  let best = null, bs = 1e9;
+  for (const n of notes) {
+    if (n === cur) continue;
+    const b = n.getBoundingClientRect(), ddx = b.left + b.width / 2 - ax, ddy = b.top + b.height / 2 - ay;
+    const along = dx ? ddx * dx : ddy * dy; if (along <= 4) continue;
+    const s = along + (dx ? Math.abs(ddy) : Math.abs(ddx)) * 2.2; if (s < bs) { bs = s; best = n; }
+  }
+  if (!best) return;
+  best.focus(); best.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  if (document.body.classList.contains('panel-open')) select(best.dataset.id); // browse with the drawer open
+}
+function togglePresent() { document.body.classList.toggle('present'); requestAnimationFrame(() => fitBox(...lastFit)); }
+const cmds = [
+  ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')],
+  ['Color by maturity', () => setMode('maturity')], ['Color by gap to target', () => setMode('gap')], ['Color by open work', () => setMode('work')],
+  ['Present mode', togglePresent], ['Show all rings', () => allChip.click()], ['Keyboard shortcuts', () => help.showModal()],
+];
+let pitems = [], psel = 0;
+function renderPal() {
+  const q = pin.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
+  const hit = (s) => words.every((w) => s.includes(w));
+  const comps = q ? live.filter((c) => hit(`${c.label} ${c.id} ${c.description || ''}`.toLowerCase())).sort((a, b) => (b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q)) || a.label.localeCompare(b.label)).slice(0, 7) : [];
+  pitems = [...comps.map((c) => ({ label: c.label, meta: `${ringOf[c.ring].label} \u00b7 ${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 ' + MATURITY[targetOf(c)] : ''}`, color: ringOf[c.ring].color, run: () => reveal(c) })),
+    ...cmds.filter(([l]) => !q || hit(l.toLowerCase())).map(([l, fn]) => ({ label: l, meta: 'command', run: fn }))];
+  psel = Math.min(psel, Math.max(0, pitems.length - 1));
+  plist.replaceChildren(...(pitems.length ? pitems.map((it, i) => { const li = h('li', { class: i === psel ? 'on' : '', style: it.color ? `--c:${it.color}` : '' }, h('b', {}, it.label), h('small', {}, it.meta)); li.addEventListener('click', () => { pal.close(); it.run(); }); return li; }) : [h('li', { class: 'none' }, 'Nothing matches')]));
+}
+const openPal = () => { pin.value = ''; psel = 0; renderPal(); pal.showModal(); pin.focus(); };
+pin.addEventListener('input', () => { psel = 0; renderPal(); });
+pin.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); psel = (psel + (e.key === 'ArrowDown' ? 1 : -1) + pitems.length) % Math.max(1, pitems.length); renderPal(); plist.querySelector('.on')?.scrollIntoView({ block: 'nearest' }); }
+  else if (e.key === 'Enter' && pitems[psel]) { e.preventDefault(); const it = pitems[psel]; pal.close(); it.run(); }
+});
+for (const d of [pal, help, document.getElementById('why')]) d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+document.getElementById('kbd').addEventListener('click', openPal);
+document.getElementById('presentbtn').addEventListener('click', togglePresent);
+document.addEventListener('keydown', (e) => {
+  const typing = e.target.matches?.('input,select,textarea');
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); if (!pal.open) openPal(); return; }
+  if (document.querySelector('dialog[open]')) return; // dialogs close themselves on Esc
+  if (e.key === 'Escape') { if (typing) return e.target.blur(); if (document.body.classList.contains('present')) togglePresent(); else if (state.sel) closePanel(); return; }
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key, arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+  if (arrows[k] && state.view === 'wall') { e.preventDefault(); moveFocus(...arrows[k]); }
+  else if (k === '/') { e.preventDefault(); openPal(); }
+  else if (k === '?') help.showModal();
+  else if (k === 'j') stepSel(1); else if (k === 'k') stepSel(-1);
+  else if (k === 'w') setView('wall'); else if (k === 'm') setView('diagram');
+  else if (k === 'c') setMode(['maturity', 'gap', 'work'][(['maturity', 'gap', 'work'].indexOf(state.mode) + 1) % 3]);
+  else if (k === 'p') togglePresent();
+  else if (/^[0-9]$/.test(k)) chips.querySelectorAll('.chip')[+k]?.click();
+});
 
 setView(state.view);

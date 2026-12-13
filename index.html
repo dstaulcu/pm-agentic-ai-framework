@@ -28,6 +28,8 @@
         <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
       </div>
       <button id="jtoggle" class="jtoggle" aria-expanded="false">Journey</button>
+      <button id="presentbtn" class="jtoggle" title="Present (P)" aria-label="Present">&#9654;</button>
+      <button id="kbd" class="jtoggle" title="Jump to anything (Ctrl+K or /); ? for shortcuts"aria-label="Search and shortcuts">&#8981;</button>
     </div>
   </header>
   <section id="ready" aria-label="Journey readiness"></section>
@@ -38,13 +40,25 @@
     <p>The destination isn't more tooling. It's keeping every plate spinning (work, family, health, learning, home) because context is shared and the agents carry the load.</p>
     <img id="whyimg" alt="Five stages from Pre-AI to Shared context: plates wobbling and collaboration chaotic, to a runner with every plate balanced and work flowing in the same direction" src="docs/journey.jpg">
   </dialog>
+  <dialog id="pal" aria-label="Command palette"><input type="text" placeholder="Jump to a component or run a command…" aria-label="Command palette" autocomplete="off"><ul></ul></dialog>
+  <dialog id="help" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><dl>
+    <dt>Ctrl K &nbsp;/</dt><dd>Jump to any component or command</dd>
+    <dt>← ↑ → ↓</dt><dd>Move between notes (browses the drawer when it is open)</dd>
+    <dt>Enter</dt><dd>Open the focused note</dd>
+    <dt>J &nbsp;K</dt><dd>Next / previous component</dd>
+    <dt>W &nbsp;M</dt><dd>Wall / Map view</dd>
+    <dt>C</dt><dd>Cycle color: maturity, gap, open work</dd>
+    <dt>0 – 3</dt><dd>All rings / each ring</dd>
+    <dt>P</dt><dd>Present mode (big type, controls hidden)</dd>
+    <dt>Esc</dt><dd>Close drawer, exit Present mode</dd>
+  </dl><form method="dialog"><button class="x" aria-label="Close">×</button></form></dialog>
   <main>
     <div id="diagram" aria-label="Framework diagram"></div>
     <div id="wall" aria-label="Framework wall" hidden></div>
     <aside id="panel" aria-live="polite"></aside>
   </main>
   <footer id="legend"></footer>
-  <p id="credit">Concept adapted from a community "Agentic AI: A Complete Framework" infographic (original author not identified; credit welcome). Redrawn and made interactive by this project.</p>
+  <p id="credit">Concept adapted from a community "Agentic AI: A Complete Framework" infographic (author unidentified; credit welcome). Redrawn and made interactive here.</p>
   <script type="module" src="src/app.js"></script>
 </body>
 </html>
