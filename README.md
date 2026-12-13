@@ -2,6 +2,10 @@
 
 **▶ Live page: https://dstaulcu.github.io/pm-agentic-ai-framework/**
 
+[![The Map view with a component open: readiness gauge, journey stage, next best bets, and the drawer showing tags, requirements and success criteria](docs/screenshot.png)](https://dstaulcu.github.io/pm-agentic-ai-framework/)
+
+*Map view, demo data. Open any component to see its tag, what good looks like, and the issues that unlock the next level.*
+
 Where are we on the road to scalable agentic AI? This is an interactive board of the framework's 41 building blocks. Each one shows what is **already operating**, what **good looks like**, and which **GitHub issues** will mature it, rolled up into a **journey stage** and a short list of **next best bets**. It is a **template**: clone it, replace the demo data, and host one self-contained HTML file anywhere, including on-prem.
 
 | For | It gives you |
@@ -93,7 +97,7 @@ data/                   components.json, journey.json, issues.json (generated), 
 scripts/                build, sync-issues, create-labels, seed-issues, seed-maturity, check-layout, check-tags
 plugins/pm-agentic-ai/  Claude Code plugin (skills); .claude-plugin/marketplace.json makes this repo its own marketplace
 .github/                build-site and pages workflows, issue form
-docs/                   journey.jpg
+docs/                   journey.jpg, screenshot.png
 ```
 
 ## Known gaps
