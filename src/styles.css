@@ -202,3 +202,5 @@ body.present main::after { content:"PRESENTING \00b7  ESC to exit"; position:abs
   #wall { padding:8px 14px; gap:10px } .wcol { padding:8px 10px 10px } .wcol header { padding-bottom:5px; margin-bottom:7px } .wcol header span { display:none }
   .wlist { gap:6px } .note { min-height:2.35em; padding-top:.32em; padding-bottom:.32em }
 }
+
+a.jtoggle { text-decoration:none; display:inline-flex; align-items:center; gap:6px; font-size:12px; border-radius:8px; padding:5px 10px } a.jtoggle[hidden] { display:none }

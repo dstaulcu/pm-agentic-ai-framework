@@ -356,6 +356,7 @@ function resetView() { // back to the default: Wall, Present, nothing filtered, 
   const J2 = document.getElementById('journey'); J2.classList.remove('show'); jt.classList.remove('on'); jt.setAttribute('aria-expanded', false);
   closePanel(); syncChips(); setMode('maturity'); setView('wall'); setPresent(true); fitAll();
 }
+{ const rl = document.getElementById('repolink'); if (repoBase) { rl.href = repoBase; rl.hidden = false; } } // from the synced issue URLs, so it follows the repo to GHES
 document.getElementById('resetbtn').addEventListener('click', resetView);
 const cmds = [
   ['View: Wall', () => setView('wall')], ['View: Map', () => setView('diagram')],
