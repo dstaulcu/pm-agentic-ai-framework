@@ -5,33 +5,33 @@
       "id": "ai-ml",
       "label": "AI & ML",
       "tagline": "Turn your data into decisions",
-      "color": "#1f3fa8",
+      "color": "#8ef06a",
       "show": false
     },
     {
       "id": "deep-learning",
       "label": "Deep Learning",
       "tagline": "Multi-layered neural networks for complex tasks",
-      "color": "#1f9d55",
+      "color": "#5b8cff",
       "show": false
     },
     {
       "id": "gen-ai",
       "label": "Gen AI",
       "tagline": "Create new content",
-      "color": "#e08a1e"
+      "color": "#2de2e6"
     },
     {
       "id": "ai-agents",
       "label": "AI Agents",
       "tagline": "Autonomous tasks",
-      "color": "#c62828"
+      "color": "#a78bfa"
     },
     {
       "id": "agentic-ai",
       "label": "Agentic AI",
       "tagline": "Automate entire processes with automation",
-      "color": "#222222"
+      "color": "#ff4fd8"
     }
   ],
   "groups": {

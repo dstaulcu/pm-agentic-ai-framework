@@ -2,7 +2,7 @@
 
 **▶ Live page: https://dstaulcu.github.io/pm-agentic-ai-framework/**
 
-A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`). Every component of the framework shows what is **already operating** and which **GitHub issues** are needed to mature it. Built as a **template**: clone it, replace the demo data, and host the single HTML file anywhere.
+A clickable, state-aware version of the "Agentic AI: A Complete Framework" concept. Every component of the framework shows what is **already operating** and which **GitHub issues** are needed to mature it. Built as a **template**: clone it, replace the demo data, and host the single HTML file anywhere.
 
 ### What we're playing for
 ![From Pre-AI to shared context: every plate spinning, nothing dropped](docs/journey.jpg)
@@ -23,7 +23,7 @@ A clickable, state-aware version of the team's whiteboard (`docs/whiteboard.jpg`
 - **Click a component** (or press Enter on it) → right-hand panel shows its maturity, **Operational expressions** (what we actually run, with links and owners; gaps are called out), and **Linked issues** with open/closed state.
 - **Where are we?** The banner under the title computes your journey stage from component maturity (each stage in `data/journey.json` has a `need`: the maturity its components must reach). Click a stage pill to show only its components. **Next best bets** are the biggest gaps that hold up the current stage and have no open work.
 - **Gap mode** colors notes by *target minus maturity* (set `target` per component, default 3). The panel shows current vs target, and **+ New issue** opens a pre-labelled GitHub issue for that component.
-- **Post-it notes**, colored by ring. A small **status stamp** on each note shows *Maturity* (grey = unassessed, orange = prototype, blue = pilot, green = production) or, in *Open work* mode, how many issues are open (grey → orange → red). Red badges count open issues.
+- **Notes** are glass tiles edged in their ring color (cyan Gen AI, violet AI Agents, magenta Agentic AI) on a dark HUD theme. A small **status stamp** on each note shows *Maturity* (grey = unassessed, orange = prototype, blue = pilot, green = production) or, in *Open work* mode, how many issues are open (grey → orange → red). Red badges count open issues.
 - **Wall view** (default) shows the same post-its as a board, one column per ring, with large readable text; **Map** is the concentric-circle diagram. Same colors, status stamps, filters and detail drawer in both.
 - **Presenting (tuned for 1024×768 projectors):** the page fits one screen. Click a ring chip to zoom in: the top half, then the bottom half, then back out. Use +/−/Fit, the mouse wheel and drag to pan. Details open in a slide-over drawer (Esc closes it), and the Journey strip is behind the Journey button.
 - **Filter** by ring (the **All** chip, or clicking the active chip again, clears it; in Wall view a ring fills the whole board with larger text) (AI & ML, Deep Learning, Gen AI, AI Agents, Agentic AI), by section (Foundation, Creation, Core Systems, …) or search by name; other components dim.
@@ -49,14 +49,14 @@ index.html, src/        app source (SVG ring diagram, panel, filters)
 data/                   components.json, journey.json, issues.json (generated), seed-issues.json
 scripts/                build, sync-issues, create-labels, seed-issues, check-layout
 .github/                build-site workflow, issue form
-docs/                   whiteboard.jpg, journey.jpg
+docs/                   journey.jpg
 ```
 
 ## Known gaps
 A few component boxes straddle ring lines near the inner rings; ring titles can touch nearby boxes (layout tuning in `src/ring-layout.js`).
 
 ## Credits
-- **Framework infographic** ("Agentic AI: A Complete Framework", whiteboard): found on Instagram while searching for "agentic ai complete framework"; the original author is not yet identified. This project is a redrawn, interactive interpretation of that framework (`docs/whiteboard.jpg` is kept for reference only). If you know the creator, please open an issue or PR so we can credit them properly and, if they prefer, remove the reference photo.
+- **Framework infographic** ("Agentic AI: A Complete Framework", whiteboard): found on Instagram while searching for "agentic ai complete framework"; the original author is not yet identified. This project is a redrawn, interactive interpretation of that framework. If you know the creator, please open an issue or PR so we can credit them properly and, if they prefer.
 - **"What we're playing for" journey art** (`docs/journey.jpg`): concept art shared with the team; source to be added.
 
 ## Hiding rings

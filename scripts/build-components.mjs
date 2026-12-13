@@ -1,4 +1,4 @@
-// Generates data/components.json from the compact table below (transcribed from docs/whiteboard.jpg).
+// Generates data/components.json from the compact table below (transcribed from the original infographic).
 // After first generation, components.json is hand-edited (maturity, expressions); do NOT re-run blindly.
 import { writeFileSync, existsSync } from 'node:fs';
 const out = new URL('../data/components.json', import.meta.url);

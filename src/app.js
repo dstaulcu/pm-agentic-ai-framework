@@ -20,11 +20,9 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 const MATURITY = ['Unassessed', 'Idea / prototype', 'Pilot / partial', 'Production'];
-const MCOL = ['#b8b8b8', '#f5a623', '#3d9be9', '#2e9e4f']; // status stamp: unassessed, prototype, pilot, production
-const POSTIT = { 'ai-ml': '#eaf47a', 'deep-learning': '#cfe96b', 'gen-ai': '#ffe66b', 'ai-agents': '#ffcf5e', 'agentic-ai': '#a9d2f5' };
-const WCOL = ['#b8b8b8', '#f5a623', '#ef7d22', '#d9480f'];
-const tilt = (id) => { let s = 0; for (const ch of id) s = (s * 31 + ch.charCodeAt(0)) % 997; return ((s % 50) - 25) / 10; };
-const GCOL = ['#2e9e4f', '#f5a623', '#ef7d22', '#d9480f']; // gap = target - maturity
+const MCOL = ['#64748b', '#ffb020', '#5b8cff', '#4ade80']; // status stamp: unassessed, prototype, pilot, production
+const WCOL = ['#64748b', '#ffb020', '#ff7a3d', '#ff3d71'];
+const GCOL = ['#4ade80', '#ffb020', '#ff7a3d', '#ff3d71']; // gap = target - maturity
 const state = { view: 'wall', mode: 'maturity', ring: '', group: '', q: '', sel: null, step: 0, stage: null };
 
 const issuesBy = {};
@@ -81,7 +79,7 @@ const svg = el('svg', { viewBox: `0 0 ${VIEW.w} ${VIEW.h}`, role: 'img', preserv
 const ringBounds = {};
 [...rings].reverse().forEach((r, ri) => {
   const i = rings.length - 1 - ri, c = center(i);
-  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring', stroke: r.color, 'data-ring': r.id }));
+  svg.append(el('circle', { cx: c.x, cy: c.y, r: RADII[i], class: 'ring', style: `--c:${r.color}`, 'data-ring': r.id }));
 });
 rings.forEach((r, i) => { // ring titles along the tangent point at the top of each crescent
   const c = center(i);
@@ -95,9 +93,8 @@ rings.forEach((r, i) => {
   ringBounds[r.id] = pos.reduce((b, p) => ({ x0: Math.min(b.x0, p.x - p.w / 2), y0: Math.min(b.y0, p.y - p.h / 2), x1: Math.max(b.x1, p.x + p.w / 2), y1: Math.max(b.y1, p.y + p.h / 2) }), { x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 });
   comps.forEach((c, k) => {
     const p = pos[k];
-    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2}) rotate(${tilt(c.id)} ${p.w / 2} ${p.h / 2})` });
-    g.append(el('rect', { width: p.w, height: p.h, rx: 2, fill: POSTIT[r.id], stroke: 'rgba(0,0,0,.2)' }));
-    g.append(el('path', { d: `M${p.w - 11},${p.h} L${p.w},${p.h - 11} L${p.w},${p.h} Z`, class: 'fold' }));
+    const g = el('g', { class: 'node', tabindex: 0, role: 'button', 'aria-label': c.label, 'data-id': c.id, style: `--c:${r.color}`, transform: `translate(${p.x - p.w / 2},${p.y - p.h / 2})` });
+    g.append(el('rect', { width: p.w, height: p.h, rx: 6, class: 'tile' }));
     g.append(el('circle', { class: 'stamp', cx: 9, cy: p.h - 8, r: 5.5 }));
     const lines = wrap(c.label, p.w).slice(0, p.h < 40 ? 2 : 3), lh = 15.5, y0 = p.h / 2 - ((lines.length - 1) * lh) / 2 + 4;
     lines.forEach((ln, li) => g.append(el('text', { x: p.w / 2, y: y0 + li * lh, 'text-anchor': 'middle' }, ln)));
@@ -185,13 +182,13 @@ function paint() {
 // ---- wall view: the same post-its as a board, one column per ring (big, readable text)
 const wallEl = document.getElementById('wall'), wallEls = {};
 const gOrder = ['foundation', 'creation', 'outputs', 'core-systems', 'capabilities', 'management', 'governance'];
-data.rings.filter(isShown).forEach((r) => {
+data.rings.filter(isShown).forEach((r, ri) => {
   const comps = data.components.filter((c) => c.ring === r.id).sort((x, y) => gOrder.indexOf(x.group) - gOrder.indexOf(y.group));
   const col = h('section', { class: 'wcol', 'data-ring': r.id, style: `--ring:${r.color}; --n:${comps.length > 8 ? 2 : 1}` },
-    h('header', {}, h('b', {}, r.label), h('span', {}, r.tagline)));
+    h('header', {}, h('small', {}, `0${ri + 1} // RING`), h('b', {}, r.label), h('span', {}, r.tagline)));
   const list = h('div', { class: 'wlist' });
   comps.forEach((c) => {
-    const n = h('button', { class: 'note', style: `background:${POSTIT[r.id]}; --t:${tilt(c.id)}deg`, 'data-id': c.id },
+    const n = h('button', { class: 'note', style: `--c:${r.color}`, 'data-id': c.id },
       h('i', { class: 'stamp' }), c.label, h('em', { class: 'cnt', hidden: '' }));
     n.addEventListener('click', () => select(c.id));
     list.append(n); wallEls[c.id] = n;
@@ -251,7 +248,7 @@ Object.entries(data.groups).filter(([k]) => liveGroups.has(k)).sort((x, y) => gO
 gs.addEventListener('change', () => { state.group = gs.value; paint(); });
 const chips = document.getElementById('rings');
 const syncChips = () => chips.querySelectorAll('.chip').forEach((x) => x.classList.toggle('on', (x.dataset.ring || '') === state.ring));
-const allChip = h('button', { class: 'chip on', style: '--c:#444', 'data-ring': '', title: 'Show every ring' }, 'All');
+const allChip = h('button', { class: 'chip on', style: '--c:#9fb4c8', 'data-ring': '', title: 'Show every ring' }, 'All');
 allChip.addEventListener('click', () => { state.ring = ''; state.step = 0; syncChips(); paint(); if (state.view === 'diagram') fitAll(); });
 chips.append(allChip);
 data.rings.filter(isShown).forEach((r) => {
