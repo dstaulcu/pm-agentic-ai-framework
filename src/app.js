@@ -75,10 +75,12 @@ function fillFor(c) {
   if (state.mode === 'maturity') return MCOL[c.maturity] ?? MCOL[0];
   return WCOL[Math.min(3, openCount(c.id))];
 }
+// Text a search matches: label, id, description and registry tags (with or without the #).
+const searchText = (c) => `${c.label} ${c.id} ${c.description || ''} ${(c.tags || []).map((t) => `${t} #${t}`).join(' ')}`.toLowerCase();
 function visible(c) {
   if (state.ring && c.ring !== state.ring) return false;
   if (state.group && c.group !== state.group) return false;
-  if (state.q && !`${c.label} ${c.id} ${c.description || ''}`.toLowerCase().includes(state.q)) return false;
+  if (state.q && !searchText(c).includes(state.q)) return false;
   if (state.stage != null && !stages[state.stage].cs.includes(c)) return false;
   return true;
 }
@@ -244,6 +246,14 @@ function renderPanel() {
     h('div', { class: 'steps', title: 'filled = current maturity, ring = target' }, MATURITY.map((m, i) => h('span', { class: `s${i <= c.maturity && i > 0 ? ' on' : ''}${i === targetOf(c) ? ' tg' : ''}`, title: m }, String(i)))),
   );
   if (c.description) P.append(h('p', {}, c.description));
+  if (c.tags?.length) {
+    P.append(h('h3', {}, 'Tags'));
+    P.append(h('div', { class: 'ptags' }, c.tags.map((t) => {
+      const b = h('button', { class: 'ptag', title: 'Copy the tag for a note or issue' }, `#${t}`);
+      b.addEventListener('click', () => navigator.clipboard?.writeText(`#${t}`).then(() => { b.classList.add('copied'); setTimeout(() => b.classList.remove('copied'), 1200); }, () => {}));
+      return b;
+    })));
+  }
   P.append(h('h3', {}, 'Operational expressions'));
   P.append(c.expressions.length
     ? h('ul', {}, c.expressions.map((x) => h('li', {}, x.url ? h('a', { href: x.url, target: '_blank', rel: 'noopener' }, x.name) : x.name, x.owner ? ` — ${x.owner}` : '', x.note ? h('div', { class: 'sub' }, x.note) : '')))
@@ -383,7 +393,7 @@ let pitems = [], psel = 0;
 function renderPal() {
   const q = pin.value.trim().toLowerCase(), words = q.split(/\s+/).filter(Boolean);
   const hit = (s) => words.every((w) => s.includes(w));
-  const comps = q ? live.filter((c) => hit(`${c.label} ${c.id} ${c.description || ''}`.toLowerCase())).sort((a, b) => (b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q)) || a.label.localeCompare(b.label)).slice(0, 7) : [];
+  const comps = q ? live.filter((c) => hit(searchText(c))).sort((a, b) => (b.label.toLowerCase().startsWith(q) - a.label.toLowerCase().startsWith(q)) || a.label.localeCompare(b.label)).slice(0, 7) : [];
   pitems = [...comps.map((c) => ({ label: c.label, meta: `${ringOf[c.ring].label} \u00b7 ${MATURITY[c.maturity]}${gapOf(c) ? ' \u2192 ' + MATURITY[targetOf(c)] : ''}`, color: ringOf[c.ring].color, run: () => reveal(c) })),
     ...cmds.filter(([l]) => !q || hit(l.toLowerCase())).map(([l, fn]) => ({ label: l, meta: 'command', run: fn }))];
   psel = Math.min(psel, Math.max(0, pitems.length - 1));
