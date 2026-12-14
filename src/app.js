@@ -578,12 +578,15 @@ const togglePresent = () => setPresent(!document.body.classList.contains('presen
 // ---- layouts: 'room' (conference-room screens) and 'phone' (touch, narrow). Auto by width; ?layout= or the L key overrides.
 const isPhone = () => document.body.classList.contains('phone');
 const layoutQ = new URLSearchParams(location.search).get('layout');
-const storedLayout = () => { try { return localStorage.getItem('aif-layout'); } catch { return null; } };
 const phoneMQ = matchMedia('(max-width: 720px)');
+// a phone is a narrow viewport OR a device whose screen is narrow (some mobile browsers report a wider viewport than the screen; no desktop screen is 720px wide)
+const narrow = () => phoneMQ.matches || (screen.width || 9999) <= 720;
+// a saved choice only counts at the size class it was made in, so a 'room' choice can never lock a phone out of the phone layout
+const storedLayout = () => { try { const [l, w] = (localStorage.getItem('aif-layout') || '').split('@'); return (l === 'phone' || l === 'room') && w === (narrow() ? 'n' : 'w') ? l : null; } catch { return null; } };
 function setLayout(l, save = true) {
   document.body.classList.toggle('phone', l === 'phone'); document.body.classList.remove('menu-open');
   document.getElementById('menubtn').setAttribute('aria-expanded', 'false');
-  if (save) try { localStorage.setItem('aif-layout', l); } catch { /* storage blocked */ }
+  if (save) try { localStorage.setItem('aif-layout', l + '@' + (narrow() ? 'n' : 'w')); } catch { /* storage blocked */ }
   if (l === 'phone') { if (state.view === 'diagram') setView('wall'); setPresent(false); hideTip(); } else setPresent(true);
   document.getElementById('layoutbtn').textContent = l === 'phone' ? 'Room layout' : 'Phone layout';
   wallEl.querySelectorAll('.wstack .wcol').forEach((c) => c.classList.toggle('collapsed', l === 'phone')); // foundations start folded on a phone so the first screen is the working rings
@@ -592,7 +595,7 @@ function setLayout(l, save = true) {
 document.getElementById('menubtn').addEventListener('click', (e) => { e.stopPropagation(); const o = document.body.classList.toggle('menu-open'); e.currentTarget.setAttribute('aria-expanded', o); });
 document.addEventListener('click', (e) => { if (document.body.classList.contains('menu-open') && !e.target.closest('.controls, #menubtn')) document.body.classList.remove('menu-open'); });
 document.getElementById('layoutbtn').addEventListener('click', () => setLayout(isPhone() ? 'room' : 'phone'));
-phoneMQ.addEventListener?.('change', (e) => { if (!layoutQ && !storedLayout()) setLayout(e.matches ? 'phone' : 'room', false); });
+phoneMQ.addEventListener?.('change', () => { if (!layoutQ && !storedLayout()) setLayout(narrow() ? 'phone' : 'room', false); });
 function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
   Object.assign(state, { ring: '', group: '', q: '', stage: null, step: 0 });
   gs.value = ''; document.getElementById('search').value = '';
@@ -648,4 +651,4 @@ document.addEventListener('keydown', (e) => {
 
 setView(state.view);
 setTags((() => { try { return localStorage.getItem('aif-tags') !== '0'; } catch { return true; } })(), false); // tags on notes: on by default; remembered only once the user toggles it
-setLayout(layoutQ === 'phone' || layoutQ === 'room' ? layoutQ : storedLayout() || (phoneMQ.matches ? 'phone' : 'room'), false); // room layout opens in Present mode; phone does not
+setLayout(layoutQ === 'phone' || layoutQ === 'room' ? layoutQ : storedLayout() || (narrow() ? 'phone' : 'room'), false); // room layout opens in Present mode; phone does not
