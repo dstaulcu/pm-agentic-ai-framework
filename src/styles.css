@@ -370,5 +370,11 @@ button.schip { cursor:pointer } button.schip:hover { border-color:var(--cyan); c
 body.phone dialog#survey { width:100vw; max-width:100vw; max-height:92dvh; margin:auto 0 0; border-radius:18px 18px 0 0 } body.phone .srow, body.phone .srow.two { grid-template-columns:1fr }
 body.phone #resgrp .jtoggle { padding:9px 12px }
 .sbar i { background:#2de2e6 } .sbar.self i { background:#ffb020 } .sbar.ev i { background:#4ade80 }
-@media (max-width:1250px) and (min-width:721px) { #resgrp .gl { display:none } #resgrp .jtoggle { padding:3px 8px; font-size:11.5px } #resgrp #repolink span { display:none } }
-@media (max-width:1250px) and (min-width:721px) { body:not(.phone) > header h1 { max-width:190px; white-space:normal; line-height:1.08; font-size:19px } }
+@media (max-width:1450px) and (min-width:721px) { #resgrp .gl { display:none } #resgrp .jtoggle { padding:3px 8px; font-size:11.5px } #resgrp #repolink span { display:none } }
+@media (max-width:1450px) and (min-width:721px) { body:not(.phone) > header h1 { max-width:190px; white-space:normal; line-height:1.08; font-size:19px } }
+
+body.phone.hide-ready #ready, body.phone.hide-ready #journey { display:none }
+body.phone .wcol.collapsed { padding-bottom:0 } body.phone .wcol.collapsed header { margin-bottom:0; border-bottom:0; border-radius:14px; padding-bottom:10px }
+body:not(.phone) #ready { display:flex } 
+body.phone #wall { padding-top:0 } body.phone #wall > :first-child { margin-top:6px } body.phone .wcol header { top:0 }
+body.phone .wcol header { background:#0a101e }

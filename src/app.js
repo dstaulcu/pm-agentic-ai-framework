@@ -531,6 +531,20 @@ function buildSurvey() {
 }
 svBtn.addEventListener('click', () => { buildSurvey(); svDlg.showModal(); });
 
+// ---- phone: the banner slides away while you scroll down a list and returns when you scroll up, so the list gets the screen
+{
+  const last = new WeakMap(); let busy = false;
+  const onScroll = (e) => {
+    if (!document.body.classList.contains('phone')) return;
+    const el = e.currentTarget, y = el.scrollTop, d = y - (last.get(el) ?? 0);
+    if (Math.abs(d) < 10 && y > 60) return; last.set(el, y);
+    if (busy) return; const hide = y > 60 && d > 0;
+    if (document.body.classList.contains('hide-ready') === hide) return;
+    busy = true; document.body.classList.toggle('hide-ready', hide); setTimeout(() => { busy = false; }, 250); // ignore the scroll shift the resize itself causes
+  };
+  for (const id of ['wall', 'glossary']) document.getElementById(id).addEventListener('scroll', onScroll, { passive: true });
+}
+
 // ---- keyboard, command palette, present mode
 const pal = document.getElementById('pal'), pin = pal.querySelector('input'), plist = pal.querySelector('ul'), help = document.getElementById('help');
 function reveal(c) {
@@ -572,6 +586,7 @@ function setLayout(l, save = true) {
   if (save) try { localStorage.setItem('aif-layout', l); } catch { /* storage blocked */ }
   if (l === 'phone') { if (state.view === 'diagram') setView('wall'); setPresent(false); hideTip(); } else setPresent(true);
   document.getElementById('layoutbtn').textContent = l === 'phone' ? 'Room layout' : 'Phone layout';
+  wallEl.querySelectorAll('.wstack .wcol').forEach((c) => c.classList.toggle('collapsed', l === 'phone')); // foundations start folded on a phone so the first screen is the working rings
   requestAnimationFrame(() => fitBox(...lastFit));
 }
 document.getElementById('menubtn').addEventListener('click', (e) => { e.stopPropagation(); const o = document.body.classList.toggle('menu-open'); e.currentTarget.setAttribute('aria-expanded', o); });
