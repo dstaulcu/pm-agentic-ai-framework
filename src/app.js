@@ -425,7 +425,7 @@ if (bs.length) {
   R.append(bw);
 }
 const jt = document.getElementById('jtoggle');
-jt.addEventListener('click', () => { const on = J.classList.toggle('show'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
+jt.addEventListener('click', () => { const on = J.classList.toggle('show'); if (on) document.body.classList.remove('hide-ready'); jt.setAttribute('aria-expanded', on); jt.classList.toggle('on', on); requestAnimationFrame(fitAll); });
 requestAnimationFrame(fitAll);
 
 // ---- rich tooltip: requirements and success for whatever the pointer or keyboard focus is on
@@ -594,6 +594,8 @@ function setLayout(l, save = true) {
 }
 document.getElementById('menubtn').addEventListener('click', (e) => { e.stopPropagation(); const o = document.body.classList.toggle('menu-open'); e.currentTarget.setAttribute('aria-expanded', o); });
 document.addEventListener('click', (e) => { if (document.body.classList.contains('menu-open') && !e.target.closest('.controls, #menubtn')) document.body.classList.remove('menu-open'); });
+// on a phone, buttons that act on the page close the menu so you can see what they did (filters stay open so you can set several)
+document.getElementById('controls').addEventListener('click', (e) => { if (isPhone() && e.target.closest('#jtoggle, #presentbtn, #resetbtn, #layoutbtn, #skillbtn, #surveybtn, #kbd, #repolink, #handbookbtn')) { document.body.classList.remove('menu-open'); document.getElementById('menubtn').setAttribute('aria-expanded', 'false'); } });
 document.getElementById('layoutbtn').addEventListener('click', () => setLayout(isPhone() ? 'room' : 'phone'));
 phoneMQ.addEventListener?.('change', () => { if (!layoutQ && !storedLayout()) setLayout(narrow() ? 'phone' : 'room', false); });
 function resetView() { // back to the default: Wall, Present, nothing filtered, nothing selected
