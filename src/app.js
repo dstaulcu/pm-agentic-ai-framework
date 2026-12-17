@@ -390,7 +390,7 @@ if (location.hash.length > 1) state.sel = location.hash.slice(1);
 window.addEventListener('hashchange', () => { state.sel = location.hash.slice(1); renderPanel(); paint(); });
 renderPanel(); paint();
 
-// ---- journey strip (human perspective, from docs/journey.jpg)
+// ---- journey strip (human perspective; art in docs/journey-light.jpg and docs/journey-dark.jpg)
 const J = document.getElementById('journey');
 journey.stages.forEach((st, i) => J.append(h('div', { class: 'stage' },
   h('div', { class: 'n' }, String(i + 1)), h('b', {}, st.label), h('p', {}, st.summary),
@@ -399,6 +399,11 @@ const why = h('button', { class: 'whybtn', title: 'The human side of the journey
 why.addEventListener('click', () => document.getElementById('why').showModal());
 J.append(why);
 document.getElementById('why').addEventListener('click', (e) => { if (e.target.id === 'why') e.target.close(); });
+// The dark-mode picture is optional: if it is missing, drop its <source> so the browser shows the light one.
+{ const wimg = document.getElementById('whyimg');
+  const toLight = () => { const d = document.getElementById('whydark'); if (d && /journey-dark/.test(wimg.currentSrc)) d.remove(); };
+  wimg?.addEventListener('error', toLight);
+  if (wimg?.complete && !wimg.naturalWidth) toLight(); } // it may have failed before this script ran
 function ringLabel(id) { return data.components.find((c) => c.id === id)?.label ?? id; }
 
 const R = document.getElementById('ready');
