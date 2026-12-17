@@ -2,7 +2,7 @@
 
 The "What we're playing for" picture for dark mode: shown on the page and in the README when the viewer's system prefers dark. Same composition and wording as the light version, restyled for a charcoal background.
 
-- **Image:** `docs/journey-dark.jpg` (not made yet; until it is added, the page falls back to the light image).
+- **Image:** `docs/journey-dark.jpg`, version 2026-12-17 (made from `agentic-ai-journey-dark_v20261217.jpeg`, 1344×756). If it is ever missing, the page falls back to the light image.
 - **Made with:** Google Gemini, from the prompt below.
 - **Twin:** [journey-light.md](journey-light.md), the light version.
 
