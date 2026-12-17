@@ -45,7 +45,10 @@
     <form method="dialog"><button class="x" aria-label="Close">×</button></form>
     <h2>What we're playing for</h2>
     <p>The destination isn't more tooling. It's keeping every plate spinning (work, family, health, learning, home) because context is shared and the agents carry the load.</p>
-    <img id="whyimg" alt="Five stages from Pre-AI to Shared context: plates wobbling and collaboration chaotic, to a runner with every plate balanced and work flowing in the same direction" src="docs/journey.jpg">
+    <picture id="whypic">
+      <source id="whydark" srcset="docs/journey-dark.jpg" media="(prefers-color-scheme: dark)">
+      <img id="whyimg" alt="Five stages from Manual to Shared: plates wobbling and a team pulling in different directions, to a runner with every plate balanced and the team moving the same way" src="docs/journey-light.jpg">
+    </picture>
   </dialog>
   <dialog id="pal" aria-label="Command palette"><input type="text" placeholder="Jump to a component or run a command…" aria-label="Command palette" autocomplete="off"><ul></ul></dialog>
   <dialog id="help" aria-label="Keyboard shortcuts"><h2>Keyboard shortcuts</h2><dl>

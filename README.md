@@ -17,9 +17,12 @@ Where are we on the road to scalable agentic AI? This is an interactive board of
 > **Demo data.** The maturity levels, requirements, success criteria and the 61 `template-example` issues are samples. See [Go live](#use-as-a-template).
 
 ### What we're playing for
-![From Pre-AI to shared context: every plate spinning, nothing dropped](docs/journey.jpg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/journey-dark.jpg">
+  <img alt="From Manual to Shared: every plate spinning, nothing dropped" src="docs/journey-light.jpg">
+</picture>
 
-*The destination isn't more tooling; it's all the plates (work, family, health, learning, home) staying up because context is shared. In the page, the "What we're playing for" link at the end of the journey strip opens this.*
+*The destination isn't more tooling; it's all the plates (work, family, health, learning, home) staying up because context is shared. In the page, the "What we're playing for" link at the end of the journey strip opens this. It shows a dark version when your system is in dark mode.*
 
 ## Open it
 | How | Steps |
@@ -103,7 +106,7 @@ data/                   components.json, journey.json, issues.json (generated), 
 scripts/                build, sync-issues, sync-survey, build-survey, create-labels, seed-issues, seed-maturity, seed-survey-demo, check-layout, check-tags, test-survey
 plugins/pm-agentic-ai/  Claude Code plugin (skills); .claude-plugin/marketplace.json makes this repo its own marketplace
 .github/                build-site and pages workflows, issue form
-docs/                   handbook.md, journey.jpg, screenshot.png
+docs/                   handbook.md, journey-light.jpg (+ journey-dark.jpg), prompts/ (the prompts behind them), screenshot.png
 survey/                 survey forms for GitHub and GitLab (generated from data/survey.json), demo responses, how to enable
 ```
 
@@ -114,4 +117,4 @@ survey/                 survey forms for GitHub and GitLab (generated from data/
 
 ## Credits
 - **Framework concept** ("Agentic AI: A Complete Framework"): adapted from a community infographic found on Instagram; the original author is not yet identified. This project is a redrawn, interactive interpretation. If you know the creator, please open an issue or PR so we can credit them properly.
-- **"What we're playing for" journey art** (`docs/journey.jpg`): concept art shared with the team; source to be added.
+- **"What we're playing for" journey art** (`docs/journey-light.jpg`, and `docs/journey-dark.jpg` for dark mode): made with Google Gemini. The exact prompts are kept in [docs/prompts/journey-light.md](docs/prompts/journey-light.md) and [docs/prompts/journey-dark.md](docs/prompts/journey-dark.md), so the pictures can be remade or restyled. The page shows the light picture if the dark one is missing. The older `docs/journey.jpg` is kept for now and is no longer shown.
