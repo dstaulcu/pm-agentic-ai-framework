@@ -4,6 +4,7 @@ The "What we're playing for" picture for dark mode: shown on the page and in the
 
 - **Image:** `docs/journey-dark.jpg`, version 2026-12-17 (made from `agentic-ai-journey-dark_v20261217.jpeg`, 1344×756). If it is ever missing, the page falls back to the light image.
 - **Made with:** Google Gemini, from the prompt below.
+- **Note:** this image was made before the last prompt changes (a lean build in every column, good running form, the tag connector spelled out), so a later render from this prompt may replace it.
 - **Twin:** [journey-light.md](journey-light.md), the light version.
 
 Rows: Life, Self, Team. Captions: Manual, Generated, Packaged, Orchestrated, Shared, each with that stage's technique line. Keep every caption, label and technique line spelled the same in both prompts, so the light and dark images match one-to-one.

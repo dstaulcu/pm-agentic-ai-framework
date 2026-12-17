@@ -4,6 +4,7 @@ The "What we're playing for" picture in light colors: the default on the page an
 
 - **Image:** `docs/journey-light.jpg`, version 2026-12-17 (made from the chosen render `journey v5 light candidate.png`, 1344×756, saved as JPEG).
 - **Made with:** Google Gemini, from the prompt below.
+- **Note:** this image was made before the last prompt changes (tags instead of a chain between the Shared runners, a lean build in every column, good running form), so a later render from this prompt may replace it.
 - **Twin:** [journey-dark.md](journey-dark.md), the same picture for dark mode.
 
 Rows: Life, Self, Team. Captions: Manual, Generated, Packaged, Orchestrated, Shared, each with that stage's technique line. Keep every caption, label and technique line spelled the same in both prompts, so the light and dark images match one-to-one.
